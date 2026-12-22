@@ -1,0 +1,22 @@
+{
+  "name": "@open-ip/shopify-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only Shopify Admin data (orders, products, inventory) as an MCP server on stdio. No runtime dependencies.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "shopify-mcp": "bin/shopify-mcp.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "mcp": "node bin/shopify-mcp.js mcp",
+    "check": "node bin/shopify-mcp.js check",
+    "test": "node --test test/*.test.js"
+  }
+}
