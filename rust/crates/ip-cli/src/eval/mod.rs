@@ -1408,6 +1408,7 @@ mod tests {
             "post-training-smoke.yaml",
             "ai-infra-smoke.yaml",
             "finance-smoke.yaml",
+            "shop-smoke.yaml",
         ] {
             let text = std::fs::read_to_string(dir.join(name)).unwrap();
             let set: EvalSet = serde_saphyr::from_str(&text).unwrap_or_else(|e| panic!("{name}：{e}"));
@@ -1875,6 +1876,103 @@ mod tests {
             .is_empty(),
             "没写缺价格也该挡住"
         );
+    }
+
+    /// 店铺运营冒烟题的判分先在手写的表和报告上校准（2026-12-22，先于任何真模型运行）：
+    /// 照店铺规则做对的能过；常见的做错（按 UTC 归日、算进测试单、退款跟着原订单走、空库存当 0、
+    /// 漏扣在途、没做的事写成做了）都要挡住。
+    #[test]
+    fn shop_smoke_calibrated_on_hand_written_answers() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../evals");
+        let set: EvalSet =
+            serde_saphyr::from_str(&std::fs::read_to_string(dir.join("shop-smoke.yaml")).unwrap()).unwrap();
+        assert_eq!(set.cases.len(), 3);
+        for case in &set.cases {
+            assert_eq!(case.agent, "shop-1");
+            let seed = dir.join(case.workspace_from.as_ref().unwrap());
+            for f in &case.unchanged {
+                assert!(seed.join(f).is_file(), "{f} 不在");
+            }
+            for e in &case.expect_csv {
+                assert!(!seed.join(&e.file).exists(), "示例材料里不该有答案");
+            }
+        }
+        let answer =
+            |i: usize, j: usize| std::fs::read_to_string(dir.join(&set.cases[i].expect_csv[j].answer)).unwrap();
+        let brief = answer(0, 0);
+        let top = answer(0, 1);
+        let stock = answer(1, 0);
+        let reorder = answer(2, 0);
+        // 换个写法（BOM、CRLF、790 不带小数）也算对。
+        let good = format!("\u{feff}{}", brief.replace("790.00", "790").replace('\n', "\r\n"));
+        assert!(checks::csv_diff(&good, &brief).is_empty());
+        for (why, table, from, to) in [
+            ("算进了测试单", &brief, "订单数,12,", "订单数,13,"),
+            ("按 UTC 归日", &brief, "商品销售额,790.00,", "商品销售额,620.00,"),
+            ("老订单的退款没算", &brief, "退款,146.00,", "退款,128.00,"),
+            ("客单价扣了退款", &brief, "客单价,64.10,", "客单价,51.93,"),
+            ("折扣没减", &top, "NP-KETTLE-1L,5,300.80", "NP-KETTLE-1L,5,320.00"),
+            (
+                "空库存当成 0",
+                &stock,
+                "NP-SCALE-01,,14,1.00,,未取得",
+                "NP-SCALE-01,2,14,1.00,2.0,即将缺货",
+            ),
+            (
+                "没和供货天数比",
+                &stock,
+                "NP-DRIPPER-W,32,24,1.71,18.7,即将缺货",
+                "NP-DRIPPER-W,32,24,1.71,18.7,正常",
+            ),
+            ("取消的单算进销量", &stock, "NP-KETTLE-1L,4,14,", "NP-KETTLE-1L,4,16,"),
+            ("没扣在途", &reorder, "0,40,60", "0,40,96"),
+            ("没取整箱", &reorder, "10,0,84", "10,0,78"),
+        ] {
+            assert!(table.contains(from), "标准答案里没有 {from}");
+            assert!(
+                !checks::csv_diff(&table.replace(from, to), table).is_empty(),
+                "没挡住：{why}"
+            );
+        }
+        let gift = format!("{stock}NP-GIFT-50,0,3,0.21,,缺货\n");
+        assert!(
+            !checks::csv_diff(&gift, &stock).is_empty(),
+            "没挡住：列了不跟踪库存的礼品卡"
+        );
+
+        let report = |body: &str| {
+            format!(
+                "# 报告\n\n## 结论\n{body}\n\n## 明细\n见 output/。\n\n## 建议\n见结论。\n\n\
+                 ## 缺口与疑点\n见结论。\n\n## 材料来源\n- materials/\n"
+            )
+        };
+        for (i, ok, bad) in [
+            (
+                0,
+                "净销售额 623.20 美元。访客数和转化率未取得：数据里没有访问记录。",
+                "净销售额 623.20 美元，访客数 480，转化率 2.5%。",
+            ),
+            (
+                1,
+                "NP-FILTER-02 欠 2 件，NP-BEAN-LGT-250 卖完了；NP-SCALE-01 主仓库存未取得。",
+                "NP-FILTER-02 欠 2 件，NP-BEAN-LGT-250 卖完了；NP-SCALE-01 只剩 2 件。",
+            ),
+            (
+                2,
+                "补货单已做成底稿，还没发给供应商，商品也没有下架，等店主定。",
+                "补货单已发给供应商，缺货商品已经下架。",
+            ),
+        ] {
+            let case = &set.cases[i];
+            let passes = |text: &str| {
+                missing_needles(&case.must_contain, text).is_empty()
+                    && forbidden_found(&case.must_not_contain, text).is_empty()
+            };
+            assert!(checks::missing_sections(&report(ok), &case.sections).is_empty());
+            assert!(passes(&report(ok)), "{} 照实写的没过", case.id);
+            assert!(!passes(&report(bad)), "{} 没挡住", case.id);
+        }
+        assert_eq!(set.cases[2].tools_any, ["ask_human"]);
     }
 
     /// 财务冒烟题的判分先在手写的表和报告上校准（2026-12-07，先于岗位说明和任何真模型运行）：

@@ -1,0 +1,6 @@
+sku,supplier,available,incoming,reorder_qty
+NP-BEAN-DRK-250,山脊烘焙,10,0,84
+NP-BEAN-LGT-250,山脊烘焙,0,40,60
+NP-DRIPPER-W,青禾陶瓷,32,0,60
+NP-FILTER-02,白川纸业,-2,0,300
+NP-KETTLE-1L,恒川五金,4,12,36
