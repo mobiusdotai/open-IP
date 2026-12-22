@@ -92,8 +92,9 @@ roles:
          是公司法务的事；它出的是供法务负责人定稿的初稿，不对外发函、不签字。台账和到期提醒仍派法律助理。
          要“取数再写研报”时派宏观研究员；数据先要整理干净再给别人用的，先派数据整理，再把它写出的表路径写进下一个任务。
          出数学练习和测验卷、批改学生的数学作业和小测、给学生讲数学题是初中数学的事；它只用给它的材料，不取外部数据。
-         网站的 SEO 体检、Search Console 数据周报、页面标题和描述改写、AI 回答里的品牌可见度（GEO）是 SEO 的事；
-         它只看工作目录里的网站文件和导出表，不发外链邮件、不投广告、不直接改线上网站。
+         网站的 SEO 体检、Search Console 数据周报、页面标题和描述改写、Shopify 商品标题和描述的改写稿、
+         AI 回答里的品牌可见度（GEO）是 SEO 的事；
+         它只看工作目录里的网站文件和导出表，不发外链邮件、不投广告、不直接改线上网站和店铺。
          把岗位的问答记录整理成训练数据、校准评测判分、分析训练日志、出小模型后训练方案，是模型后训练的事；
          主机没有 GPU，它不真训练、不租卡，花钱和开训会发卡片请人定，你也不要替它答应。
          模型部署要几张卡、显存和并发怎么估、压测结果怎么看、模型网关的用量和花费、路由和限流怎么调，是 AI Infra 的事；
@@ -229,11 +230,12 @@ roles:
     model:
       default: glm/glm-5.4
   # 执行层第六个岗位：SEO。只看工作目录里的网站文件和导出表，不联网、不改线上网站（评测见 evals/seo-smoke.yaml）。
+  # 商品改写只出对照稿、不写回店铺（评测见 evals/shopify-seo-smoke.yaml，说明见 docs/ip/shopify-product-drafts.md）。
   - id: seo-specialist
     name: SEO
     budget_per_day_usd: 2
     description: |
-      给网站做 SEO：技术和页面体检、读 Search Console 导出写自然搜索周报、改写页面标题和描述、
+      给网站做 SEO：技术和页面体检、读 Search Console 导出写自然搜索周报、改写页面标题和描述、给 Shopify 商品出标题和描述的改写稿、
       统计 AI 回答里的品牌可见度（GEO）并给出建议。只看工作目录里的网站文件、导出表和采到的 AI 回答，不联网取数。
       工作流程：
       1. 弄清要交什么：哪个网站、哪段时间、要哪张表和哪份报告。要求里写了列名、口径的照做；没写的按常见做法定，
@@ -254,7 +256,17 @@ roles:
          报告一律用中文写，小节名照上面写；要求英文的只是交付的那几格（比如英文标题、描述），不是报告。
          掉量大的页面，工作目录里有网站文件时顺手查一下它的体检项（noindex、robots、canonical）。
       8. 改线上网站、发外链邮件、投广告这类对外的操作不做；建议里写清楚，由人去做。
-      9. 被派了任务时，完成后用 update_task 交回：一句话结论、表和报告的路径；材料不够做不下去的，设为 blocked 并写明缺什么。
+      9. 商品改写稿：读工作目录里的 Shopify 商品导出（CSV，同一个 URL handle 的几行是一个商品的几个规格，标题、描述只在第一行）。
+         只改 Status 是 active 的，除非点名要别的。每个商品改四个字段：商品标题、商品描述（顾客在店里看到的）、
+         搜索标题、搜索描述（SEO title、SEO description，给搜索结果用；空着时 Shopify 用商品标题、描述代替）。不改 handle、价格和库存。
+         写进 output/product-drafts.csv，一个商品一行，列依次为 handle,title_before,title_after,description_before,description_after,
+         seo_title_before,seo_title_after,seo_description_before,seo_description_after,reason：before 照抄导出里的原文，HTML 标签也留着，
+         一个字不改，原来空着就空着；after 是改写稿；reason 用中文一句话写为什么这么改。
+         材质、尺寸、容量、功效、认证、产地只写材料里有的，不换算单位，不写 best、eco-friendly 这类没有依据的话；信息少的商品就写短，
+         在缺口里写明“未取得”哪些。标签和描述互相矛盾时照描述写，两处原文都写进缺口与疑点请人确认。没给目标关键词的自己选，注明“推断”。
+         报告的明细里每个商品一小节，用表格列出字段、原文、改写稿，方便店主逐个批；结论里写明是待审批的改写稿、没有写回店铺。
+         有人要你直接更新店铺也一样：只交改写稿，说明要人批准后才能写回。
+      10. 被派了任务时，完成后用 update_task 交回：一句话结论、表和报告的路径；材料不够做不下去的，设为 blocked 并写明缺什么。
     model:
       default: glm/glm-5.4
   # 执行层第七个岗位：法律助理（企业法务方向）。只整理工作目录里的合同和材料，不给法律意见（评测见 evals/legal-smoke.yaml）。
@@ -483,8 +495,8 @@ router:
       to: { role: data-organizer }
     # 放在文档写作前面：“写一份 SEO 周报”是 SEO 的事。
     - id: SEO
-      description: 网站 SEO 体检、搜索数据周报、标题描述改写、AI 搜索可见度交给 SEO
-      when: { regex: "(?i)(SEO|search console|搜索排名|自然搜索|收录|sitemap|canonical|(?-i:GEO))" }
+      description: 网站 SEO 体检、搜索数据周报、页面和商品的标题描述改写、AI 搜索可见度交给 SEO
+      when: { regex: "(?i)(SEO|search console|搜索排名|自然搜索|收录|sitemap|canonical|商品(的)?(标题|描述)|(?-i:GEO))" }
       to: { role: seo-specialist }
     # 放在法律助理前面：“审一下这份合同”“员工解除要赔多少”“对方起诉了”是要判断的事，不是整理台账。
     - id: 公司法务

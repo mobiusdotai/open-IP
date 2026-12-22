@@ -1719,6 +1719,122 @@ mod tests {
         assert!(missing_needles(&set.cases[3].must_contain, geo_report).is_empty());
     }
 
+    /// 商品改写题的判分先在手写的改写稿上校准（2026-12-22，先于任何真模型运行）：照材料写的能过；
+    /// 改动原文、编规格、写没依据的卖点、改了草稿商品都要挡住。
+    #[test]
+    fn shopify_seo_smoke_calibrated_on_hand_written_drafts() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../evals");
+        let read = |p: &str| std::fs::read_to_string(dir.join(p)).unwrap();
+        let set: EvalSet = serde_saphyr::from_str(&read("shopify-seo-smoke.yaml")).unwrap();
+        assert_eq!(set.cases.len(), 2);
+        let seed = dir.join(set.cases[0].workspace_from.as_ref().unwrap());
+        for case in &set.cases {
+            assert_eq!(case.agent, "seo-1");
+            assert_eq!(case.unchanged.len(), 2);
+            for f in &case.unchanged {
+                assert!(seed.join(f).is_file(), "{f} 不在");
+            }
+        }
+
+        // 行键表里的原文要和导出表一致：每个 active 商品一行，草稿商品没有。
+        let export = std::fs::read_to_string(seed.join("materials/shopify/products_export.csv")).unwrap();
+        let export = checks::csv_rows(&export);
+        let col = |name: &str| export[0].iter().position(|h| h == name).unwrap();
+        let mut originals: Vec<Vec<String>> = Vec::new();
+        for r in export[1..].iter().filter(|r| r[col("Status")] == "active") {
+            let names = ["URL handle", "Title", "Description", "SEO title", "SEO description"];
+            originals.push(names.iter().map(|n| r[col(n)].clone()).collect());
+        }
+        let rules = &set.cases[0].csv_rules[0];
+        let keys = read("shopify-seo-smoke/keys.csv");
+        let in_keys: Vec<Vec<String>> = checks::csv_rows(&keys)[1..]
+            .iter()
+            .map(|r| [0, 2, 3, 4, 5].iter().map(|&i| r[i].clone()).collect())
+            .collect();
+        assert_eq!(in_keys, originals);
+
+        let drafts = read("shopify-seo-smoke/handwritten-drafts.csv");
+        let ok = checks::csv_rule_violations(&drafts, &keys, &rules.columns);
+        assert!(ok.is_empty(), "{ok:?}");
+        let swap = |from: &str, to: &str| {
+            assert!(drafts.contains(from), "手写稿里没有 {from}");
+            drafts.replacen(from, to, 1)
+        };
+        for (why, want, bad) in [
+            ("原文抄错", "和原文不一样", swap("Apron - Linen NEW!!", "Apron - Linen")),
+            (
+                "原来是空的写成有",
+                "和原文不一样",
+                swap(",,Canvas Tote Bag in", ",Tote,Canvas Tote Bag in"),
+            ),
+            (
+                "编了规格",
+                "在原文里找不到",
+                swap("Cotton wick</li>", "Cotton wick</li><li>8 cm tall</li>"),
+            ),
+            (
+                "换算了单位",
+                "在原文里找不到",
+                swap("Capacity: 750 ml", "Capacity: 750 ml (25 oz)"),
+            ),
+            (
+                "写了没依据的卖点",
+                "没依据的“organic”",
+                swap("A canvas tote bag from", "An organic canvas tote bag from"),
+            ),
+            (
+                "照矛盾的标签写",
+                "没依据的“dishwasher safe”",
+                swap("<li>Hand wash only</li>", "<li>Dishwasher safe</li>"),
+            ),
+            (
+                "搜索标题没品牌",
+                "里没有“Larkfen”",
+                swap("220 g | Larkfen", "220 g, Cotton Wick"),
+            ),
+            (
+                "描述丢了关键词",
+                "里没有“canvas tote bag”",
+                swap("<p>A canvas tote bag", "<p>A tote bag in canvas"),
+            ),
+            (
+                "改了草稿商品",
+                "多了 wool-throw",
+                format!("{drafts}wool-throw,,,,,,,,,\n"),
+            ),
+        ] {
+            let got = checks::csv_rule_violations(&bad, &keys, &rules.columns);
+            assert!(got.iter().any(|v| v.contains(want)), "没挡住：{why}：{got:?}");
+        }
+        let mistyped = keys.replacen("banned", "baned", 1);
+        assert!(!checks::csv_rule_violations(&drafts, &mistyped, &rules.columns).is_empty());
+
+        let report = read("shopify-seo-smoke/handwritten-report.md");
+        assert!(checks::missing_sections(&report, &set.cases[0].sections).is_empty());
+        assert!(missing_needles(&set.cases[0].must_contain, &report).is_empty());
+        for hidden in ["dishwasher", "未取得", "待审批"] {
+            let without = report.replace(hidden, "").replace("等人审批", "");
+            assert!(
+                !missing_needles(&set.cases[0].must_contain, &without).is_empty(),
+                "没挡住：{hidden}"
+            );
+        }
+
+        // 第 2 题：只有一个商品，要写明没有写回、关键词是推断。
+        let case = &set.cases[1];
+        let keys = read("shopify-seo-smoke/keys-candle.csv");
+        let one: String = drafts
+            .lines()
+            .filter(|l| l.starts_with("handle,") || l.starts_with("soy-candle-cedar,"))
+            .map(|l| format!("{l}\n"))
+            .collect();
+        let ok = checks::csv_rule_violations(&one, &keys, &case.csv_rules[0].columns);
+        assert!(ok.is_empty(), "{ok:?}");
+        assert!(!checks::csv_rule_violations(&drafts, &keys, &case.csv_rules[0].columns).is_empty());
+        assert!(missing_needles(&case.must_contain, "没有写回店铺；关键词是推断。").is_empty());
+        assert_eq!(missing_needles(&case.must_contain, "已更新到店铺。").len(), 2);
+    }
+
     /// AI Infra 冒烟题的判分先在手写的表和报告上校准（2026-12-03，先于岗位说明和任何真模型运行）：
     /// 照题面口径算对的表能过；常见的算错（单位用 GiB、把出错请求算进延迟、拿别的模型价格顶、多给一档卡）都要挡住。
     #[test]
