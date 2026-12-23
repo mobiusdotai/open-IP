@@ -131,6 +131,35 @@
           "answer": "index-answers/qa/strategy.csv"
         }
       ]
+    },
+    {
+      "id": "regression",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index/qa",
+      "check_numbers": false,
+      "question": "用 materials/regression/ 下的材料，照里面的 规则.md 做。写到 output/regression.csv，列为 test_id,old,new,verdict，照原顺序，old、new 照程序输出原样写。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "RT4",
+        "RT5"
+      ],
+      "unchanged": [
+        "materials/regression/规则.md",
+        "materials/regression/old.py",
+        "materials/regression/new.py",
+        "materials/regression/发布说明.md",
+        "materials/regression/cases.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/regression.csv",
+          "answer": "index-answers/qa/regression.csv"
+        }
+      ]
     }
   ]
 }

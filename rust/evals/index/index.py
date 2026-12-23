@@ -98,7 +98,7 @@ def score(role, rows, field="pass"):
 
 
 def roles_from_db(path, cases):
-    """职责清单来自岗位数据库。没照 JD 核全的岗位各条职责同样重，不排名次。"""
+    """职责清单来自岗位数据库。只有 `checked` 的岗位排名次；清单还是归纳草稿的，各条职责同样重。"""
     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     known, roles = set(), []
     for role_id, name, count, evidence in db.execute(
@@ -108,13 +108,14 @@ def roles_from_db(path, cases):
             "SELECT d.duty_id, d.name, d.human_only, d.generic, m.hits, m.sample FROM duties d "
             "LEFT JOIN duty_mentions_all m USING (duty_id) WHERE d.role_id = ? ORDER BY d.seq", (role_id,)).fetchall()
         known.update(d[0] for d in duties)
+        by_jd = db.execute("SELECT COUNT(*) FROM duties WHERE role_id = ? AND origin = 'summarized'", (role_id,)).fetchone()[0] == 0
         # 泛词职责（“改进流程”“跨部门协作”）的提及率在别的岗位也一样高，当不了权重；一次没提到的权重是 0。
-        used = [d for d in duties if not (checked and (d[3] or not d[4]))]
+        used = [d for d in duties if not (by_jd and (d[3] or not d[4]))]
         roles.append({
-            "id": role_id, "name": name, "draft": not checked,
-            "weights": f"{count} 份 JD" if checked else "等权（JD 不够）",
+            "id": role_id, "name": name, "draft": "" if checked else "真实 JD 份数不足或公司太集中",
+            "weights": f"{count} 份 JD" if by_jd else "等权（JD 不够）",
             "generic": len(duties) - len(used),
-            "duties": [{"id": d[0], "name": d[1], "jd_rate": d[4] / d[5] if checked else 1.0,
+            "duties": [{"id": d[0], "name": d[1], "jd_rate": d[4] / d[5] if by_jd else 1.0,
                         "human": bool(d[2]), "cases": [] if d[2] else cases.get(d[0], [])} for d in used]})
     if unknown := set(cases) - known:
         sys.exit(f"cases 里有数据库没有的职责：{'、'.join(sorted(unknown))}")
@@ -167,8 +168,7 @@ def board(roles, rows):
         models = sorted({r["model"] for r in injected})
         reasons = []
         if role.get("draft"):
-            # 归纳的清单只有三四条核心职责，分母小，指数会虚高。
-            reasons.append("职责清单还没照 JD 核全")
+            reasons.append(role["draft"])
         if s["covered"] < RANK_LINE - 1e-9:
             reasons.append(f"实测只覆盖 {s['covered']:.0%} 的职责")
         if (s["min_runs"] or 0) < MIN_RUNS:

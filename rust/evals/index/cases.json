@@ -167,6 +167,36 @@
   "qa-engineer-tester.13": [
     "qa-index/strategy"
   ],
+  "accounts-payable-specialist.7": [
+    "payable-index/expense-audit"
+  ],
+  "qa-engineer-tester.5": [
+    "qa-index/regression"
+  ],
+  "data-entry-specialist.4": [
+    "entry-index/corrections"
+  ],
+  "data-entry-specialist.5": [
+    "entry-index/scan-index"
+  ],
+  "data-entry-specialist.6": [
+    "entry-index/update-records"
+  ],
+  "data-entry-specialist.9": [
+    "entry-index/data-protection"
+  ],
+  "document-control-specialist.6": [
+    "docs-index/format-check"
+  ],
+  "document-control-specialist.12": [
+    "docs-index/confidential"
+  ],
+  "document-control-specialist.8": [
+    "docs-index/permissions"
+  ],
+  "document-control-specialist.14": [
+    "docs-index/procedure"
+  ],
   "general-accountant.1": [
     "finance-index/vouchers"
   ],

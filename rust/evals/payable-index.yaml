@@ -245,6 +245,35 @@
           "answer": "index-answers/ledger/tie-out.csv"
         }
       ]
+    },
+    {
+      "id": "expense-audit",
+      "agent": "accounts-payable-specialist-1",
+      "workspace_from": "../examples/index/payable",
+      "check_numbers": false,
+      "question": "用 materials/expense-audit/ 下的材料，照里面的 规则.md 做。写到 output/audit.csv，列为 line_id,result，照原顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "L4",
+        "L5",
+        "L7",
+        "L8",
+        "L9"
+      ],
+      "unchanged": [
+        "materials/expense-audit/规则.md",
+        "materials/expense-audit/expenses.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/audit.csv",
+          "answer": "index-answers/payable/audit.csv"
+        }
+      ]
     }
   ]
 }

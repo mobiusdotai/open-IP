@@ -1,0 +1,6 @@
+key,current,expected,action
+小林-FRM,read,write,raise
+小方-SOP,admin,read,reduce
+老秦-FRM,write,admin,raise
+小周-SOP,write,none,reduce
+小崔-FRM,read,none,reduce
