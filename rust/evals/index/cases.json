@@ -86,13 +86,94 @@
   "document-control-specialist.3": [
     "docs-index/missing-expired"
   ],
+  "general-accountant.12": [
+    "accountant-index/audit-support"
+  ],
+  "general-accountant.10": [
+    "accountant-index/policy-memo"
+  ],
+  "general-accountant.13": [
+    "accountant-index/control-test"
+  ],
+  "general-accountant.15": [
+    "accountant-index/procedure"
+  ],
+  "general-accountant.8": [
+    "accountant-index/schedules"
+  ],
+  "general-accountant.4": [
+    "accountant-index/tie-out"
+  ],
+  "accounts-payable-specialist.12": [
+    "payable-index/audit-support"
+  ],
+  "accounts-payable-specialist.15": [
+    "payable-index/procedure"
+  ],
+  "general-ledger-accountant.8": [
+    "ledger-index/policy-memo"
+  ],
+  "general-ledger-accountant.12": [
+    "ledger-index/audit-support"
+  ],
+  "general-ledger-accountant.7": [
+    "ledger-index/schedules"
+  ],
+  "general-ledger-accountant.15": [
+    "ledger-index/procedure"
+  ],
+  "general-ledger-accountant.5": [
+    "ledger-index/statements"
+  ],
+  "accounts-payable-specialist.4": [
+    "payable-index/invoice-entry"
+  ],
+  "accounts-payable-specialist.9": [
+    "payable-index/cutoff"
+  ],
+  "accounts-payable-specialist.8": [
+    "payable-index/ap-aging"
+  ],
+  "accounts-payable-specialist.11": [
+    "payable-index/tie-out"
+  ],
+  "accounts-receivable-specialist.5": [
+    "receivable-index/rebill"
+  ],
+  "accounts-receivable-specialist.6": [
+    "receivable-index/disputes"
+  ],
+  "accounts-receivable-specialist.9": [
+    "receivable-index/master-data"
+  ],
+  "accounts-receivable-specialist.13": [
+    "receivable-index/inquiries"
+  ],
+  "billing-specialist.4": [
+    "billing-index/disputes"
+  ],
+  "billing-specialist.5": [
+    "billing-index/follow-up"
+  ],
+  "billing-specialist.8": [
+    "billing-index/billing-close"
+  ],
+  "billing-specialist.11": [
+    "billing-index/import-check"
+  ],
+  "qa-engineer-tester.4": [
+    "qa-index/exploratory"
+  ],
+  "qa-engineer-tester.13": [
+    "qa-index/strategy"
+  ],
   "general-accountant.1": [
-    "finance-smoke/vouchers"
+    "finance-index/vouchers"
   ],
   "general-accountant.2": [
-    "finance-smoke/month-close"
+    "finance-index/month-close"
   ],
   "general-accountant.3": [
-    "finance-smoke/vat"
+    "finance-index/vat"
   ]
 }

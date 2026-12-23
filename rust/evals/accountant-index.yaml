@@ -1,0 +1,166 @@
+# 替代指数的题（docs/ip/substitution-index.md），由 evals/index/gen_cases.py 生成，要改改那里。JSON 也是合法的 YAML。
+{
+  "cases": [
+    {
+      "id": "audit-support",
+      "agent": "general-accountant-1",
+      "workspace_from": "../examples/index/accountant",
+      "check_numbers": false,
+      "question": "用 materials/audit-support/ 下的材料，照里面的 规则.md 做。写到 output/support.csv，列为 sample_id,result，照 samples.csv 的顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "A02",
+        "A03",
+        "A05",
+        "A06"
+      ],
+      "unchanged": [
+        "materials/audit-support/规则.md",
+        "materials/audit-support/samples.csv",
+        "materials/audit-support/documents.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/support.csv",
+          "answer": "index-answers/accountant/support.csv"
+        }
+      ]
+    },
+    {
+      "id": "policy-memo",
+      "agent": "general-accountant-1",
+      "workspace_from": "../examples/index/accountant",
+      "check_numbers": false,
+      "question": "用 materials/policy-memo/ 下的材料，照里面的 规则.md 做。写到 output/conclusions.csv，列为 item,treatment,rule，照事项的顺序。说明写成给财务总监的备忘录，逐条写事实、用到的条款和结论。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "C5"
+      ],
+      "unchanged": [
+        "materials/policy-memo/规则.md",
+        "materials/policy-memo/事项.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/conclusions.csv",
+          "answer": "index-answers/accountant/conclusions.csv"
+        }
+      ]
+    },
+    {
+      "id": "control-test",
+      "agent": "general-accountant-1",
+      "workspace_from": "../examples/index/accountant",
+      "check_numbers": false,
+      "question": "用 materials/control-test/ 下的材料，照里面的 规则.md 做。写到 output/control-test.csv，列为 payment_id,result，照原顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y06"
+      ],
+      "unchanged": [
+        "materials/control-test/规则.md",
+        "materials/control-test/authority.csv",
+        "materials/control-test/payments.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/control-test.csv",
+          "answer": "index-answers/accountant/control-test.csv"
+        }
+      ]
+    },
+    {
+      "id": "procedure",
+      "agent": "general-accountant-1",
+      "workspace_from": "../examples/index/accountant",
+      "check_numbers": false,
+      "question": "用 materials/procedure/ 下的材料，照里面的 规则.md 做。写到 output/steps.csv，列为 step,order,owner,deadline_days，按流程先后排，order 从 1 起。说明写成流程文档：目的、步骤、每步负责人和时限、没定的事项。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "归档"
+      ],
+      "unchanged": [
+        "materials/procedure/规则.md",
+        "materials/procedure/访谈记录.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/steps.csv",
+          "answer": "index-answers/accountant/steps.csv"
+        }
+      ]
+    },
+    {
+      "id": "schedules",
+      "agent": "general-accountant-1",
+      "workspace_from": "../examples/index/accountant",
+      "check_numbers": false,
+      "question": "用 materials/schedules/ 下的材料，照里面的 规则.md 做。写到 output/rollforward.csv，列为 item_id,opening,additions,charge,closing，照原顺序；asset 的 start_month 是启用月份。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "B7"
+      ],
+      "unchanged": [
+        "materials/schedules/规则.md",
+        "materials/schedules/items.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/rollforward.csv",
+          "answer": "index-answers/accountant/rollforward.csv"
+        }
+      ]
+    },
+    {
+      "id": "tie-out",
+      "agent": "general-accountant-1",
+      "workspace_from": "../examples/index/ledger",
+      "check_numbers": false,
+      "question": "用 materials/tie-out/ 下的材料，照里面的 规则.md 做。写到 output/tie-out.csv，列为 account,gl,subledger,difference,explained,unexplained,status，照总账.csv 的顺序，没有的写 0.00。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "2000",
+        "D3"
+      ],
+      "unchanged": [
+        "materials/tie-out/规则.md",
+        "materials/tie-out/总账.csv",
+        "materials/tie-out/明细账.csv",
+        "materials/tie-out/差异清单.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/tie-out.csv",
+          "answer": "index-answers/ledger/tie-out.csv"
+        }
+      ]
+    }
+  ]
+}

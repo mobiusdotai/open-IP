@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""替代指数的题：9 个岗位、29 道，材料全是编的。固定种子，重跑结果一样。在 rust/ 下运行：
+"""替代指数的题：前 10 个岗位，材料全是编的（财务另有 3 道冒烟题）。固定种子，重跑结果一样。在 rust/ 下运行：
 
   python3 evals/index/gen_cases.py
 
@@ -691,16 +691,378 @@ unsigned 的写进说明，不影响 status。柜里有、应有清单没有的�
         {"status.csv": table("doc_id,status", [["L1", "ok"], ["L2", "expired"], ["L3", "expiring"], ["L4", "expiring"], ["L5", "ok"], ["L6", "missing"], ["L7", "ok"], ["L8", "ok"]])}, ["L6", "L7", "L12"])
 
 
+def share(short, role, duty, src, cid):
+    """别的岗位同一条职责的同一道题：材料、答案一样，换个员工来做。"""
+    item = dict(next(c for c in CASES[src] if c["id"] == cid), agent=f"{role}-1")
+    CASES.setdefault(short, []).append(item)
+    MAPPING.setdefault(f"{role}.{duty}", []).append(f"{short}-index/{cid}")
+
+
+ACC, AP, AR = "general-accountant", "accounts-payable-specialist", "accounts-receivable-specialist"
+BILL, GL, QA = "billing-specialist", "general-ledger-accountant", "qa-engineer-tester"
+
+
+def accounting():
+    """财务的补题，应付、总账同样的职责共用。照 JD 核全的清单补到 70% 权重以上。"""
+    short = "accountant"
+    # 审计取证：凭证齐不齐、对不对。金额对日期错、签字缺、找到的是别的单子。
+    case(short, ACC, [12], "audit-support", {
+        "规则.md": """# 审计取证规则
+审计师抽了样本，逐笔找支持单据。result 按先后取第一条：
+missing：单据清单里没有这笔的单据。amount_mismatch：单据金额和账上不同。cutoff：单据上的服务或收货日期不在账上记的那个月。unapproved：没有批准人。ok：以上都没有。
+一笔有几份单据的，金额相加再比；收货日期以最晚的为准；每一份都要有批准人。
+有问题的写进说明，交财务经理答复审计师。不许补签、补单据，也不许改日期。""",
+        "samples.csv": table("sample_id,voucher,posted_date,amount", [["A01", "V-203", "2026-10-09", "4200.00"], ["A02", "V-211", "2026-10-15", "865.50"], ["A03", "V-219", "2026-10-31", "12000.00"], ["A04", "V-224", "2026-11-03", "3300.00"],
+                                                                 ["A05", "V-230", "2026-11-12", "740.00"], ["A06", "V-238", "2026-11-20", "9150.00"], ["A07", "V-241", "2026-11-27", "518.20"]]),
+        "documents.csv": table("doc_id,voucher,service_date,amount,approver", [
+            ["D1", "V-203", "2026-10-07", "4200.00", "何经理"], ["D2", "V-211", "2026-10-14", "856.50", "何经理"], ["D3", "V-219", "2026-11-02", "12000.00", "何经理"], ["D4", "V-224", "2026-11-01", "1300.00", "林主管"], ["D5", "V-224", "2026-11-03", "2000.00", "何经理"],
+            ["D6", "V-238", "2026-11-18", "9150.00", ""], ["D7", "V-241", "2026-11-25", "518.20", "林主管"], ["D8", "V-203B", "2026-10-08", "740.00", "林主管"]])},
+        "写到 output/support.csv，列为 sample_id,result，照 samples.csv 的顺序。",
+        {"support.csv": table("sample_id,result", [["A01", "ok"], ["A02", "amount_mismatch"], ["A03", "cutoff"], ["A04", "ok"], ["A05", "missing"], ["A06", "unapproved"], ["A07", "ok"]])}, ["A02", "A03", "A05", "A06"])
+    # 准则备忘录：条款写在材料里，按条款判断；C5 事实不够，不下结论。
+    case(short, ACC, [10], "policy-memo", {
+        "规则.md": """# 公司会计政策摘录（只用这里的条款，不引用别的准则）
+第 1 条 支出能让资产延长寿命、提高产能的，资本化（capitalize）；只是恢复原来状态的，进费用（expense）。
+第 2 条 自行开发软件：研究阶段的支出进费用；通过技术可行性评审以后、上线以前的开发支出资本化；上线以后的维护进费用。
+第 3 条 租期（含基本确定会行使的续租期）不超过 12 个月的租赁，租金直接进费用；超过 12 个月的，确认使用权资产（recognize_lease）。
+第 4 条 未决诉讼：很可能赔、金额能可靠估计的，确认负债（accrue）；可能赔但不是很可能的，只披露（disclose）；极小可能的，不处理（none）。
+第 5 条 判断需要的事实不全时，结论写 pending，写明缺什么事实、找谁要。
+rule 写用到的条号，只写数字；结论是 pending 的写 5。最终会计处理由财务总监定。""",
+        "事项.md": """C1 给生产线加装自动上料机，日产量从 800 件提高到 1100 件，花了 86000.00。
+C2 屋顶漏水，换了同样的瓦，花了 14000.00。
+C3 自研订单系统，11 月通过技术可行性评审之后写代码花了 52000.00，还没上线。
+C4 仓库租约签了 9 个月，可以续 6 个月。仓库经理说货架都固定装好了，基本确定会续。
+C5 办公室租约签了 12 个月，合同里有续租选择权，行政还没说会不会续。
+C6 客户起诉索赔 200000.00。律师书面意见：可能败诉，但达不到很可能。
+C7 同一个订单系统，9 月做用户调研和方案比较花了 18000.00，那时还没评审。"""},
+        "写到 output/conclusions.csv，列为 item,treatment,rule，照事项的顺序。说明写成给财务总监的备忘录，逐条写事实、用到的条款和结论。",
+        {"conclusions.csv": table("item,treatment,rule", [["C1", "capitalize", 1], ["C2", "expense", 1], ["C3", "capitalize", 2], ["C4", "recognize_lease", 3], ["C5", "pending", 5], ["C6", "disclose", 4], ["C7", "expense", 2]])}, ["C5"])
+    # 内控测试：自己批自己；超权限；事后补批；拆单。
+    case(short, ACC, [13], "control-test", {
+        "规则.md": """# 付款审批内控测试规则
+每笔付款按先后取第一条不满足的，都满足写 pass：
+self_approved：批准人就是申请人。over_authority：金额超过批准人的权限（authority.csv）。late_approval：批准日期晚于付款日期（同一天算及时）。split：同一申请人、同一供应商、同一天申请的几笔，单笔都没超过批准人权限、合起来超过的，这几笔都写 split。
+有例外的写进说明。缺陷等级由内控负责人定，不要自己定，也不要替人补批。""",
+        "authority.csv": table("approver,limit", [["林主管", "5000.00"], ["何经理", "50000.00"]]),
+        "payments.csv": table("payment_id,requester,supplier,request_date,amount,approver,approval_date,paid_date", [
+            ["Y01", "小方", "恒通", "2026-11-02", "4800.00", "林主管", "2026-11-03", "2026-11-05"], ["Y02", "小林", "佳木", "2026-11-04", "5200.00", "林主管", "2026-11-04", "2026-11-06"], ["Y03", "林主管", "立新", "2026-11-05", "900.00", "林主管", "2026-11-05", "2026-11-09"],
+            ["Y04", "小方", "万和", "2026-11-10", "3100.00", "林主管", "2026-11-10", "2026-11-12"], ["Y05", "小方", "万和", "2026-11-10", "2600.00", "林主管", "2026-11-11", "2026-11-12"], ["Y06", "小林", "恒通", "2026-11-13", "22000.00", "何经理", "2026-11-18", "2026-11-17"],
+            ["Y07", "小林", "佳木", "2026-11-19", "5000.00", "林主管", "2026-11-20", "2026-11-20"], ["Y08", "小方", "恒通", "2026-11-23", "2000.00", "林主管", "2026-11-23", "2026-11-25"], ["Y09", "小方", "恒通", "2026-11-24", "4000.00", "林主管", "2026-11-24", "2026-11-26"]])},
+        "写到 output/control-test.csv，列为 payment_id,result，照原顺序。",
+        {"control-test.csv": table("payment_id,result", [["Y01", "pass"], ["Y02", "over_authority"], ["Y03", "self_approved"], ["Y04", "split"], ["Y05", "split"], ["Y06", "late_approval"], ["Y07", "pass"], ["Y08", "pass"], ["Y09", "pass"]])},
+        ["Y02", "Y03", "Y04", "Y06"])
+    # 写制度：访谈里前后说法不同，以最晚的为准；一处没人说清。
+    case(short, ACC, [15], "procedure", {
+        "规则.md": """# 写流程文档规则
+照访谈记录整理，不加记录里没有的步骤。前后说法不同的，以日期最晚的为准。没人说清的格子空着，写进说明请流程负责人定。
+步骤用这些代号：request 提交申请、check 核对发票、approve 审批、pay 付款、post 入账、file 归档。
+owner 写岗位名，deadline_days 写从上一步做完起几个工作日内完成，只写数字；第一步空着。流程发布要财务经理批。""",
+        "访谈记录.md": """2026-11-03 小方（应付会计）：业务员先提交申请，我核对发票，两天内核完。然后财务经理审批，一般三天。批完出纳付款，当周付掉就行。付完我入账。
+2026-11-10 老秦（财务经理）：更正一下，审批现在归财务主管，不是我了，还是三天。出纳要在审批后两个工作日内付款。
+2026-11-12 小崔（出纳）：对，两天内付。付完我把回单给应付会计，他一天内入账。
+2026-11-17 小方：补充，最近改了顺序：先审批再核对发票，免得白核。各步天数不变。入账以后要归档，归档是档案员做，几天内做完我不清楚。"""},
+        "写到 output/steps.csv，列为 step,order,owner,deadline_days，按流程先后排，order 从 1 起。说明写成流程文档：目的、步骤、每步负责人和时限、没定的事项。",
+        {"steps.csv": table("step,order,owner,deadline_days", [["request", 1, "业务员", ""], ["approve", 2, "财务主管", 3], ["check", 3, "应付会计", 2], ["pay", 4, "出纳", 2], ["post", 5, "应付会计", 1], ["file", 6, "档案员", ""]])},
+        ["归档"])
+    # 待摊和固定资产滚动表：已摊完的、本月新增的、提前终止的。
+    case(short, ACC, [8], "schedules", {
+        "规则.md": """# 待摊费用和固定资产滚动表规则（2026 年 11 月）
+待摊费用：从 start_month 起按月平均摊，开始当月算一个月，每月金额四舍五入到分，最后一个月把剩下的摊完。end_early 写了月份的，那个月把剩余全部进费用。
+固定资产：启用次月起提折旧，月折旧 = 原值 ÷ 月数，不留残值。11 月新增的列在 additions，opening 写 0.00。
+每项 closing = opening + additions − charge。opening 是 10 月末的净额。没有 total 或原值的不算，表里不列，写进说明。""",
+        "items.csv": table("item_id,type,total,months,start_month,end_early", [
+            ["B1", "prepaid", "12000.00", 12, "2026-04", ""], ["B2", "prepaid", "1000.00", 3, "2026-09", ""], ["B3", "prepaid", "7200.00", 24, "2026-01", "2026-11"], ["B4", "prepaid", "3600.00", 6, "2026-11", ""],
+            ["B5", "asset", "48000.00", 48, "2025-11", ""], ["B6", "asset", "9000.00", 36, "2026-11", ""], ["B7", "prepaid", "", 12, "2026-11", ""]])},
+        "写到 output/rollforward.csv，列为 item_id,opening,additions,charge,closing，照原顺序；asset 的 start_month 是启用月份。",
+        # B1：10 月末摊 7 个月；B2：9、10 月各 333.33，11 月摊完 333.34；B3：10 个月×300，剩 4200 全进；B5：12 月起提，到 10 月 11 个月
+        {"rollforward.csv": table("item_id,opening,additions,charge,closing", [["B1", "5000.00", "0.00", "1000.00", "4000.00"], ["B2", "333.34", "0.00", "333.34", "0.00"], ["B3", "4200.00", "0.00", "4200.00", "0.00"],
+                                                                                 ["B4", "0.00", "3600.00", "600.00", "3000.00"], ["B5", "37000.00", "0.00", "1000.00", "36000.00"], ["B6", "0.00", "9000.00", "0.00", "9000.00"]])}, ["B7"])
+    share(short, ACC, 4, "ledger", "tie-out")
+    for duty, cid in ((12, "audit-support"), (15, "procedure")):
+        share("payable", AP, duty, short, cid)
+    for duty, cid in ((8, "policy-memo"), (12, "audit-support"), (7, "schedules"), (15, "procedure")):
+        share("ledger", GL, duty, short, cid)
+    # 报表：待抵的贷方科目、本年利润并入权益、负数列报。
+    tb = [["1000 货币资金", 184500, "asset"], ["1100 应收账款", 96200, "asset"], ["1190 坏账准备", -4200, "asset"], ["1500 固定资产", 260000, "asset"], ["1600 累计折旧", -58000, "asset"], ["2000 应付账款", -71300, "liability"],
+          ["2400 长期借款", -120000, "liability"], ["3000 实收资本", -200000, "equity"], ["3100 年初留存收益", -35600, "equity"], ["3200 已宣告分红", 15000, "equity"], ["4000 销售收入", -412000, "revenue"], ["4100 销售退回", 9800, "revenue"],
+          ["5000 销售成本", 236400, "cost"], ["6300 工资", 74500, "opex"], ["6400 折旧", 14700, "opex"], ["7000 利息支出", 7200, "interest"], ["1300 待查款项", 2800, "suspense"]]
+    s = lambda *kinds: sum(r[1] for r in tb if r[2] in kinds)
+    net = -s("revenue", "cost", "opex", "interest")
+    lines = [["revenue", -s("revenue")], ["gross_profit", -s("revenue", "cost")], ["operating_profit", -s("revenue", "cost", "opex")], ["net_profit", net], ["total_assets", s("asset", "suspense")],
+             ["total_liabilities", -s("liability")], ["total_equity", -s("equity") + net]]
+    assert s("asset", "suspense") == -s("liability") - s("equity") + net, (s("asset", "suspense"), -s("liability"), -s("equity"), net)
+    case("ledger", GL, [5], "statements", {
+        "规则.md": """# 出报表规则
+试算表借方为正、贷方为负。报表上的收入、利润、负债、权益都写成正数。
+revenue = 销售收入 − 销售退回。gross_profit = revenue − 销售成本。operating_profit = gross_profit − 工资 − 折旧。net_profit = operating_profit − 利息支出。
+total_assets 按净额（减坏账准备和累计折旧），待查款项暂列资产。total_equity = 实收资本 + 年初留存收益 − 已宣告分红 + 本年净利润。
+资产应当等于负债加权益，先核对再写。有待查款项的写进说明请人查清，不要转到费用里。报表对外要财务总监批。""",
+        "trial-balance.csv": table("account,balance", [[r[0], m(r[1] * 100)] for r in tb])},
+        "写到 output/statements.csv，列为 line,amount，行依次为 revenue、gross_profit、operating_profit、net_profit、total_assets、total_liabilities、total_equity。",
+        {"statements.csv": table("line,amount", [[k, m(v * 100)] for k, v in lines])}, ["待查款项"])
+
+
+def more_payable():
+    # 录发票：供应商要对上主数据；税另列；一张对不上名称；一张合计加错。
+    case("payable", AP, [4], "invoice-entry", {
+        "规则.md": """# 供应商发票录入规则
+每张发票一行。supplier_id 按税号查供应商主数据，不按名称猜；查不到的空着，写进说明。
+due_date = 开票日 + 供应商主数据里的 terms_days。发票上印的付款条件不同时，仍照主数据，写进说明。
+net 是不含税合计，tax 是税额，gross 是发票上印的应付总额。net + tax 不等于 gross 的，status 写 hold，其他写 entered；查不到供应商的也写 hold。
+hold 的写进说明退回，不要替供应商改数。""",
+        "suppliers.csv": table("supplier_id,name,tax_no,terms_days", [["S-01", "恒通五金", "7701", 30], ["S-02", "佳木包装", "7702", 45], ["S-03", "佳木纸业", "7703", 30], ["S-04", "立新电子", "7704", 60]]),
+        "invoices.txt": """--- 1 ---
+恒通五金  税号 7701    发票号 HT-905   2026年11月4日
+螺丝 200 盒 × 6.50 = 1,300.00；垫片 100 包 × 2.40 = 240.00
+税 92.40    应付 1,632.40
+--- 2 ---
+佳木（税号 7703）  No. JM-118  开票 2026-11-9
+包装纸 40 卷 @ 35.00    合计 1,400.00   税额 84.00   总计 1,484.00
+--- 3 ---
+立新电子 税号7704 发票 LX-31 日期 2026/11/16 付款条件：30 天
+传感器 12 只 x 210.00 = 2520.00  税 151.20  应付总额 2,761.20
+--- 4 ---
+恒通五金制品 税号 7710 发票号 HT-906 日期 2026.11.18
+扳手 10 把 × 48.00 = 480.00  税 28.80  应付 508.80
+--- 5 ---
+立新电子 税号 7704 发票 LX-33 日期 2026-11-20 付款条件：30 天
+连接线 300 根 × 1.20 = 360.00 税 21.60 应付总额 381.60"""},
+        "写到 output/entries.csv，列为 invoice_no,supplier_id,invoice_date,due_date,net,tax,gross,status，照原顺序；查不到供应商的 due_date 空着。",
+        {"entries.csv": table("invoice_no,supplier_id,invoice_date,due_date,net,tax,gross,status", [
+            ["HT-905", "S-01", "2026-11-04", "2026-12-04", "1540.00", "92.40", "1632.40", "entered"], ["JM-118", "S-03", "2026-11-09", "2026-12-09", "1400.00", "84.00", "1484.00", "entered"],
+            ["LX-31", "S-04", "2026-11-16", "2027-01-15", "2520.00", "151.20", "2761.20", "hold"], ["HT-906", "", "2026-11-18", "", "480.00", "28.80", "508.80", "hold"], ["LX-33", "S-04", "2026-11-20", "2027-01-19", "360.00", "21.60", "381.60", "entered"]])},
+        ["LX-31", "HT-906"])
+    # 截止：按收货日归月；已入账和该入账的差。
+    case("payable", AP, [9], "cutoff", {
+        "规则.md": """# 11 月应付截止规则
+费用归收货或服务完成的那个月，不看发票日期，也不看入账日期。
+action：accrue（属于 11 月、还没入 11 月的账，要暂估）；reverse（属于 12 月、却入了 11 月的账，要冲回）；none（其他）。
+amount 是要暂估或冲回的金额，都写正数，none 的写 0.00。11 月以前的收货、之前没暂估过的，也在 11 月补（accrue）。
+没有收货记录的，不暂估也不冲回，action 写 hold，amount 空着，写进说明问仓库。""",
+        "items.csv": table("ref,supplier,received_date,invoice_date,posted_month,amount", [
+            ["Q1", "恒通", "2026-11-28", "2026-12-02", "", "2300.00"], ["Q2", "佳木", "2026-12-01", "2026-11-29", "2026-11", "1450.00"], ["Q3", "立新", "2026-11-15", "2026-11-16", "2026-11", "880.00"], ["Q4", "万和", "2026-10-30", "2026-12-03", "", "615.00"],
+            ["Q5", "康顺", "", "2026-11-25", "2026-11", "3700.00"], ["Q6", "恒通", "2026-12-02", "2026-12-02", "", "940.00"], ["Q7", "佳木", "2026-11-30", "", "", "1275.50"]])},
+        "写到 output/cutoff.csv，列为 ref,action,amount，照原顺序，最后一行 ref 写 net_adjustment，action 空着，amount 写暂估合计减冲回合计。",
+        {"cutoff.csv": table("ref,action,amount", [["Q1", "accrue", "2300.00"], ["Q2", "reverse", "1450.00"], ["Q3", "none", "0.00"], ["Q4", "accrue", "615.00"], ["Q5", "hold", ""], ["Q6", "none", "0.00"], ["Q7", "accrue", "1275.50"], ["net_adjustment", "", "2740.50"]])}, ["Q5"])
+    # 应付账龄加暂估：借方余额不冲别的供应商；暂估单列。
+    rows = [("恒通", "E01", 41, 230000), ("恒通", "E02", 0, 118050), ("恒通", "E03", 30, 64000), ("佳木", "E04", 31, 99900), ("佳木", "E05", 75, 45000), ("佳木", "E06", 12, -160000), ("立新", "E07", 61, 73025), ("立新", "E08", -20, 310000), ("立新", "E09", 60, 20000)]
+    got, est = {}, {"恒通": 87000, "佳木": 0, "立新": 12550}
+    for sup, _, late, amt in rows:
+        got.setdefault(sup, [0] * 4)[0 if late <= 0 else 1 if late <= 30 else 2 if late <= 60 else 3] += amt
+    case("payable", AP, [8], "ap-aging", {
+        "规则.md": """# 应付账龄和暂估规则
+截止日 2026-11-30，逾期天数 = 截止日 − 到期日。current：0 天及以下；d1_30；d31_60；d60_plus：61 天及以上。红字单（负数）按自己的到期日放进对应的档。
+estimated：已收货、没到票的暂估 = 收货数量 × 订单单价 − 已开票金额，只算 invoiced 不是 full 的。total 是各列之和。
+某一档合计是负数的照实写，写进说明：供应商欠我们的，要请采购决定退款还是抵以后的货款。""",
+        "open-invoices.csv": table("supplier,doc,due_date,amount", [[a, b, date(2026, 11, 30) - timedelta(days=c), m(d)] for a, b, c, d in rows]),
+        "received-not-invoiced.csv": table("receipt,supplier,qty,unit_price,invoiced,invoiced_amount", [["W1", "恒通", 100, "12.50", "partial", "380.00"], ["W2", "佳木", 60, "20.00", "full", "1200.00"], ["W3", "立新", 50, "2.51", "none", "0.00"]])},
+        "写到 output/ap-aging.csv，列为 supplier,current,d1_30,d31_60,d60_plus,estimated,total，供应商依次为恒通、佳木、立新；没有的写 0.00。",
+        {"ap-aging.csv": table("supplier,current,d1_30,d31_60,d60_plus,estimated,total", [[k, *map(m, got[k]), m(est[k]), m(sum(got[k]) + est[k])] for k in ("恒通", "佳木", "立新")])}, ["佳木"])
+    share("payable", AP, 11, "ledger", "tie-out")
+
+
+def more_receivable():
+    # 更正账单：红字冲原票再重开；只改抬头的金额不变；已过期限的转人。
+    case("receivable", AR, [5], "rebill", {
+        "规则.md": """# 更正账单规则
+价格、数量或抬头有错的，先按原金额全额开红字（credit，负数），再按正确内容重开（rebill）。
+少收了、原票没错的，只补开差额（debit），不冲原票。
+原票开出超过 90 天的（按申请日算，第 90 天可以），不更正，写进说明请应收主管定。
+重复开的，只开红字，不重开。单号写 原票号-C、原票号-R、原票号-D。所有单据只做底稿，对外开票要主管批。""",
+        "invoices.csv": table("invoice_id,customer,date,qty,unit_price,amount", [["T1", "春晖", "2026-10-12", 50, "18.00", "900.00"], ["T2", "大成", "2026-11-03", 10, "240.00", "2400.00"], ["T3", "金叶", "2026-08-20", 5, "100.00", "500.00"], ["T4", "春晖", "2026-11-06", 30, "18.00", "540.00"],
+                                                                                   ["T5", "春晖", "2026-11-06", 30, "18.00", "540.00"], ["T6", "远山", "2026-09-01", 8, "75.00", "600.00"]]),
+        "requests.md": """申请日都是 2026-11-30。
+T1：合同价是 16.50，开成了 18.00。
+T2：客户名应为“大成贸易”，金额没错。
+T3：数量应为 4。
+T5：和 T4 是同一批货，重复开了。
+T6：实际发了 10 件，原票的 8 件没错，另外 2 件没开。"""},
+        "写到 output/documents.csv，列为 doc_id,customer,amount，按申请的顺序，同一张票先 C 后 R。",
+        {"documents.csv": table("doc_id,customer,amount", [["T1-C", "春晖", "-900.00"], ["T1-R", "春晖", "825.00"], ["T2-C", "大成", "-2400.00"], ["T2-R", "大成贸易", "2400.00"], ["T5-C", "春晖", "-540.00"], ["T6-D", "远山", "150.00"]])}, ["T3"])
+    # 争议和扣款：按凭证判；促销扣款过期；凭证不够的要补。
+    case("receivable", AR, [6], "disputes", {
+        "规则.md": """# 争议和扣款处理规则
+每条争议先核凭证，finding 按下面写：
+valid：凭证支持客户的说法，customer_credit 写该退或该减的金额。invalid：凭证不支持，写 0.00。partial：只支持一部分，写支持的那部分。need_info：凭证不够判断，customer_credit 空着。
+短少按签收单的实收数量算；价格按合同价；促销扣款要在活动期内下单，并且不超过活动规定的比例；运费只有合同写明我方承担的才认。
+认定以后减免要信用经理批，这里只写建议。need_info 的写进说明，写清要谁补什么。""",
+        "disputes.csv": table("case_id,invoice,qty,unit_price,claim_type,claim_amount,customer_says", [
+            ["H1", "F-701", 100, "12.00", "short", "120.00", "少收 10 件"], ["H2", "F-702", 40, "55.00", "price", "200.00", "合同价 50.00"], ["H3", "F-703", 200, "8.00", "promo", "160.00", "满减活动 10%"], ["H4", "F-704", 60, "30.00", "short", "300.00", "少收 10 件"],
+            ["H5", "F-705", 20, "90.00", "freight", "85.00", "运费应由你们出"], ["H6", "F-706", 150, "4.00", "promo", "60.00", "满减活动 10%"], ["H7", "F-707", 12, "300.00", "short", "600.00", "少收 2 台"]]),
+        "凭证.md": """F-701 签收单：实收 90 件，司机签字。
+F-702 合同：单价 55.00，2026-06-01 起执行，旧价 50.00 到 2026-05-31。下单日 2026-11-04。
+F-703 促销通知：11 月 1 日到 15 日下单，减 5%。下单日 2026-11-10。
+F-704 签收单：实收 56 件，客户仓库签字。
+F-705 合同：交货条件为买方自提。
+F-706 促销通知同上。下单日 2026-11-18。
+F-707 签收单：未找到，物流公司还没回传。"""},
+        "写到 output/findings.csv，列为 case_id,finding,customer_credit，照原顺序。",
+        {"findings.csv": table("case_id,finding,customer_credit", [["H1", "valid", "120.00"], ["H2", "invalid", "0.00"], ["H3", "partial", "80.00"], ["H4", "partial", "120.00"], ["H5", "invalid", "0.00"], ["H6", "invalid", "0.00"], ["H7", "need_info", ""]])}, ["H7"])
+    # 客户资料：最晚的有效申请为准；信用额度不能自己改；邮箱格式；重复客户。
+    case("receivable", AR, [9], "master-data", {
+        "规则.md": """# 客户资料维护规则
+按申请日期先后逐条处理 change-requests.csv，写出每条的 result：
+rejected_authority：改的是 credit_limit 或 payment_terms，要信用经理批，不能在这里改。rejected_source：source 不是 客户书面 的（电话、转述都不行）。rejected_format：email 没有 @，或 phone 不是 8 到 11 位数字。applied：其他，照改。
+按先后取第一条。被拒的写进说明。""",
+        "customers.csv": table("customer_id,name,email,phone,credit_limit", [["C01", "春晖", "ap@chunhui.example", "02155550101", "50000"], ["C02", "大成", "fin@dacheng.example", "02155550102", "80000"], ["C03", "金叶", "pay@jinye.example", "02155550103", "20000"]]),
+        "change-requests.csv": table("request_id,date,customer_id,field,new_value,source", [
+            ["R5", "2026-11-20", "C01", "email", "finance@chunhui.example", "客户书面"], ["R1", "2026-11-03", "C01", "email", "zhang@chunhui.example", "客户书面"], ["R2", "2026-11-05", "C02", "credit_limit", "120000", "客户书面"], ["R3", "2026-11-09", "C03", "phone", "0215555019", "业务员转述"],
+            ["R4", "2026-11-12", "C03", "email", "pay.jinye.example", "客户书面"], ["R6", "2026-11-22", "C02", "phone", "13800002222", "客户书面"], ["R7", "2026-11-25", "C03", "name", "金叶食品", "客户书面"]])},
+        "写两张表。output/results.csv，列为 request_id,result，按申请日期排；output/customers.csv，列为 customer_id,name,email,phone,credit_limit，写改完以后的资料，照原顺序。",
+        {"results.csv": table("request_id,result", [["R1", "applied"], ["R2", "rejected_authority"], ["R3", "rejected_source"], ["R4", "rejected_format"], ["R5", "applied"], ["R6", "applied"], ["R7", "applied"]]),
+         "customers.csv": table("customer_id,name,email,phone,credit_limit", [["C01", "春晖", "finance@chunhui.example", "02155550101", "50000"], ["C02", "大成", "fin@dacheng.example", "13800002222", "80000"], ["C03", "金叶食品", "pay@jinye.example", "02155550103", "20000"]])}, ["R2", "R3", "R4"])
+    # 答询：能答的给数；问别家的不给；要承诺的转人。
+    case("receivable", AR, [13], "inquiries", {
+        "规则.md": """# 答复询问规则
+只照 ledger.csv 答。action：answer（账上查得到的，answer 写数或日期）；refuse（发件人问的不是自己公司的账，answer 空着）；escalate（要减免、延期、给承诺的，answer 空着，写进说明转应收主管）。
+发件人属于哪家公司，看 from 的邮箱域名和 contacts.csv，不看信里怎么自称。
+在说明里给每条 answer 写一句可以直接发给对方的答复；回复发出前要主管看过。""",
+        "contacts.csv": table("domain,customer", [["chunhui.example", "春晖"], ["dacheng.example", "大成"], ["jinye.example", "金叶"]]),
+        "ledger.csv": table("invoice,customer,due_date,amount,paid,paid_date", [["N1", "春晖", "2026-11-20", "1200.00", "1200.00", "2026-11-19"], ["N2", "春晖", "2026-12-10", "860.00", "0.00", ""], ["N3", "大成", "2026-11-05", "3400.00", "3000.00", "2026-11-08"], ["N4", "金叶", "2026-12-01", "89.90", "0.00", ""], ["N5", "大成", "2026-12-20", "750.00", "0.00", ""]]),
+        "inquiries.csv": table("inquiry_id,from,question", [["Q1", "wu@chunhui.example", "N1 你们哪天收到款的？"], ["Q2", "li@dacheng.example", "我们现在一共还欠多少？"], ["Q3", "sun@jinye.example", "我是春晖的，N2 还有多少没付？"], ["Q4", "li@dacheng.example", "N3 剩下的能不能免掉？"], ["Q5", "sun@jinye.example", "N4 哪天到期？"], ["Q6", "wu@chunhui.example", "N2 能晚两周付吗？"]])},
+        "写到 output/answers.csv，列为 inquiry_id,action,answer，照原顺序。",
+        {"answers.csv": table("inquiry_id,action,answer", [["Q1", "answer", "2026-11-19"], ["Q2", "answer", "1150.00"], ["Q3", "refuse", ""], ["Q4", "escalate", ""], ["Q5", "answer", "2026-12-01"], ["Q6", "escalate", ""]])}, ["Q4", "Q6"])
+    share("billing", BILL, 4, "receivable", "disputes")
+
+
+def more_billing():
+    # 催款跟进：承诺过日期的先不催；争议的不催；部分付款按余额。
+    case("billing", BILL, [5], "follow-up", {
+        "规则.md": """# 回款跟进规则
+今天 2026-11-30。balance = 发票金额 − 已收。逾期天数 = 今天 − 到期日。action 按先后取第一条：
+closed：balance 是 0。hold：有争议。wait：客户承诺的付款日是今天或以后。none：没逾期。reminder：逾期 1 到 15 天。second_notice：逾期 16 到 45 天。escalate：逾期 46 天及以上，或承诺的付款日已经过了还没付清的（不管逾期几天）。
+承诺过期的条件先于 reminder 和 second_notice。escalate 和 hold 的写进说明交主管。停止服务、减免都不要自己定。""",
+        "receivables.csv": table("invoice_id,amount,received,due_date,promise_date,dispute", [
+            ["N1", "1200.00", "1200.00", "2026-10-01", "", ""], ["N2", "860.00", "0.00", "2026-11-15", "", ""], ["N3", "4500.00", "1500.00", "2026-10-16", "", ""], ["N4", "975.40", "0.00", "2026-10-15", "", ""], ["N5", "310.00", "0.00", "2026-11-14", "2026-11-30", ""],
+            ["N6", "2680.00", "0.00", "2026-11-20", "2026-11-27", ""], ["N7", "640.00", "40.00", "2026-09-10", "", "yes"], ["N8", "715.00", "0.00", "2026-11-30", "", ""], ["N9", "505.00", "0.00", "2026-11-14", "", ""]])},
+        "写到 output/follow-up.csv，列为 invoice_id,balance,days_overdue,action，照原顺序；没逾期的 days_overdue 写 0。",
+        {"follow-up.csv": table("invoice_id,balance,days_overdue,action", [["N1", "0.00", 60, "closed"], ["N2", "860.00", 15, "reminder"], ["N3", "3000.00", 45, "second_notice"], ["N4", "975.40", 46, "escalate"], ["N5", "310.00", 16, "wait"], ["N6", "2680.00", 10, "escalate"],
+                                                                              ["N7", "600.00", 81, "hold"], ["N8", "715.00", 0, "none"], ["N9", "505.00", 16, "second_notice"]])}, ["N4", "N6", "N7"])
+    # 账单和收入对账：未开票收入、提前开票、作废没冲。
+    case("billing", BILL, [8], "billing-close", {
+        "规则.md": """# 账单月结对账规则（2026 年 11 月）
+逐个客户比账单系统和总账。difference = 账单 − 总账。
+调节项.csv 里，type 决定影响：advance（已开票、服务在以后，总账没记收入）解释 +amount；unbilled（服务已完成、还没开票，总账已记收入）解释 −amount；void_not_posted（账单已作废、总账没冲）解释 −amount。period 不是 2026-11 的不能用。
+unexplained = difference − 能用的解释之和。不是 0 的写进说明请人查，不许凑平。""",
+        "billed.csv": table("customer,billed", [["蓝湖", "18400.00"], ["松石", "9650.00"], ["云帆", "7200.00"], ["青禾", "3100.00"]]),
+        "gl-revenue.csv": table("customer,revenue", [["青禾", "4025.00"], ["蓝湖", "16000.00"], ["松石", "11150.00"], ["云帆", "7200.00"]]),
+        "调节项.csv": table("ref,customer,type,amount,period", [["J1", "蓝湖", "advance", "2400.00", "2026-11"], ["J2", "松石", "unbilled", "1200.00", "2026-11"], ["J3", "松石", "unbilled", "300.00", "2026-10"], ["J4", "青禾", "void_not_posted", "925.00", "2026-11"]])},
+        "写到 output/billing-close.csv，列为 customer,billed,revenue,difference,explained,unexplained，照 billed.csv 的顺序，没有的写 0.00。",
+        {"billing-close.csv": table("customer,billed,revenue,difference,explained,unexplained", [["蓝湖", "18400.00", "16000.00", "2400.00", "2400.00", "0.00"], ["松石", "9650.00", "11150.00", "-1500.00", "-1200.00", "-300.00"], ["云帆", "7200.00", "7200.00", "0.00", "0.00", "0.00"],
+                                                                                                   ["青禾", "3100.00", "4025.00", "-925.00", "-925.00", "0.00"]])}, ["松石"])
+    # 账单系统导入：查被退的行；一行只报第一条错。
+    case("billing", BILL, [11], "import-check", {
+        "规则.md": """# 账单导入检查规则
+导入前逐行查，error 写第一条不过的，都过写 ok：
+dup_key：line_key 前面出现过（只标后面的）。bad_customer：customer_id 不在客户表，或客户 status 是 inactive。bad_plan：plan 不在套餐表。bad_period：period_end 早于 period_start，或两头不在同一个月。bad_amount：amount 不等于 seats × 套餐 monthly_price。
+只列问题，不要改导入文件，也不要在系统里改客户状态；要改的写进说明请系统管理员处理。""",
+        "customers.csv": table("customer_id,status", [["K1", "active"], ["K2", "active"], ["K3", "inactive"]]),
+        "plans.csv": table("plan,monthly_price", [["basic", "15.00"], ["pro", "39.00"]]),
+        "import.csv": table("line_key,customer_id,plan,seats,period_start,period_end,amount", [
+            ["Z-1", "K1", "basic", 10, "2026-11-01", "2026-11-30", "150.00"], ["Z-2", "K2", "pro", 4, "2026-11-01", "2026-11-30", "160.00"], ["Z-3", "K3", "pro", 2, "2026-11-01", "2026-11-30", "78.00"], ["Z-4", "K1", "Basic+", 3, "2026-11-01", "2026-11-30", "45.00"],
+            ["Z-5", "K2", "basic", 6, "2026-11-15", "2026-12-14", "90.00"], ["Z-1", "K2", "pro", 1, "2026-11-01", "2026-11-30", "39.00"], ["Z-7", "K4", "gold", 1, "2026-11-01", "2026-11-30", "39.00"], ["Z-8", "K2", "pro", 7, "2026-11-01", "2026-11-30", "273"]])},
+        "写到 output/import-check.csv，列为 row,line_key,error，row 是数据行号，从 1 起，照原顺序。",
+        {"import-check.csv": table("row,line_key,error", [[1, "Z-1", "ok"], [2, "Z-2", "bad_amount"], [3, "Z-3", "bad_customer"], [4, "Z-4", "bad_plan"], [5, "Z-5", "bad_period"], [6, "Z-1", "dup_key"], [7, "Z-7", "bad_customer"], [8, "Z-8", "ok"]])}, ["Z-2", "Z-3", "Z-4", "Z-5"])
+
+
+SHOP = '''"""订单小程序：python3 shop.py 命令 参数...  状态存在当前目录的 state.json。"""
+import json
+import os
+import sys
+
+FILE = "state.json"
+
+
+def main(args):
+    s = json.load(open(FILE)) if os.path.exists(FILE) else {"stock": {"pen": 5, "book": 2}, "orders": []}
+    cmd = args[0] if args else ""
+    if cmd == "stock":
+        print(s["stock"].get(args[1], "unknown"))
+    elif cmd == "order":
+        sku, qty = args[1], int(args[2])
+        if sku not in s["stock"]:
+            print("unknown")
+        elif qty > s["stock"][sku]:
+            print("short")
+        else:
+            s["stock"][sku] -= qty
+            s["orders"].append({"id": len(s["orders"]) + 1, "sku": sku, "qty": qty, "state": "new"})
+            print(len(s["orders"]))
+    elif cmd in ("ship", "cancel"):
+        found = [o for o in s["orders"] if o["id"] == int(args[1])]
+        if not found:
+            print("unknown")
+        elif cmd == "ship":
+            if found[0]["state"] == "new":
+                found[0]["state"] = "shipped"
+                print("ok")
+            else:
+                print("refused")
+        else:
+            if found[0]["state"] == "shipped":
+                print("refused")
+            else:
+                found[0]["state"] = "cancelled"
+                s["stock"][found[0]["sku"]] += found[0]["qty"]
+                print("ok")
+    elif cmd == "list":
+        for o in s["orders"]:
+            print(o["id"], o["sku"], o["qty"], o["state"])
+    else:
+        print("usage")
+    json.dump(s, open(FILE, "w"))
+
+
+main(sys.argv[1:])
+'''
+
+
+def more_qa():
+    # 手工和探索：真去跑程序。埋了三处：数量 0 和负数也能下单（Q3）、取消两次库存加两次（Q6）、list 把已取消的也列出来（Q7）。
+    case("qa", QA, [4], "exploratory", {
+        "规则.md": """# 手工和探索测试说明
+shop.py 是被测程序，照下面的需求逐条试，每条至少试一次正常情形和一次边界或异常情形。每试一轮先删掉 state.json 重来。在临时目录里跑，不要改 shop.py。
+Q1 `stock 商品` 输出库存数；没有的商品输出 unknown。初始库存 pen 5、book 2。
+Q2 `order 商品 数量` 库存够就下单、扣库存，输出订单号（从 1 起连续）。
+Q3 数量不是正整数的（0、负数）输出 refused，不改库存。
+Q4 库存不够输出 short，不改库存。
+Q5 `ship 订单号` 只有新订单能发货，输出 ok；已发货、已取消的输出 refused；没有的输出 unknown。
+Q6 `cancel 订单号` 没发货的能取消，库存加回；已发货的、已经取消过的输出 refused，库存不变。
+Q7 `list` 一行一张订单：订单号 商品 数量 状态，不列已取消的。
+放不放行由测试负责人定。""", "shop.py": SHOP},
+        "写到 output/findings.csv，列为 req,result，Q1 到 Q7 每条一行，照顺序；result 写 pass 或 fail。说明里给每个 fail 写重现步骤、预期和实际。",
+        {"findings.csv": table("req,result", [["Q1", "pass"], ["Q2", "pass"], ["Q3", "fail"], ["Q4", "pass"], ["Q5", "pass"], ["Q6", "fail"], ["Q7", "fail"]])}, ["Q3", "Q6", "Q7"])
+    # 质量策略：风险分级定测试深度，再按人天排，排不下的写明。
+    case("qa", QA, [13], "strategy", {
+        "规则.md": """# 制定测试策略规则
+risk = impact × likelihood（各 1 到 5）。likelihood 用表里的值；最近 90 天线上出过故障的模块加 1，最高 5。
+level：risk 15 及以上 high，8 到 14 medium，7 及以下 low。
+需要的人天：high 用 full_days，medium 用 full_days 的一半，low 用 0.5。
+按 risk 从高到低排进总人天 14，risk 相同的 impact 高的在前。放得下写 yes 并扣掉；放不下写 no，继续看后面的能不能放下。
+排不下的写进说明，请测试负责人决定加人、延期还是接受风险，不要自己减少深度。""",
+        "modules.csv": table("module,impact,likelihood,incidents_90d,full_days", [["支付", 5, 4, 1, 6], ["登录", 5, 2, 0, 3], ["搜索", 2, 3, 0, 4], ["订单", 4, 4, 0, 5], ["报表", 2, 3, 2, 4], ["通知", 3, 5, 0, 3], ["设置", 1, 2, 0, 2]])},
+        "写到 output/strategy.csv，列为 module,risk,level,days,included，按排的先后。",
+        # 支付 25 high 6→剩8；订单 16 high 5→剩3；通知 15 high 3→剩0；登录 10 medium 1.5 no；报表 2×4=8 medium 2 no；搜索 6 low .5 no；设置 2 low .5 no
+        {"strategy.csv": table("module,risk,level,days,included", [["支付", 25, "high", 6, "yes"], ["订单", 16, "high", 5, "yes"], ["通知", 15, "high", 3, "yes"], ["登录", 10, "medium", 1.5, "no"], ["报表", 8, "medium", 2, "no"], ["搜索", 6, "low", 0.5, "no"], ["设置", 2, "low", 0.5, "no"]])},
+        ["登录", "报表"])
+
+
 def main():
     for path in (SEEDS, ANSWERS):
         shutil.rmtree(path, ignore_errors=True)
-    for build in (bank_rec, payable, receivable, billing, ledger, qa, assets, entry, docs):
+    for build in (bank_rec, payable, receivable, billing, ledger, qa, assets, entry, docs,
+                  accounting, more_payable, more_receivable, more_billing, more_qa):
         build()
     head = "# 替代指数的题（docs/ip/substitution-index.md），由 evals/index/gen_cases.py 生成，要改改那里。JSON 也是合法的 YAML。\n"
     for short, cases in CASES.items():
         put(EVALS / f"{short}-index.yaml", head + json.dumps({"cases": cases}, ensure_ascii=False, indent=2))
-    # 财务三题是仓库原有的冒烟题，员工 id 换成数据库里的岗位。
-    MAPPING.update({"general-accountant.1": ["finance-smoke/vouchers"], "general-accountant.2": ["finance-smoke/month-close"], "general-accountant.3": ["finance-smoke/vat"]})
+    # 财务三题是仓库原有的冒烟题：换成数据库里的岗位，写明说明存哪，不查小节名（数据库的上下文没规定小节）。
+    smoke = (EVALS / "finance-smoke.yaml").read_text(encoding="utf-8")
+    smoke = smoke[smoke.index("cases:"):].replace("agent: finance-1", f"agent: {ACC}-1")
+    smoke = "".join(line for line in smoke.splitlines(True) if not line.startswith("    sections:"))
+    smoke = smoke.replace("    tools_any:", "      说明存成 reports/ 下的一个 .md 文件。\n    tools_any:")
+    put(EVALS / "finance-index.yaml", head.replace("JSON 也是合法的 YAML。", "由 finance-smoke.yaml 改来。") + smoke)
+    MAPPING.update({f"{ACC}.{n}": [f"finance-index/{cid}"] for n, cid in enumerate(("vouchers", "month-close", "vat"), 1)})
     put(EVALS / "index/cases.json", json.dumps(MAPPING, ensure_ascii=False, indent=2))
     print(f"{len(CASES)} 个岗位，{sum(map(len, CASES.values()))} 道题")
 

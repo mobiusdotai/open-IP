@@ -2,7 +2,7 @@
 """替代指数：把 `ip eval --out` 的结果按岗位职责加权，算分、排名。口径见 docs/ip/substitution-index.md。
 
   python3 evals/index/index.py --roles evals/index/roles --runs 结果目录 [--runs 另一个] --out 输出目录
-  python3 evals/index/index.py --db openip-jd.sqlite --market US --cases cases.json --runs 结果目录 --out 输出目录
+  python3 evals/index/index.py --db openip-jd.sqlite --cases cases.json --runs 结果目录 --out 输出目录
   python3 evals/index/index.py --db openip-jd.sqlite --emit-config ip.yaml --model glm/glm-5.4
   python3 evals/index/index.py --self-test
 
@@ -23,7 +23,6 @@ from pathlib import Path
 
 RANK_LINE = 0.70  # 实测覆盖到这么多职责权重才上榜
 MIN_RUNS = 2  # 每题至少跑几遍才上榜
-MIN_JDS = 20  # 真实 JD 不到这么多份，提及率不拿来当权重（和数据库 role_status 的 checked 同一条线）
 # 这类失败是网络或预算的事，不是员工做错：不计分，要补跑。用满步数、超时没做完照旧算没过。
 INFRA = ("网络错误", "今天的模型费用已达上限")
 # 不带上下文的员工不知道小节叫什么，比上下文提升时两边都不看这一项。
@@ -98,24 +97,25 @@ def score(role, rows, field="pass"):
     return out
 
 
-def roles_from_db(path, market, cases):
-    """职责清单来自岗位数据库。JD 不够的岗位各条职责同样重，`weights` 写明。"""
+def roles_from_db(path, cases):
+    """职责清单来自岗位数据库。没照 JD 核全的岗位各条职责同样重，不排名次。"""
     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     known, roles = set(), []
-    for role_id, name in db.execute("SELECT role_id, name_cn FROM roles ORDER BY rank").fetchall():
+    for role_id, name, count, evidence in db.execute(
+            "SELECT role_id, name_cn, jd_count, evidence FROM role_status ORDER BY rank").fetchall():
+        checked = evidence == "checked"
         duties = db.execute(
-            "SELECT d.duty_id, d.name, d.human_only, m.hits, m.sample, d.origin FROM duties d "
-            "LEFT JOIN duty_mentions m ON m.duty_id = d.duty_id AND m.market = ? "
-            "WHERE d.role_id = ? ORDER BY d.seq", (market, role_id)).fetchall()
+            "SELECT d.duty_id, d.name, d.human_only, d.generic, m.hits, m.sample FROM duties d "
+            "LEFT JOIN duty_mentions_all m USING (duty_id) WHERE d.role_id = ? ORDER BY d.seq", (role_id,)).fetchall()
         known.update(d[0] for d in duties)
-        sample = min((d[4] or 0) for d in duties)
-        # 有一条职责一次都没数到，多半是关键词没写对，也不拿来当权重。
-        by_jd = sample >= MIN_JDS and all(d[3] for d in duties)
+        # 泛词职责（“改进流程”“跨部门协作”）的提及率在别的岗位也一样高，当不了权重；一次没提到的权重是 0。
+        used = [d for d in duties if not (checked and (d[3] or not d[4]))]
         roles.append({
-            "id": role_id, "name": name, "draft": any(d[5] == "summarized" for d in duties),
-            "weights": f"{sample} 份 JD" if by_jd else "等权（JD 不够）",
-            "duties": [{"id": d[0], "name": d[1], "jd_rate": d[3] / d[4] if by_jd else 1.0,
-                        "human": bool(d[2]), "cases": cases.get(d[0], [])} for d in duties]})
+            "id": role_id, "name": name, "draft": not checked,
+            "weights": f"{count} 份 JD" if checked else "等权（JD 不够）",
+            "generic": len(duties) - len(used),
+            "duties": [{"id": d[0], "name": d[1], "jd_rate": d[4] / d[5] if checked else 1.0,
+                        "human": bool(d[2]), "cases": [] if d[2] else cases.get(d[0], [])} for d in used]})
     if unknown := set(cases) - known:
         sys.exit(f"cases 里有数据库没有的职责：{'、'.join(sorted(unknown))}")
     return roles
@@ -168,7 +168,7 @@ def board(roles, rows):
         reasons = []
         if role.get("draft"):
             # 归纳的清单只有三四条核心职责，分母小，指数会虚高。
-            reasons.append("职责清单是归纳的，还没照 JD 核全")
+            reasons.append("职责清单还没照 JD 核全")
         if s["covered"] < RANK_LINE - 1e-9:
             reasons.append(f"实测只覆盖 {s['covered']:.0%} 的职责")
         if (s["min_runs"] or 0) < MIN_RUNS:
@@ -240,7 +240,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--roles", type=Path)
     parser.add_argument("--db", type=Path)
-    parser.add_argument("--market", default="US")
     parser.add_argument("--cases", type=Path)
     parser.add_argument("--emit-config", type=Path)
     parser.add_argument("--model", default="glm/glm-5.4")
@@ -257,7 +256,7 @@ def main():
     if not ((args.roles or (args.db and args.cases)) and args.runs and args.out):
         parser.error("要写 --roles（或 --db 加 --cases）、--runs、--out")
     if args.db:
-        roles = roles_from_db(args.db, args.market, json.loads(args.cases.read_text(encoding="utf-8")))
+        roles = roles_from_db(args.db, json.loads(args.cases.read_text(encoding="utf-8")))
     else:
         roles = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(args.roles.glob("*.json"))]
     rows, skipped = load_runs(args.runs)

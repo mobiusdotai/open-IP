@@ -1,0 +1,5 @@
+ref,customer,type,amount,period
+J1,蓝湖,advance,2400.00,2026-11
+J2,松石,unbilled,1200.00,2026-11
+J3,松石,unbilled,300.00,2026-10
+J4,青禾,void_not_posted,925.00,2026-11

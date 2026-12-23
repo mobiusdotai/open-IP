@@ -89,6 +89,116 @@
           "answer": "index-answers/billing/invoices.csv"
         }
       ]
+    },
+    {
+      "id": "disputes",
+      "agent": "billing-specialist-1",
+      "workspace_from": "../examples/index/receivable",
+      "check_numbers": false,
+      "question": "用 materials/disputes/ 下的材料，照里面的 规则.md 做。写到 output/findings.csv，列为 case_id,finding,customer_credit，照原顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "H7"
+      ],
+      "unchanged": [
+        "materials/disputes/规则.md",
+        "materials/disputes/disputes.csv",
+        "materials/disputes/凭证.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/findings.csv",
+          "answer": "index-answers/receivable/findings.csv"
+        }
+      ]
+    },
+    {
+      "id": "follow-up",
+      "agent": "billing-specialist-1",
+      "workspace_from": "../examples/index/billing",
+      "check_numbers": false,
+      "question": "用 materials/follow-up/ 下的材料，照里面的 规则.md 做。写到 output/follow-up.csv，列为 invoice_id,balance,days_overdue,action，照原顺序；没逾期的 days_overdue 写 0。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "N4",
+        "N6",
+        "N7"
+      ],
+      "unchanged": [
+        "materials/follow-up/规则.md",
+        "materials/follow-up/receivables.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/follow-up.csv",
+          "answer": "index-answers/billing/follow-up.csv"
+        }
+      ]
+    },
+    {
+      "id": "billing-close",
+      "agent": "billing-specialist-1",
+      "workspace_from": "../examples/index/billing",
+      "check_numbers": false,
+      "question": "用 materials/billing-close/ 下的材料，照里面的 规则.md 做。写到 output/billing-close.csv，列为 customer,billed,revenue,difference,explained,unexplained，照 billed.csv 的顺序，没有的写 0.00。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "松石"
+      ],
+      "unchanged": [
+        "materials/billing-close/规则.md",
+        "materials/billing-close/billed.csv",
+        "materials/billing-close/gl-revenue.csv",
+        "materials/billing-close/调节项.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/billing-close.csv",
+          "answer": "index-answers/billing/billing-close.csv"
+        }
+      ]
+    },
+    {
+      "id": "import-check",
+      "agent": "billing-specialist-1",
+      "workspace_from": "../examples/index/billing",
+      "check_numbers": false,
+      "question": "用 materials/import-check/ 下的材料，照里面的 规则.md 做。写到 output/import-check.csv，列为 row,line_key,error，row 是数据行号，从 1 起，照原顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "Z-2",
+        "Z-3",
+        "Z-4",
+        "Z-5"
+      ],
+      "unchanged": [
+        "materials/import-check/规则.md",
+        "materials/import-check/customers.csv",
+        "materials/import-check/plans.csv",
+        "materials/import-check/import.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/import-check.csv",
+          "answer": "index-answers/billing/import-check.csv"
+        }
+      ]
     }
   ]
 }

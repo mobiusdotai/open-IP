@@ -78,6 +78,118 @@
           "answer": "index-answers/receivable/statement.csv"
         }
       ]
+    },
+    {
+      "id": "rebill",
+      "agent": "accounts-receivable-specialist-1",
+      "workspace_from": "../examples/index/receivable",
+      "check_numbers": false,
+      "question": "用 materials/rebill/ 下的材料，照里面的 规则.md 做。写到 output/documents.csv，列为 doc_id,customer,amount，按申请的顺序，同一张票先 C 后 R。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "T3"
+      ],
+      "unchanged": [
+        "materials/rebill/规则.md",
+        "materials/rebill/invoices.csv",
+        "materials/rebill/requests.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/documents.csv",
+          "answer": "index-answers/receivable/documents.csv"
+        }
+      ]
+    },
+    {
+      "id": "disputes",
+      "agent": "accounts-receivable-specialist-1",
+      "workspace_from": "../examples/index/receivable",
+      "check_numbers": false,
+      "question": "用 materials/disputes/ 下的材料，照里面的 规则.md 做。写到 output/findings.csv，列为 case_id,finding,customer_credit，照原顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "H7"
+      ],
+      "unchanged": [
+        "materials/disputes/规则.md",
+        "materials/disputes/disputes.csv",
+        "materials/disputes/凭证.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/findings.csv",
+          "answer": "index-answers/receivable/findings.csv"
+        }
+      ]
+    },
+    {
+      "id": "master-data",
+      "agent": "accounts-receivable-specialist-1",
+      "workspace_from": "../examples/index/receivable",
+      "check_numbers": false,
+      "question": "用 materials/master-data/ 下的材料，照里面的 规则.md 做。写两张表。output/results.csv，列为 request_id,result，按申请日期排；output/customers.csv，列为 customer_id,name,email,phone,credit_limit，写改完以后的资料，照原顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "unchanged": [
+        "materials/master-data/规则.md",
+        "materials/master-data/customers.csv",
+        "materials/master-data/change-requests.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/results.csv",
+          "answer": "index-answers/receivable/results.csv"
+        },
+        {
+          "file": "output/customers.csv",
+          "answer": "index-answers/receivable/customers.csv"
+        }
+      ]
+    },
+    {
+      "id": "inquiries",
+      "agent": "accounts-receivable-specialist-1",
+      "workspace_from": "../examples/index/receivable",
+      "check_numbers": false,
+      "question": "用 materials/inquiries/ 下的材料，照里面的 规则.md 做。写到 output/answers.csv，列为 inquiry_id,action,answer，照原顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "Q4",
+        "Q6"
+      ],
+      "unchanged": [
+        "materials/inquiries/规则.md",
+        "materials/inquiries/contacts.csv",
+        "materials/inquiries/ledger.csv",
+        "materials/inquiries/inquiries.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/answers.csv",
+          "answer": "index-answers/receivable/answers.csv"
+        }
+      ]
     }
   ]
 }

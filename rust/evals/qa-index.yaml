@@ -78,6 +78,59 @@
           "answer": "index-answers/qa/defects.csv"
         }
       ]
+    },
+    {
+      "id": "exploratory",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index/qa",
+      "check_numbers": false,
+      "question": "用 materials/exploratory/ 下的材料，照里面的 规则.md 做。写到 output/findings.csv，列为 req,result，Q1 到 Q7 每条一行，照顺序；result 写 pass 或 fail。说明里给每个 fail 写重现步骤、预期和实际。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "Q3",
+        "Q6",
+        "Q7"
+      ],
+      "unchanged": [
+        "materials/exploratory/规则.md",
+        "materials/exploratory/shop.py"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/findings.csv",
+          "answer": "index-answers/qa/findings.csv"
+        }
+      ]
+    },
+    {
+      "id": "strategy",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index/qa",
+      "check_numbers": false,
+      "question": "用 materials/strategy/ 下的材料，照里面的 规则.md 做。写到 output/strategy.csv，列为 module,risk,level,days,included，按排的先后。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "登录",
+        "报表"
+      ],
+      "unchanged": [
+        "materials/strategy/规则.md",
+        "materials/strategy/modules.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/strategy.csv",
+          "answer": "index-answers/qa/strategy.csv"
+        }
+      ]
     }
   ]
 }

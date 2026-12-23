@@ -1,0 +1,10 @@
+payment_id,result
+Y01,pass
+Y02,over_authority
+Y03,self_approved
+Y04,split
+Y05,split
+Y06,late_approval
+Y07,pass
+Y08,pass
+Y09,pass

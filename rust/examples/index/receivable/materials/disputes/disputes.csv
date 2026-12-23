@@ -1,0 +1,8 @@
+case_id,invoice,qty,unit_price,claim_type,claim_amount,customer_says
+H1,F-701,100,12.00,short,120.00,少收 10 件
+H2,F-702,40,55.00,price,200.00,合同价 50.00
+H3,F-703,200,8.00,promo,160.00,满减活动 10%
+H4,F-704,60,30.00,short,300.00,少收 10 件
+H5,F-705,20,90.00,freight,85.00,运费应由你们出
+H6,F-706,150,4.00,promo,60.00,满减活动 10%
+H7,F-707,12,300.00,short,600.00,少收 2 台

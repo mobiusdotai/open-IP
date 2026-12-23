@@ -1,0 +1,10 @@
+invoice_id,balance,days_overdue,action
+N1,0.00,60,closed
+N2,860.00,15,reminder
+N3,3000.00,45,second_notice
+N4,975.40,46,escalate
+N5,310.00,16,wait
+N6,2680.00,10,escalate
+N7,600.00,81,hold
+N8,715.00,0,none
+N9,505.00,16,second_notice

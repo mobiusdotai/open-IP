@@ -27,9 +27,9 @@
 
 不满足的岗位照样列出分数，但不排名次，并写明原因。脚本查这三条，只有“同一版岗位说明”要人保证。70% 和 2 遍都是先定的数，可以改（`index.py` 顶上）。
 
-第 3 条最要紧。同样八题次的财务记录，照 277 份 JD 的 11 条职责算是 33.3，照数据库第一版归纳的 3 条核心职责算是 91.7：清单里只有好交付的核心职责，指数就虚高，岗位之间也没法比。数据库里 `duties.origin = summarized` 的岗位因此都不排名次。
+第 3 条最要紧。同样八题次的财务记录，照中文 JD 的 11 条职责算是 33.3，照数据库第一版归纳的 3 条核心职责算是 91.7：清单里只有好交付的核心职责，指数就虚高，岗位之间也没法比。数据库 `role_status.evidence` 是 `checked` 的岗位才排名次；其他岗位各条职责按同样的权重算，“权重依据”一列写“等权”。
 
-真实 JD 不到 20 份时，各条职责按同样的权重算，“权重依据”一列写“等权”。
+数据库里标了 `generic` 的职责（“改进流程”“跨部门协作”这类）不进分母：它们的关键词在别的岗位 JD 里也一样常见，提及率说明不了这个岗位。标了“只能由人做”的职责多数同时是泛词，所以**只能由人做的部分会被低估，指数偏高**。
 
 排行榜另外列出：
 
@@ -45,9 +45,9 @@
 
 ```
 python3 evals/index/index.py --db openip-jd.sqlite --emit-config ip.yaml     # 每个岗位的上下文写成 ip.yaml 的岗位
-ip eval --config ip.yaml --set evals/finance-smoke.yaml --out runs/finance-smoke/run1.json
-ip eval --config ip.yaml --set evals/finance-smoke.yaml --bare --out runs/finance-smoke/bare1.json
-python3 evals/index/index.py --db openip-jd.sqlite --market US --cases cases.json --runs runs --out board
+ip eval --config ip.yaml --set evals/finance-index.yaml --out runs/finance-index/run1.json
+ip eval --config ip.yaml --set evals/finance-index.yaml --bare --out runs/finance-index/bare1.json
+python3 evals/index/index.py --db openip-jd.sqlite --cases cases.json --runs runs --out board
 ```
 
 生成的配置开着 bubblewrap 沙箱、断网，机器上要装 `bubblewrap`。不在数据库里的岗位写成 `rust/evals/index/roles/` 那样的 JSON，用 `--roles` 代替 `--db`。最后一条不调模型，写出 `board/leaderboard.md` 和 `board/leaderboard.csv`。`--self-test` 用手算的例子核对算法。
@@ -71,17 +71,21 @@ python3 evals/index/index.py --db openip-jd.sqlite --market US --cases cases.jso
 
 ## 前 10 个岗位的题
 
-用户 2026-12-23 在卡片上选了先测前 10 个岗位，用 GLM。财务用仓库原有的 3 道冒烟题，另外 9 个岗位新出 29 道，数据库第一版的每条核心职责一道（`rust/evals/<岗位>-index.yaml`，对应关系在 `rust/evals/index/cases.json`）。
+用户 2026-12-23 在卡片上选了先测前 10 个岗位，用 GLM。一共 59 道（`rust/evals/*-index.yaml`，对应关系在 `rust/evals/index/cases.json`），其中财务 3 道由原有的冒烟题改来。几个岗位有同一条职责的，用同一道题。
+
+- **能排名次的 6 个**：财务、应付会计、应收会计、开票专员、总账会计、软件测试工程师。职责清单照英文 JD 核全过，题覆盖 73% 到 77% 的权重。
+- **只列分数的 4 个**：银行对账专员、数据录入专员、文档与档案管理专员的 JD 不足 20 份，固定资产会计没有 JD。
+
+提及率靠关键词数，建库时抽看 60 处约有 11 处数错；JD 全是英文，偏科技类公司。
 
 - 材料是编的，规则写在材料里，不涉及哪国的税法。题、材料、标准答案都由 `rust/evals/index/gen_cases.py` 生成，要改改它。
-- 27 道和标准答案逐格比表。软件测试的“写用例”“写自动化脚本”没有唯一答案：员工的测试要让正确的代码通过，还要抓住故意改坏的几个版本。
+- 除了两道，都和标准答案逐格比表。软件测试的“写用例”“写自动化脚本”没有唯一答案：员工的测试要让正确的代码通过，还要抓住故意改坏的几个版本。
 - 题面不要求小节名，带和不带上下文的一样公平。
 - 题和判分在任何真实模型运行之前定好。跑完以后要放宽判分，就在记录里同时写改之前和改之后的分数。
 - 每条职责只有一道题，只考到这条职责的一种情形；题也比真实工作干净，所以分数会偏高。
 
 ## 还没做的
 
-- 用真实模型跑这 32 道题：带和不带上下文各 2 遍。
-- 数据库的职责清单照 JD 核全，再给新增的职责补题。核全之前只列分数，不排名次。
-- 数据库 → `ip.yaml` → `ip eval` → 排行榜这条线，只用回声假模型（`evals/team-context/echo_model.py`）走通过，32 道题都能加载、判分，全部判为没过。
+- 用真实模型跑这 59 道题：带和不带上下文各 2 遍。
+- 数据库 → `ip.yaml` → `ip eval` → 排行榜这条线，只用回声假模型（`evals/team-context/echo_model.py`）走通过，题都能加载、判分，全部判为没过。
 - 标准答案由出题的 Claude 写和核，没有请会计或测试的从业者看过。

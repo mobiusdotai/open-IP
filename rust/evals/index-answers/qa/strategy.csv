@@ -1,0 +1,8 @@
+module,risk,level,days,included
+支付,25,high,6,yes
+订单,16,high,5,yes
+通知,15,high,3,yes
+登录,10,medium,1.5,no
+报表,8,medium,2,no
+搜索,6,low,0.5,no
+设置,2,low,0.5,no

@@ -1417,6 +1417,8 @@ mod tests {
             "ai-infra-smoke.yaml",
             "finance-smoke.yaml",
             // 替代指数的题，由 evals/index/gen_cases.py 生成
+            "accountant-index.yaml",
+            "finance-index.yaml",
             "bank-rec-index.yaml",
             "payable-index.yaml",
             "receivable-index.yaml",
