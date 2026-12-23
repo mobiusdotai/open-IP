@@ -39,6 +39,9 @@ pub struct EvalArgs {
     /// 换掉被测员工所在岗位的模型，例如 `openai/gpt-6-astra`，用来比较模型。
     #[arg(long)]
     model: Option<String>,
+    /// 不给岗位上下文：岗位说明只留一句“你是<岗位名>。”，用来和注入上下文的结果对照（`docs/ip/substitution-index.md`）。
+    #[arg(long)]
+    bare: bool,
     /// 只跑这一题（id）。
     #[arg(long)]
     only: Option<String>,
@@ -394,6 +397,10 @@ async fn run_async(args: EvalArgs) -> anyhow::Result<()> {
         if let Some(model) = &args.model {
             role.model.default = model.clone();
         }
+        if args.bare {
+            let name = role.name.as_deref().unwrap_or(role.id.as_str());
+            role.description = format!("你是{name}。");
+        }
         models.insert(
             case.agent.clone(),
             (role.model.default.clone(), workspace, role.id.clone()),
@@ -466,6 +473,7 @@ async fn run_async(args: EvalArgs) -> anyhow::Result<()> {
             "passed": passed,
             "total": results.len(),
             "cost_usd": cost,
+            "bare": args.bare,
             "usage": usage,
             "progress": accuracy,
             "cases": results,
