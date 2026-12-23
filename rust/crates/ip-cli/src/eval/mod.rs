@@ -1416,6 +1416,16 @@ mod tests {
             "post-training-smoke.yaml",
             "ai-infra-smoke.yaml",
             "finance-smoke.yaml",
+            // 替代指数的题，由 evals/index/gen_cases.py 生成
+            "bank-rec-index.yaml",
+            "payable-index.yaml",
+            "receivable-index.yaml",
+            "billing-index.yaml",
+            "ledger-index.yaml",
+            "qa-index.yaml",
+            "assets-index.yaml",
+            "entry-index.yaml",
+            "docs-index.yaml",
         ] {
             let text = std::fs::read_to_string(dir.join(name)).unwrap();
             let set: EvalSet = serde_saphyr::from_str(&text).unwrap_or_else(|e| panic!("{name}：{e}"));

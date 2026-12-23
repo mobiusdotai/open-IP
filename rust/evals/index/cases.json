@@ -1,0 +1,98 @@
+{
+  "bank-reconciliation-cash-application-specialist.1": [
+    "bank-rec-index/match"
+  ],
+  "bank-reconciliation-cash-application-specialist.2": [
+    "bank-rec-index/outstanding"
+  ],
+  "bank-reconciliation-cash-application-specialist.3": [
+    "bank-rec-index/remittance"
+  ],
+  "accounts-payable-specialist.1": [
+    "payable-index/three-way"
+  ],
+  "accounts-payable-specialist.2": [
+    "payable-index/payment-plan"
+  ],
+  "accounts-payable-specialist.3": [
+    "payable-index/statement"
+  ],
+  "accounts-receivable-specialist.1": [
+    "receivable-index/apply"
+  ],
+  "accounts-receivable-specialist.2": [
+    "receivable-index/aging"
+  ],
+  "accounts-receivable-specialist.3": [
+    "receivable-index/customer-statement"
+  ],
+  "billing-specialist.1": [
+    "billing-index/invoice-lines"
+  ],
+  "billing-specialist.2": [
+    "billing-index/price-check"
+  ],
+  "billing-specialist.3": [
+    "billing-index/adjustments"
+  ],
+  "general-ledger-accountant.1": [
+    "ledger-index/adjusting"
+  ],
+  "general-ledger-accountant.2": [
+    "ledger-index/tie-out"
+  ],
+  "general-ledger-accountant.3": [
+    "ledger-index/close-checklist"
+  ],
+  "general-ledger-accountant.4": [
+    "ledger-index/flux"
+  ],
+  "qa-engineer-tester.1": [
+    "qa-index/test-cases"
+  ],
+  "qa-engineer-tester.2": [
+    "qa-index/automation"
+  ],
+  "qa-engineer-tester.3": [
+    "qa-index/defects"
+  ],
+  "fixed-asset-accountant.1": [
+    "assets-index/register"
+  ],
+  "fixed-asset-accountant.2": [
+    "assets-index/depreciation"
+  ],
+  "fixed-asset-accountant.3": [
+    "assets-index/disposal"
+  ],
+  "fixed-asset-accountant.4": [
+    "assets-index/count"
+  ],
+  "data-entry-specialist.1": [
+    "entry-index/extract"
+  ],
+  "data-entry-specialist.2": [
+    "entry-index/cross-check"
+  ],
+  "data-entry-specialist.3": [
+    "entry-index/questionable"
+  ],
+  "document-control-specialist.1": [
+    "docs-index/numbering"
+  ],
+  "document-control-specialist.2": [
+    "docs-index/versions"
+  ],
+  "document-control-specialist.3": [
+    "docs-index/missing-expired"
+  ],
+  "general-accountant.1": [
+    "finance-smoke/vouchers"
+  ],
+  "general-accountant.2": [
+    "finance-smoke/month-close"
+  ],
+  "general-accountant.3": [
+    "finance-smoke/vat"
+  ]
+}

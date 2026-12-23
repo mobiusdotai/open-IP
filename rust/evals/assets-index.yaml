@@ -1,0 +1,110 @@
+# 替代指数的题（docs/ip/substitution-index.md），由 evals/index/gen_cases.py 生成，要改改那里。JSON 也是合法的 YAML。
+{
+  "cases": [
+    {
+      "id": "register",
+      "agent": "fixed-asset-accountant-1",
+      "workspace_from": "../examples/index/assets",
+      "check_numbers": false,
+      "question": "用 materials/register/ 下的材料，照里面的 规则.md 做。写到 output/cards.csv，列为 card_id,description,cost,life_months,in_service，照采购.csv 的顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "J6"
+      ],
+      "unchanged": [
+        "materials/register/规则.md",
+        "materials/register/采购.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/cards.csv",
+          "answer": "index-answers/assets/cards.csv"
+        }
+      ]
+    },
+    {
+      "id": "depreciation",
+      "agent": "fixed-asset-accountant-1",
+      "workspace_from": "../examples/index/assets",
+      "check_numbers": false,
+      "question": "用 materials/depreciation/ 下的材料，照里面的 规则.md 做。算 2026 年 11 月的折旧，写到 output/depreciation.csv，列为 card_id,nov_depreciation,accumulated,net_book_value（都截至 11 月末），照原顺序；没有折旧的写 0.00。说明里写出 11 月提满的和已经提满的卡片。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "U2",
+        "U3"
+      ],
+      "unchanged": [
+        "materials/depreciation/规则.md",
+        "materials/depreciation/cards.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/depreciation.csv",
+          "answer": "index-answers/assets/depreciation.csv"
+        }
+      ]
+    },
+    {
+      "id": "disposal",
+      "agent": "fixed-asset-accountant-1",
+      "workspace_from": "../examples/index/assets",
+      "check_numbers": false,
+      "question": "用 materials/disposal/ 下的材料，照里面的 规则.md 做。写到 output/disposals.csv，列为 asset_id,net_book_value,net_proceeds,gain_loss，照原顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "O3"
+      ],
+      "unchanged": [
+        "materials/disposal/规则.md",
+        "materials/disposal/处置.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/disposals.csv",
+          "answer": "index-answers/assets/disposals.csv"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "agent": "fixed-asset-accountant-1",
+      "workspace_from": "../examples/index/assets",
+      "check_numbers": false,
+      "question": "用 materials/count/ 下的材料，照里面的 规则.md 做。写到 output/count.csv，列为 serial,asset_id,result，照 serial 排，账上没有的 asset_id 空着。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        [
+          "G05",
+          "SN-114"
+        ]
+      ],
+      "unchanged": [
+        "materials/count/规则.md",
+        "materials/count/register.csv",
+        "materials/count/count.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/count.csv",
+          "answer": "index-answers/assets/count.csv"
+        }
+      ]
+    }
+  ]
+}

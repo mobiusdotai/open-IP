@@ -1,0 +1,90 @@
+# 替代指数的题（docs/ip/substitution-index.md），由 evals/index/gen_cases.py 生成，要改改那里。JSON 也是合法的 YAML。
+{
+  "cases": [
+    {
+      "id": "three-way",
+      "agent": "accounts-payable-specialist-1",
+      "workspace_from": "../examples/index/payable",
+      "check_numbers": false,
+      "question": "用 materials/three-way/ 下的材料，照里面的 规则.md 做。逐张发票匹配，写到 output/match.csv，列为 invoice_id,result，照 invoices.csv 的顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "I4",
+        "I5",
+        "I6",
+        "I8"
+      ],
+      "unchanged": [
+        "materials/three-way/规则.md",
+        "materials/three-way/po.csv",
+        "materials/three-way/receipts.csv",
+        "materials/three-way/invoices.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/match.csv",
+          "answer": "index-answers/payable/match.csv"
+        }
+      ]
+    },
+    {
+      "id": "payment-plan",
+      "agent": "accounts-payable-specialist-1",
+      "workspace_from": "../examples/index/payable",
+      "check_numbers": false,
+      "question": "用 materials/payment-plan/ 下的材料，照里面的 规则.md 做。写到 output/payment-plan.csv，列为 invoice_id,pay_date,pay_amount，每张发票一行，照 invoices.csv 的顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "A4",
+        "A6"
+      ],
+      "unchanged": [
+        "materials/payment-plan/规则.md",
+        "materials/payment-plan/invoices.csv",
+        "materials/payment-plan/供应商变更.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/payment-plan.csv",
+          "answer": "index-answers/payable/payment-plan.csv"
+        }
+      ]
+    },
+    {
+      "id": "statement",
+      "agent": "accounts-payable-specialist-1",
+      "workspace_from": "../examples/index/payable",
+      "check_numbers": false,
+      "question": "用 materials/statement/ 下的材料，照里面的 规则.md 做。把两边的差异写到 output/differences.csv，列为 doc_no,type,diff，照 doc_no 的字母和数字顺序排。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "CN-4",
+        "LX-3",
+        "PAY-61"
+      ],
+      "unchanged": [
+        "materials/statement/规则.md",
+        "materials/statement/对方对账单.csv",
+        "materials/statement/我方明细账.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/differences.csv",
+          "answer": "index-answers/payable/differences.csv"
+        }
+      ]
+    }
+  ]
+}

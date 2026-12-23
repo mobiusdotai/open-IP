@@ -1,0 +1,96 @@
+# 替代指数的题（docs/ip/substitution-index.md），由 evals/index/gen_cases.py 生成，要改改那里。JSON 也是合法的 YAML。
+{
+  "cases": [
+    {
+      "id": "numbering",
+      "agent": "document-control-specialist-1",
+      "workspace_from": "../examples/index/docs",
+      "check_numbers": false,
+      "question": "用 materials/numbering/ 下的材料，照里面的 规则.md 做。写到 output/register.csv，列为 file,doc_id，照新文件.csv 的顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        [
+          "f06",
+          "叉车路线"
+        ],
+        [
+          "f08",
+          "国庆值班"
+        ]
+      ],
+      "unchanged": [
+        "materials/numbering/规则.md",
+        "materials/numbering/已登记.csv",
+        "materials/numbering/新文件.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/register.csv",
+          "answer": "index-answers/docs/register.csv"
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "agent": "document-control-specialist-1",
+      "workspace_from": "../examples/index/docs",
+      "check_numbers": false,
+      "question": "用 materials/versions/ 下的材料，照里面的 规则.md 做。写两张表。output/current.csv，列为 doc_id,current，照文件在 versions.csv 里第一次出现的顺序；output/copies.csv，列为 copy_id,action，照原顺序。版本号照原样写。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "PR-FRM-007"
+      ],
+      "unchanged": [
+        "materials/versions/规则.md",
+        "materials/versions/versions.csv",
+        "materials/versions/现场发放.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/current.csv",
+          "answer": "index-answers/docs/current.csv"
+        },
+        {
+          "file": "output/copies.csv",
+          "answer": "index-answers/docs/copies.csv"
+        }
+      ]
+    },
+    {
+      "id": "missing-expired",
+      "agent": "document-control-specialist-1",
+      "workspace_from": "../examples/index/docs",
+      "check_numbers": false,
+      "question": "用 materials/missing-expired/ 下的材料，照里面的 规则.md 做。写到 output/status.csv，列为 doc_id,status，照应有清单的顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "L6",
+        "L7",
+        "L12"
+      ],
+      "unchanged": [
+        "materials/missing-expired/规则.md",
+        "materials/missing-expired/应有清单.csv",
+        "materials/missing-expired/柜内清单.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/status.csv",
+          "answer": "index-answers/docs/status.csv"
+        }
+      ]
+    }
+  ]
+}

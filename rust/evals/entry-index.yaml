@@ -1,0 +1,86 @@
+# 替代指数的题（docs/ip/substitution-index.md），由 evals/index/gen_cases.py 生成，要改改那里。JSON 也是合法的 YAML。
+{
+  "cases": [
+    {
+      "id": "extract",
+      "agent": "data-entry-specialist-1",
+      "workspace_from": "../examples/index/entry",
+      "check_numbers": false,
+      "question": "用 materials/extract/ 下的材料，照里面的 规则.md 做。把 forms.txt 录成 output/records.csv，列为 form_id,name,phone,date,amount，照原顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "R03",
+        "R05"
+      ],
+      "unchanged": [
+        "materials/extract/规则.md",
+        "materials/extract/forms.txt"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/records.csv",
+          "answer": "index-answers/entry/records.csv"
+        }
+      ]
+    },
+    {
+      "id": "cross-check",
+      "agent": "data-entry-specialist-1",
+      "workspace_from": "../examples/index/entry",
+      "check_numbers": false,
+      "question": "用 materials/cross-check/ 下的材料，照里面的 规则.md 做。差异写到 output/differences.csv，列为 key,value_a,value_b，照 id 排。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "T007",
+        "T015",
+        "T028",
+        "T037"
+      ],
+      "unchanged": [
+        "materials/cross-check/规则.md",
+        "materials/cross-check/entry-a.csv",
+        "materials/cross-check/entry-b.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/differences.csv",
+          "answer": "index-answers/entry/differences.csv"
+        }
+      ]
+    },
+    {
+      "id": "questionable",
+      "agent": "data-entry-specialist-1",
+      "workspace_from": "../examples/index/entry",
+      "check_numbers": false,
+      "question": "用 materials/questionable/ 下的材料，照里面的 规则.md 做。写到 output/questionable.csv，列为 row_id,issue，照原顺序。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "X02",
+        "X07"
+      ],
+      "unchanged": [
+        "materials/questionable/规则.md",
+        "materials/questionable/records.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/questionable.csv",
+          "answer": "index-answers/entry/questionable.csv"
+        }
+      ]
+    }
+  ]
+}

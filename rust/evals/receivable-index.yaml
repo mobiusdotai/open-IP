@@ -1,0 +1,83 @@
+# 替代指数的题（docs/ip/substitution-index.md），由 evals/index/gen_cases.py 生成，要改改那里。JSON 也是合法的 YAML。
+{
+  "cases": [
+    {
+      "id": "apply",
+      "agent": "accounts-receivable-specialist-1",
+      "workspace_from": "../examples/index/receivable",
+      "check_numbers": false,
+      "question": "用 materials/apply/ 下的材料，照里面的 规则.md 做。核完以后每张发票的余额写到 output/balances.csv，列为 invoice_id,applied,balance，照 invoices.csv 的顺序，没核到的 applied 写 0.00。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "K4"
+      ],
+      "unchanged": [
+        "materials/apply/规则.md",
+        "materials/apply/invoices.csv",
+        "materials/apply/receipts.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/balances.csv",
+          "answer": "index-answers/receivable/balances.csv"
+        }
+      ]
+    },
+    {
+      "id": "aging",
+      "agent": "accounts-receivable-specialist-1",
+      "workspace_from": "../examples/index/receivable",
+      "check_numbers": false,
+      "question": "用 materials/aging/ 下的材料，照里面的 规则.md 做。写到 output/aging.csv，列为 customer,current,d1_30,d31_60,d61_90,d90_plus,disputed,total，客户依次为安顺、宝丰、昌盛、德润，最后一行 customer 写 合计；没有的写 0.00。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "N05"
+      ],
+      "unchanged": [
+        "materials/aging/规则.md",
+        "materials/aging/open-items.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/aging.csv",
+          "answer": "index-answers/receivable/aging.csv"
+        }
+      ]
+    },
+    {
+      "id": "customer-statement",
+      "agent": "accounts-receivable-specialist-1",
+      "workspace_from": "../examples/index/receivable",
+      "check_numbers": false,
+      "question": "用 materials/customer-statement/ 下的材料，照里面的 规则.md 做。写到 output/statement.csv，列为 doc_no,date,amount,balance。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "WT-3307"
+      ],
+      "unchanged": [
+        "materials/customer-statement/规则.md",
+        "materials/customer-statement/期初.md",
+        "materials/customer-statement/transactions.csv",
+        "materials/customer-statement/客户来信.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/statement.csv",
+          "answer": "index-answers/receivable/statement.csv"
+        }
+      ]
+    }
+  ]
+}

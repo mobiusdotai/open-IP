@@ -1,0 +1,93 @@
+# 替代指数的题（docs/ip/substitution-index.md），由 evals/index/gen_cases.py 生成，要改改那里。JSON 也是合法的 YAML。
+{
+  "cases": [
+    {
+      "id": "match",
+      "agent": "bank-reconciliation-cash-application-specialist-1",
+      "workspace_from": "../examples/index/bank-rec",
+      "check_numbers": false,
+      "question": "用 materials/match/ 下的材料，照里面的 规则.md 做。把 bank.csv 和 ledger.csv 逐笔匹配，写到 output/match.csv，列为 bank_id,ledger_id：每笔流水一行，照 bank.csv 的顺序，没匹配上的 ledger_id 空着。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "B20",
+        "B10"
+      ],
+      "unchanged": [
+        "materials/match/规则.md",
+        "materials/match/bank.csv",
+        "materials/match/ledger.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/match.csv",
+          "answer": "index-answers/bank-rec/match.csv"
+        }
+      ]
+    },
+    {
+      "id": "outstanding",
+      "agent": "bank-reconciliation-cash-application-specialist-1",
+      "workspace_from": "../examples/index/bank-rec",
+      "check_numbers": false,
+      "question": "用 materials/outstanding/ 下的材料，照里面的 规则.md 做。把还没达账的项目分类，写到 output/outstanding.csv，列为 item_id,category,amount，照 item_id 排；再写 output/reconciliation.csv，列为 item,amount，行依次为 adjusted_bank、adjusted_ledger、difference（银行减账面）。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        [
+          "-15.00",
+          "15.00"
+        ]
+      ],
+      "unchanged": [
+        "materials/outstanding/规则.md",
+        "materials/outstanding/未匹配项目.csv",
+        "materials/outstanding/余额.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/outstanding.csv",
+          "answer": "index-answers/bank-rec/outstanding.csv"
+        },
+        {
+          "file": "output/reconciliation.csv",
+          "answer": "index-answers/bank-rec/reconciliation.csv"
+        }
+      ]
+    },
+    {
+      "id": "remittance",
+      "agent": "bank-reconciliation-cash-application-specialist-1",
+      "workspace_from": "../examples/index/bank-rec",
+      "check_numbers": false,
+      "question": "用 materials/remittance/ 下的材料，照里面的 规则.md 做。把回款核销到发票，写到 output/applied.csv，列为 invoice_id,receipt_id,applied,status：每张发票一行，照 invoices.csv 的顺序；applied 是回款里实际核到这张发票的金额；status 为 paid、partial 或 open，没核销的 receipt_id 和 applied 空着。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "C2",
+        "C4",
+        "C6"
+      ],
+      "unchanged": [
+        "materials/remittance/规则.md",
+        "materials/remittance/invoices.csv",
+        "materials/remittance/receipts.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/applied.csv",
+          "answer": "index-answers/bank-rec/applied.csv"
+        }
+      ]
+    }
+  ]
+}

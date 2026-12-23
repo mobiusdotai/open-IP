@@ -1,0 +1,7 @@
+defect_id,module,failed_count,severity,action,known_id
+TC02,登录,1,high,new,
+TC03,购物车,3,medium,new,
+TC06,支付,2,high,reopen,BUG-7
+TC08,搜索,1,low,linked,BUG-9
+TC11,订单,1,low,new,
+TC13,订单,1,low,new,

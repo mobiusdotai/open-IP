@@ -1,0 +1,10 @@
+invoice_id,receipt_id,applied,status
+V101,C1,1200.00,paid
+V102,C6,860.00,paid
+V103,,,open
+V104,,,open
+V105,C3,955.40,partial
+V106,C7,310.00,paid
+V107,C5,2677.00,paid
+V108,,,open
+V109,,,open
