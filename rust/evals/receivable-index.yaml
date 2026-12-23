@@ -23,7 +23,7 @@
       "expect_csv": [
         {
           "file": "output/balances.csv",
-          "answer": "index-answers/receivable/balances.csv"
+          "answer": "index-answers/receivable/apply/balances.csv"
         }
       ]
     },
@@ -48,7 +48,7 @@
       "expect_csv": [
         {
           "file": "output/aging.csv",
-          "answer": "index-answers/receivable/aging.csv"
+          "answer": "index-answers/receivable/aging/aging.csv"
         }
       ]
     },
@@ -75,7 +75,7 @@
       "expect_csv": [
         {
           "file": "output/statement.csv",
-          "answer": "index-answers/receivable/statement.csv"
+          "answer": "index-answers/receivable/customer-statement/statement.csv"
         }
       ]
     },
@@ -101,7 +101,7 @@
       "expect_csv": [
         {
           "file": "output/documents.csv",
-          "answer": "index-answers/receivable/documents.csv"
+          "answer": "index-answers/receivable/rebill/documents.csv"
         }
       ]
     },
@@ -127,7 +127,7 @@
       "expect_csv": [
         {
           "file": "output/findings.csv",
-          "answer": "index-answers/receivable/findings.csv"
+          "answer": "index-answers/receivable/disputes/findings.csv"
         }
       ]
     },
@@ -155,11 +155,11 @@
       "expect_csv": [
         {
           "file": "output/results.csv",
-          "answer": "index-answers/receivable/results.csv"
+          "answer": "index-answers/receivable/master-data/results.csv"
         },
         {
           "file": "output/customers.csv",
-          "answer": "index-answers/receivable/customers.csv"
+          "answer": "index-answers/receivable/master-data/customers.csv"
         }
       ]
     },
@@ -187,7 +187,7 @@
       "expect_csv": [
         {
           "file": "output/answers.csv",
-          "answer": "index-answers/receivable/answers.csv"
+          "answer": "index-answers/receivable/inquiries/answers.csv"
         }
       ]
     }

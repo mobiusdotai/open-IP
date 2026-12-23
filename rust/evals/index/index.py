@@ -200,9 +200,13 @@ def markdown(result, skipped):
     lines = ["| 名次 | 岗位 | 替代指数 | 95% 区间 | 已测部分得分 | 实测覆盖 | 只能由人 | 上下文提升 | 题次 | 每题花费（美元） | 模型 | 权重依据 | 没上榜的原因 |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in result:
+        if not r["runs"]:
+            continue
         lines.append(f"| {show(r['rank'], 'd')} | {r['name']} | {r['index']:.1f} | {r['low']:.1f}–{r['high']:.1f} | "
                      f"{show(r['tested'], '.1f')} | {r['covered']:.0%} | {r['human']:.0%} | {show(r['lift'], '+.1f')} | "
                      f"{r['runs']} | {show(r['cost'], '.3f')} | {r['model'] or '—'} | {r['weights']} | {r['not_ranked'] or ''} |")
+    if untested := sum(not r["runs"] for r in result):
+        lines += ["", f"另有 {untested} 个岗位还没有测过，没有列出。"]
     if skipped:
         lines += ["", "没计分、要补跑的（网络或预算原因）：", ""]
         lines += [f"- {key}（{Path(path).name}）：{error}" for key, path, error in skipped]

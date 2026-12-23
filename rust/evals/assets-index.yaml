@@ -22,7 +22,7 @@
       "expect_csv": [
         {
           "file": "output/cards.csv",
-          "answer": "index-answers/assets/cards.csv"
+          "answer": "index-answers/assets/register/cards.csv"
         }
       ]
     },
@@ -48,7 +48,7 @@
       "expect_csv": [
         {
           "file": "output/depreciation.csv",
-          "answer": "index-answers/assets/depreciation.csv"
+          "answer": "index-answers/assets/depreciation/depreciation.csv"
         }
       ]
     },
@@ -73,7 +73,7 @@
       "expect_csv": [
         {
           "file": "output/disposals.csv",
-          "answer": "index-answers/assets/disposals.csv"
+          "answer": "index-answers/assets/disposal/disposals.csv"
         }
       ]
     },
@@ -102,7 +102,7 @@
       "expect_csv": [
         {
           "file": "output/count.csv",
-          "answer": "index-answers/assets/count.csv"
+          "answer": "index-answers/assets/count/count.csv"
         }
       ]
     }

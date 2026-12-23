@@ -86,6 +86,5 @@ python3 evals/index/index.py --db openip-jd.sqlite --cases cases.json --runs run
 
 ## 还没做的
 
-- 用真实模型跑这 69 道题：带和不带上下文各 2 遍。
-- 数据库 → `ip.yaml` → `ip eval` → 排行榜这条线，只用回声假模型（`evals/team-context/echo_model.py`）走通过，题都能加载、判分，全部判为没过。
+- **出更难的题。** 2026-12-23 第一次真跑（[记录](evals/2026-12-23-substitution-index/README.md)），8 个上榜岗位里有 6 个全做对，指数就等于题的覆盖率，还比不出岗位高低；带不带上下文也看不出差别。
 - 标准答案由出题的 Claude 写和核，没有请会计或测试的从业者看过。

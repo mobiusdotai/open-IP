@@ -24,7 +24,7 @@
       "expect_csv": [
         {
           "file": "output/match.csv",
-          "answer": "index-answers/bank-rec/match.csv"
+          "answer": "index-answers/bank-rec/match/match.csv"
         }
       ]
     },
@@ -53,11 +53,11 @@
       "expect_csv": [
         {
           "file": "output/outstanding.csv",
-          "answer": "index-answers/bank-rec/outstanding.csv"
+          "answer": "index-answers/bank-rec/outstanding/outstanding.csv"
         },
         {
           "file": "output/reconciliation.csv",
-          "answer": "index-answers/bank-rec/reconciliation.csv"
+          "answer": "index-answers/bank-rec/outstanding/reconciliation.csv"
         }
       ]
     },
@@ -85,7 +85,7 @@
       "expect_csv": [
         {
           "file": "output/applied.csv",
-          "answer": "index-answers/bank-rec/applied.csv"
+          "answer": "index-answers/bank-rec/remittance/applied.csv"
         }
       ]
     }

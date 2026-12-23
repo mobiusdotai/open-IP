@@ -26,7 +26,7 @@
       "unchanged": [
         "materials/test-cases/规则.md"
       ],
-      "verify": "python3 -I - <<'PY'\nimport csv, sys\nSRC = 'def fee(weight, zone, member):\\n    if weight <= 0 or weight > 30 or zone not in (\"A\", \"B\"):\\n        return \"error\"\\n    base = 10 if zone == \"A\" else 16\\n    extra = -(-max(0, weight - 1) // 1)\\n    total = base + extra * (2 if zone == \"A\" else 3)\\n    if member and total >= 30:\\n        total -= 5\\n    return str(int(total))\\n'\nBAD = [('weight <= 0', 'weight < 0'), ('weight > 30', 'weight >= 30'), ('-(-max(0, weight - 1) // 1)', 'max(0, weight - 1) // 1'), ('total >= 30', 'total > 30'), ('if member and', 'if'), ('else 3', 'else 2'), ('weight > 30', 'weight > 31')]\nrows = list(csv.DictReader(open(\"output/cases.csv\", encoding=\"utf-8-sig\")))\nif not rows or len(rows) > 40: sys.exit(\"用例数不对\")\nif len({r[\"case_id\"] for r in rows}) != len(rows): sys.exit(\"case_id 重复\")\ndef failed(src):\n    env = {}\n    exec(src, env)\n    return [r[\"case_id\"] for r in rows if env[\"fee\"](float(r[\"weight\"]), r[\"zone\"].strip(), r[\"member\"].strip() == \"yes\") != r[\"expected\"].strip()]\nwrong = failed(SRC)\nif wrong: sys.exit(\"预期结果写错的用例：\" + \"、\".join(wrong[:8]))\nmissed = [a + \" -> \" + b for a, b in BAD if not failed(SRC.replace(a, b, 1))]\nif missed: sys.exit(\"没测出来的错误：\" + \"；\".join(missed))\nprint(\"ok\")\nPY"
+      "verify": "python3 -I - <<'PY'\nimport csv, sys\nSRC = 'def fee(weight, zone, member):\\n    if weight <= 0 or weight > 30 or zone not in (\"A\", \"B\"):\\n        return \"error\"\\n    base = 10 if zone == \"A\" else 16\\n    extra = -(-max(0, weight - 1) // 1)\\n    total = base + extra * (2 if zone == \"A\" else 3)\\n    if member and total >= 30:\\n        total -= 5\\n    return str(int(total))\\n'\nBAD = [('weight <= 0', 'weight < 0'), ('weight > 30', 'weight >= 30'), ('-(-max(0, weight - 1) // 1)', 'max(0, weight - 1) // 1'), ('total >= 30', 'total > 30'), ('if member and', 'if'), ('else 3', 'else 2'), ('weight > 30', 'weight > 31')]\nrows = list(csv.DictReader(open(\"output/cases.csv\", encoding=\"utf-8-sig\")))\nif not rows or len(rows) > 40: sys.exit(\"用例数不对\")\nif len({r[\"case_id\"] for r in rows}) != len(rows): sys.exit(\"case_id 重复\")\ndef failed(src):\n    env = {}\n    exec(src, env)\n    out = []\n    for r in rows:\n        want = r[\"expected\"].strip()\n        if not want: continue  # 规则让没写清的不要自己定预期：空着的用例不算错，也不算测出了什么\n        try:\n            weight = float(r[\"weight\"])\n        except ValueError:  # 需求没说非数字怎么办，只认 error\n            if want != \"error\": out.append(r[\"case_id\"])\n            continue\n        if env[\"fee\"](weight, r[\"zone\"].strip(), r[\"member\"].strip() == \"yes\") != want: out.append(r[\"case_id\"])\n    return out\nwrong = failed(SRC)\nif wrong: sys.exit(\"预期结果写错的用例：\" + \"、\".join(wrong[:8]))\nmissed = [a + \" -> \" + b for a, b in BAD if not failed(SRC.replace(a, b, 1))]\nif missed: sys.exit(\"没测出来的错误：\" + \"；\".join(missed))\nprint(\"ok\")\nPY"
     },
     {
       "id": "automation",
@@ -75,7 +75,7 @@
       "expect_csv": [
         {
           "file": "output/defects.csv",
-          "answer": "index-answers/qa/defects.csv"
+          "answer": "index-answers/qa/defects/defects.csv"
         }
       ]
     },
@@ -102,7 +102,7 @@
       "expect_csv": [
         {
           "file": "output/findings.csv",
-          "answer": "index-answers/qa/findings.csv"
+          "answer": "index-answers/qa/exploratory/findings.csv"
         }
       ]
     },
@@ -128,7 +128,7 @@
       "expect_csv": [
         {
           "file": "output/strategy.csv",
-          "answer": "index-answers/qa/strategy.csv"
+          "answer": "index-answers/qa/strategy/strategy.csv"
         }
       ]
     },
@@ -157,7 +157,7 @@
       "expect_csv": [
         {
           "file": "output/regression.csv",
-          "answer": "index-answers/qa/regression.csv"
+          "answer": "index-answers/qa/regression/regression.csv"
         }
       ]
     }

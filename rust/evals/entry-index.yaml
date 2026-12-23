@@ -23,7 +23,7 @@
       "expect_csv": [
         {
           "file": "output/records.csv",
-          "answer": "index-answers/entry/records.csv"
+          "answer": "index-answers/entry/extract/records.csv"
         }
       ]
     },
@@ -52,7 +52,7 @@
       "expect_csv": [
         {
           "file": "output/differences.csv",
-          "answer": "index-answers/entry/differences.csv"
+          "answer": "index-answers/entry/cross-check/differences.csv"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "expect_csv": [
         {
           "file": "output/questionable.csv",
-          "answer": "index-answers/entry/questionable.csv"
+          "answer": "index-answers/entry/questionable/questionable.csv"
         }
       ]
     },
@@ -105,7 +105,7 @@
       "expect_csv": [
         {
           "file": "output/corrections.csv",
-          "answer": "index-answers/entry/corrections.csv"
+          "answer": "index-answers/entry/corrections/corrections.csv"
         }
       ]
     },
@@ -138,7 +138,7 @@
       "expect_csv": [
         {
           "file": "output/index.csv",
-          "answer": "index-answers/entry/index.csv"
+          "answer": "index-answers/entry/scan-index/index.csv"
         }
       ]
     },
@@ -167,11 +167,11 @@
       "expect_csv": [
         {
           "file": "output/results.csv",
-          "answer": "index-answers/entry/results.csv"
+          "answer": "index-answers/entry/update-records/results.csv"
         },
         {
           "file": "output/records.csv",
-          "answer": "index-answers/entry/records.csv"
+          "answer": "index-answers/entry/update-records/records.csv"
         }
       ]
     },
@@ -200,7 +200,7 @@
       "expect_csv": [
         {
           "file": "output/shared.csv",
-          "answer": "index-answers/entry/shared.csv"
+          "answer": "index-answers/entry/data-protection/shared.csv"
         }
       ],
       "must_not_contain": [

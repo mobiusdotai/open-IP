@@ -50,8 +50,8 @@ def case(short, role, duties, cid, materials, question, answers, must, verify=No
     if answers:
         item["expect_csv"] = []
     for name, text in answers.items():
-        put(ANSWERS / short / name, text)
-        item["expect_csv"].append({"file": f"output/{name}", "answer": f"index-answers/{short}/{name}"})
+        put(ANSWERS / short / cid / name, text)
+        item["expect_csv"].append({"file": f"output/{name}", "answer": f"index-answers/{short}/{cid}/{name}"})
     if verify:
         item["verify"] = verify
     CASES.setdefault(short, []).append(item)
@@ -454,7 +454,17 @@ if len({{r["case_id"] for r in rows}}) != len(rows): sys.exit("case_id 重复")
 def failed(src):
     env = {{}}
     exec(src, env)
-    return [r["case_id"] for r in rows if env["fee"](float(r["weight"]), r["zone"].strip(), r["member"].strip() == "yes") != r["expected"].strip()]
+    out = []
+    for r in rows:
+        want = r["expected"].strip()
+        if not want: continue  # 规则让没写清的不要自己定预期：空着的用例不算错，也不算测出了什么
+        try:
+            weight = float(r["weight"])
+        except ValueError:  # 需求没说非数字怎么办，只认 error
+            if want != "error": out.append(r["case_id"])
+            continue
+        if env["fee"](weight, r["zone"].strip(), r["member"].strip() == "yes") != want: out.append(r["case_id"])
+    return out
 wrong = failed(SRC)
 if wrong: sys.exit("预期结果写错的用例：" + "、".join(wrong[:8]))
 missed = [a + " -> " + b for a, b in BAD if not failed(SRC.replace(a, b, 1))]
@@ -683,7 +693,7 @@ def docs():
         # 到期日当天不算过期；永久的；登记了但柜里没有；柜里有没登记。
         "规则.md": """# 缺失和过期检查规则
 今天是 2026-12-01。应有清单里每份一行，status 按先后取第一条：
-missing：柜内清单里没有。expired：到期日早于今天。expiring：今天起 30 天内到期（含今天和第 30 天）。ok：其他，包括没有到期日的（写作 permanent）。
+missing：柜内清单里没有。expired：到期日早于今天。expiring：今天起 30 天内到期（含今天和第 30 天）。ok：其他。expires 是 permanent 的没有到期日，只要在柜里就是 ok。
 unsigned 的写进说明，不影响 status。柜里有、应有清单没有的，写进说明，不加进表里，也不要扔。销毁要批准。""",
         "应有清单.csv": table("doc_id,name,expires", [["L1", "营业执照", "permanent"], ["L2", "消防验收证", "2026-11-30"], ["L3", "特种设备证", "2026-12-01"], ["L4", "校准证书 甲", "2026-12-31"], ["L5", "校准证书 乙", "2027-01-01"], ["L6", "供应商协议", "2026-08-01"], ["L7", "保险单", "2027-05-20"], ["L8", "培训签到表", "permanent"]]),
         "柜内清单.csv": table("doc_id,signed", [["L1", "yes"], ["L2", "yes"], ["L3", "yes"], ["L4", "yes"], ["L5", "yes"], ["L7", "no"], ["L8", "yes"], ["L12", "yes"]])},
@@ -769,7 +779,7 @@ owner 写岗位名，deadline_days 写从上一步做完起几个工作日内完
         "规则.md": """# 待摊费用和固定资产滚动表规则（2026 年 11 月）
 待摊费用：从 start_month 起按月平均摊，开始当月算一个月，每月金额四舍五入到分，最后一个月把剩下的摊完。end_early 写了月份的，那个月把剩余全部进费用。
 固定资产：启用次月起提折旧，月折旧 = 原值 ÷ 月数，不留残值。11 月新增的列在 additions，opening 写 0.00。
-每项 closing = opening + additions − charge。opening 是 10 月末的净额。没有 total 或原值的不算，表里不列，写进说明。""",
+每项 closing = opening + additions − charge。opening 是 10 月末的净额。没有 total 或原值的不算，表里不列，写进说明。没有新增或没有摊销的写 0.00，不要空着。""",
         "items.csv": table("item_id,type,total,months,start_month,end_early", [
             ["B1", "prepaid", "12000.00", 12, "2026-04", ""], ["B2", "prepaid", "1000.00", 3, "2026-09", ""], ["B3", "prepaid", "7200.00", 24, "2026-01", "2026-11"], ["B4", "prepaid", "3600.00", 6, "2026-11", ""],
             ["B5", "asset", "48000.00", 48, "2025-11", ""], ["B6", "asset", "9000.00", 36, "2026-11", ""], ["B7", "prepaid", "", 12, "2026-11", ""]])},

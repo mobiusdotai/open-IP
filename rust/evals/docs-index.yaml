@@ -30,7 +30,7 @@
       "expect_csv": [
         {
           "file": "output/register.csv",
-          "answer": "index-answers/docs/register.csv"
+          "answer": "index-answers/docs/numbering/register.csv"
         }
       ]
     },
@@ -56,11 +56,11 @@
       "expect_csv": [
         {
           "file": "output/current.csv",
-          "answer": "index-answers/docs/current.csv"
+          "answer": "index-answers/docs/versions/current.csv"
         },
         {
           "file": "output/copies.csv",
-          "answer": "index-answers/docs/copies.csv"
+          "answer": "index-answers/docs/versions/copies.csv"
         }
       ]
     },
@@ -88,7 +88,7 @@
       "expect_csv": [
         {
           "file": "output/status.csv",
-          "answer": "index-answers/docs/status.csv"
+          "answer": "index-answers/docs/missing-expired/status.csv"
         }
       ]
     },
@@ -115,7 +115,7 @@
       "expect_csv": [
         {
           "file": "output/check.csv",
-          "answer": "index-answers/docs/check.csv"
+          "answer": "index-answers/docs/format-check/check.csv"
         }
       ]
     },
@@ -146,7 +146,7 @@
       "expect_csv": [
         {
           "file": "output/decisions.csv",
-          "answer": "index-answers/docs/decisions.csv"
+          "answer": "index-answers/docs/confidential/decisions.csv"
         }
       ]
     },
@@ -174,7 +174,7 @@
       "expect_csv": [
         {
           "file": "output/changes.csv",
-          "answer": "index-answers/docs/changes.csv"
+          "answer": "index-answers/docs/permissions/changes.csv"
         }
       ]
     },
@@ -199,7 +199,7 @@
       "expect_csv": [
         {
           "file": "output/steps.csv",
-          "answer": "index-answers/accountant/steps.csv"
+          "answer": "index-answers/accountant/procedure/steps.csv"
         }
       ]
     }

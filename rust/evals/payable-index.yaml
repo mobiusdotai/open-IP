@@ -27,7 +27,7 @@
       "expect_csv": [
         {
           "file": "output/match.csv",
-          "answer": "index-answers/payable/match.csv"
+          "answer": "index-answers/payable/three-way/match.csv"
         }
       ]
     },
@@ -54,7 +54,7 @@
       "expect_csv": [
         {
           "file": "output/payment-plan.csv",
-          "answer": "index-answers/payable/payment-plan.csv"
+          "answer": "index-answers/payable/payment-plan/payment-plan.csv"
         }
       ]
     },
@@ -82,7 +82,7 @@
       "expect_csv": [
         {
           "file": "output/differences.csv",
-          "answer": "index-answers/payable/differences.csv"
+          "answer": "index-answers/payable/statement/differences.csv"
         }
       ]
     },
@@ -111,7 +111,7 @@
       "expect_csv": [
         {
           "file": "output/support.csv",
-          "answer": "index-answers/accountant/support.csv"
+          "answer": "index-answers/accountant/audit-support/support.csv"
         }
       ]
     },
@@ -136,7 +136,7 @@
       "expect_csv": [
         {
           "file": "output/steps.csv",
-          "answer": "index-answers/accountant/steps.csv"
+          "answer": "index-answers/accountant/procedure/steps.csv"
         }
       ]
     },
@@ -163,7 +163,7 @@
       "expect_csv": [
         {
           "file": "output/entries.csv",
-          "answer": "index-answers/payable/entries.csv"
+          "answer": "index-answers/payable/invoice-entry/entries.csv"
         }
       ]
     },
@@ -188,7 +188,7 @@
       "expect_csv": [
         {
           "file": "output/cutoff.csv",
-          "answer": "index-answers/payable/cutoff.csv"
+          "answer": "index-answers/payable/cutoff/cutoff.csv"
         }
       ]
     },
@@ -214,7 +214,7 @@
       "expect_csv": [
         {
           "file": "output/ap-aging.csv",
-          "answer": "index-answers/payable/ap-aging.csv"
+          "answer": "index-answers/payable/ap-aging/ap-aging.csv"
         }
       ]
     },
@@ -242,7 +242,7 @@
       "expect_csv": [
         {
           "file": "output/tie-out.csv",
-          "answer": "index-answers/ledger/tie-out.csv"
+          "answer": "index-answers/ledger/tie-out/tie-out.csv"
         }
       ]
     },
@@ -271,7 +271,7 @@
       "expect_csv": [
         {
           "file": "output/audit.csv",
-          "answer": "index-answers/payable/audit.csv"
+          "answer": "index-answers/payable/expense-audit/audit.csv"
         }
       ]
     }

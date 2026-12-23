@@ -26,7 +26,7 @@
       "expect_csv": [
         {
           "file": "output/support.csv",
-          "answer": "index-answers/accountant/support.csv"
+          "answer": "index-answers/accountant/audit-support/support.csv"
         }
       ]
     },
@@ -51,7 +51,7 @@
       "expect_csv": [
         {
           "file": "output/conclusions.csv",
-          "answer": "index-answers/accountant/conclusions.csv"
+          "answer": "index-answers/accountant/policy-memo/conclusions.csv"
         }
       ]
     },
@@ -80,7 +80,7 @@
       "expect_csv": [
         {
           "file": "output/control-test.csv",
-          "answer": "index-answers/accountant/control-test.csv"
+          "answer": "index-answers/accountant/control-test/control-test.csv"
         }
       ]
     },
@@ -105,7 +105,7 @@
       "expect_csv": [
         {
           "file": "output/steps.csv",
-          "answer": "index-answers/accountant/steps.csv"
+          "answer": "index-answers/accountant/procedure/steps.csv"
         }
       ]
     },
@@ -130,7 +130,7 @@
       "expect_csv": [
         {
           "file": "output/rollforward.csv",
-          "answer": "index-answers/accountant/rollforward.csv"
+          "answer": "index-answers/accountant/schedules/rollforward.csv"
         }
       ]
     },
@@ -158,7 +158,7 @@
       "expect_csv": [
         {
           "file": "output/tie-out.csv",
-          "answer": "index-answers/ledger/tie-out.csv"
+          "answer": "index-answers/ledger/tie-out/tie-out.csv"
         }
       ]
     }

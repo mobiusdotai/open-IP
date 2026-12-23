@@ -809,6 +809,8 @@ async fn check_case(
         })
         .collect();
 
+    // 员工也可以用 shell 写报告：没有 write_file 的记录时，认工作目录里最后改过的 reports/*.md。
+    let report_rel = report_rel.or_else(|| workspace::latest_report(workspace));
     let report = report_rel
         .as_ref()
         .and_then(|rel| std::fs::read_to_string(workspace.join(rel)).ok());

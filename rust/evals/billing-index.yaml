@@ -26,7 +26,7 @@
       "expect_csv": [
         {
           "file": "output/invoice.csv",
-          "answer": "index-answers/billing/invoice.csv"
+          "answer": "index-answers/billing/invoice-lines/invoice.csv"
         }
       ]
     },
@@ -52,7 +52,7 @@
       "expect_csv": [
         {
           "file": "output/price-check.csv",
-          "answer": "index-answers/billing/price-check.csv"
+          "answer": "index-answers/billing/price-check/price-check.csv"
         }
       ]
     },
@@ -82,11 +82,11 @@
       "expect_csv": [
         {
           "file": "output/requests.csv",
-          "answer": "index-answers/billing/requests.csv"
+          "answer": "index-answers/billing/adjustments/requests.csv"
         },
         {
           "file": "output/invoices.csv",
-          "answer": "index-answers/billing/invoices.csv"
+          "answer": "index-answers/billing/adjustments/invoices.csv"
         }
       ]
     },
@@ -112,7 +112,7 @@
       "expect_csv": [
         {
           "file": "output/findings.csv",
-          "answer": "index-answers/receivable/findings.csv"
+          "answer": "index-answers/receivable/disputes/findings.csv"
         }
       ]
     },
@@ -139,7 +139,7 @@
       "expect_csv": [
         {
           "file": "output/follow-up.csv",
-          "answer": "index-answers/billing/follow-up.csv"
+          "answer": "index-answers/billing/follow-up/follow-up.csv"
         }
       ]
     },
@@ -166,7 +166,7 @@
       "expect_csv": [
         {
           "file": "output/billing-close.csv",
-          "answer": "index-answers/billing/billing-close.csv"
+          "answer": "index-answers/billing/billing-close/billing-close.csv"
         }
       ]
     },
@@ -196,7 +196,7 @@
       "expect_csv": [
         {
           "file": "output/import-check.csv",
-          "answer": "index-answers/billing/import-check.csv"
+          "answer": "index-answers/billing/import-check/import-check.csv"
         }
       ]
     }
