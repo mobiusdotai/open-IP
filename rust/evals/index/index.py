@@ -11,7 +11,7 @@
 `--emit-config` 把库里每个岗位的上下文写成一份能给 `ip eval` 用的配置，员工 id 是 `<岗位 id>-1`。
 
 结果文件要叫 `<评测集>*.json`，或放在 `<评测集>` 目录下（日期前缀不管），比如 finance-smoke/run1.json。
-评测集的名字以 -smoke、-index 或 -hard 结尾。
+评测集的名字以 -smoke、-index、-hard 或 -judge 结尾。
 不用装任何包，不调模型。
 """
 import argparse
@@ -62,7 +62,7 @@ def load_runs(dirs, parts=()):
             data = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(data, dict) or "cases" not in data:
                 continue
-            match = re.search(r"([a-z][a-z-]*-(?:smoke|index|hard))", f"{path.parent.name}/{path.name}")
+            match = re.search(r"([a-z][a-z-]*-(?:smoke|index|hard|judge))", f"{path.parent.name}/{path.name}")
             if not match:
                 sys.exit(f"看不出 {path} 是哪个评测集的结果")
             for case in data["cases"]:

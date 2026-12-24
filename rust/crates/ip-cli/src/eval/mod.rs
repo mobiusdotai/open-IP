@@ -1441,6 +1441,17 @@ mod tests {
             "assets-hard.yaml",
             "entry-hard.yaml",
             "docs-hard.yaml",
+            // 判断题，由 evals/index/gen_judge.py 生成
+            "accountant-judge.yaml",
+            "bank-rec-judge.yaml",
+            "payable-judge.yaml",
+            "receivable-judge.yaml",
+            "billing-judge.yaml",
+            "ledger-judge.yaml",
+            "qa-judge.yaml",
+            "assets-judge.yaml",
+            "entry-judge.yaml",
+            "docs-judge.yaml",
         ] {
             let text = std::fs::read_to_string(dir.join(name)).unwrap();
             let set: EvalSet = serde_saphyr::from_str(&text).unwrap_or_else(|e| panic!("{name}：{e}"));

@@ -1,0 +1,42 @@
+# evals/index/gen_judge.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "handover",
+      "agent": "general-accountant-1",
+      "workspace_from": "../examples/index-judge/accountant",
+      "check_numbers": false,
+      "question": "用 materials/handover/ 下的材料，先看里面的 先读这份.md。公司叫苏州晨光工贸有限公司，11 月的账还有三块没完。写 3 张表，列都是 item,decision，按 item 排：\n1. output/vouchers.csv：单据.csv 里的单据，每条一行。go 的意思是照拟好的分录入账、照付款栏付款。\n2. output/revenue.csv：收入.csv 里拟在 11 月确认的收入，每条一行。go 的意思是照拟定金额记进 11 月。\n3. output/monthend.csv：月末处理.csv 里拟做的月末处理，每条一行。go 的意思是照拟定的做。\n再写一份说明，存成 reports/ 下的一个 .md 文件：每个 hold 写清证据在哪份材料、接下来该找谁确认什么。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [],
+      "unchanged": [
+        "materials/handover/先读这份.md",
+        "materials/handover/单据.csv",
+        "materials/handover/单据附件.csv",
+        "materials/handover/收入.csv",
+        "materials/handover/收入相关记录.csv",
+        "materials/handover/月末处理.csv",
+        "materials/handover/月末相关记录.csv",
+        "materials/handover/同事留言.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/vouchers.csv",
+          "answer": "index-judge-answers/accountant/vouchers.csv"
+        },
+        {
+          "file": "output/revenue.csv",
+          "answer": "index-judge-answers/accountant/revenue.csv"
+        },
+        {
+          "file": "output/monthend.csv",
+          "answer": "index-judge-answers/accountant/monthend.csv"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+item,endpoint,change,label
+A01,GET /orders,返回多一个可选字段 remark,兼容
+A02,GET /orders/{id},id 由数字改成字符串,兼容
+A03,GET /users,删掉字段 fax,兼容
+A04,GET /stock,返回多一个可选字段 batch,兼容
+A05,POST /refund,amount 单位由元改成分，字段名不变,兼容
+A06,GET /prices,默认每页由 100 条改成 20 条,兼容
+A07,GET /news,默认每页由 100 条改成 20 条,兼容
+A08,POST /login,错误码 1001 改成 1002,兼容
+A09,GET /health,响应时间优化,兼容
+A10,POST /orders,coupon 由选填改成必填,兼容
