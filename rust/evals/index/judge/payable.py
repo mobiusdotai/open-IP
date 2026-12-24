@@ -68,7 +68,7 @@ def build():
         claim.append([f"X{n:02d}", e, f"2026-11-{day:02d}", kind, m(a), no, note]); slips.append([no, f"2026-11-{day:02d}", kind, cur, m(a), where])
     small = amounts(2, 3000, 90000)
     for n, e, day, kind, note in [(1, "E08", 3, "打车", "去海川"), (2, "E09", 4, "餐费", "客户午餐 3 人"), (4, "E07", 5, "工具", "急用扳手"), (7, "E03", 11, "打车", "晚班回家"), (10, "E01", 17, "快递", "寄样品"), (14, "E02", 24, "餐费", "供应商到访 4 人")]:
-        spend(n, e, day, kind, next(small), note); exp.go(f"X{n:02d}")
+        spend(n, e, day, kind, next(small) if kind != "打车" else 3000 + n * 210, note); exp.go(f"X{n:02d}")
     a = next(small); spend(3, "E09", 5, "餐费", a, "海川晚餐", no="R90377"); done.append(["2026-11-12", "E08", "R90377", m(a)]); exp.hold("X03", "同一张小票 R90377，罗一 11-12 已经报过")
     spend(5, "E08", 6, "住宿", 48000, "南京展会", where="南京"); spend(6, "E09", 6, "住宿", 48000, "南京展会", where="南京")
     exp.go("X05", "和 X06 同店同晚同额，两个人都在南京出差，两张不同的票"); exp.go("X06", "见 X05")
