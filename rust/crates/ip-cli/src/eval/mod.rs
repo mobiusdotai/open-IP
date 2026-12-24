@@ -1430,6 +1430,17 @@ mod tests {
             "assets-index.yaml",
             "entry-index.yaml",
             "docs-index.yaml",
+            // 综合难题，由 evals/index/gen_hard.py 生成
+            "accountant-hard.yaml",
+            "bank-rec-hard.yaml",
+            "payable-hard.yaml",
+            "receivable-hard.yaml",
+            "billing-hard.yaml",
+            "ledger-hard.yaml",
+            "qa-hard.yaml",
+            "assets-hard.yaml",
+            "entry-hard.yaml",
+            "docs-hard.yaml",
         ] {
             let text = std::fs::read_to_string(dir.join(name)).unwrap();
             let set: EvalSet = serde_saphyr::from_str(&text).unwrap_or_else(|e| panic!("{name}：{e}"));

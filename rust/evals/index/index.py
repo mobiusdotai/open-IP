@@ -6,10 +6,12 @@
   python3 evals/index/index.py --db openip-jd.sqlite --emit-config ip.yaml --model glm/glm-5.4
   python3 evals/index/index.py --self-test
 
-`--db` 从岗位数据库（openip-jd.sqlite）取岗位、职责和提及率；`--cases` 是 {职责 id: [评测集/题目 id]}。
+`--db` 从岗位数据库（openip-jd.sqlite）取岗位、职责和提及率；`--cases` 是 {职责 id: [评测集/题目 id]}，可以写几份，
+后面的整条盖掉前面同一条职责的。`评测集/题目#表` 只看综合题里这一张表对不对（`&检查项` 表示这一项也要过）。
 `--emit-config` 把库里每个岗位的上下文写成一份能给 `ip eval` 用的配置，员工 id 是 `<岗位 id>-1`。
 
 结果文件要叫 `<评测集>*.json`，或放在 `<评测集>` 目录下（日期前缀不管），比如 finance-smoke/run1.json。
+评测集的名字以 -smoke、-index 或 -hard 结尾。
 不用装任何包，不调模型。
 """
 import argparse
@@ -39,8 +41,18 @@ def wilson(k, n, z=1.96):
     return max(0.0, mid - half), min(1.0, mid + half)
 
 
-def load_runs(dirs):
-    """返回 (记录, 补跑清单)。一条记录是一道题的一遍。"""
+def table_failures(checks, part):
+    """综合题里的一张表：这张表要对，材料没被改，本轮正常结束，`&` 后面点名的检查也要过。"""
+    name, *extra = part.split("&")
+    needed = {"本轮正常结束", "不许改的文件没改", *extra}
+    failed = [c["name"] for c in checks if c["name"] in needed and not c["pass"]]
+    # 检查的 detail 是 `output/表名`，不对时后面跟着 `：` 和差别
+    mine = [c for c in checks if c["name"] == "表格和标准答案一致" and c["detail"].split("：")[0] == f"output/{name}"]
+    return failed + ([] if mine and all(c["pass"] for c in mine) else ["表格和标准答案一致"])
+
+
+def load_runs(dirs, parts=()):
+    """返回 (记录, 补跑清单)。一条记录是一道题的一遍；`parts` 是用到的 `评测集/题目#表`，每张表另算一条。"""
     rows, skipped = [], []
     for root in dirs:
         root = Path(root)
@@ -50,7 +62,7 @@ def load_runs(dirs):
             data = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(data, dict) or "cases" not in data:
                 continue
-            match = re.search(r"([a-z][a-z-]*-smoke|[a-z][a-z-]*-index)", f"{path.parent.name}/{path.name}")
+            match = re.search(r"([a-z][a-z-]*-(?:smoke|index|hard))", f"{path.parent.name}/{path.name}")
             if not match:
                 sys.exit(f"看不出 {path} 是哪个评测集的结果")
             for case in data["cases"]:
@@ -59,15 +71,18 @@ def load_runs(dirs):
                 if any(word in error for word in INFRA):
                     skipped.append((key, str(path), error))
                     continue
-                failed = [c["name"] for c in case["checks"] if not c["pass"]]
-                rows.append({
-                    "key": key,
-                    "bare": bool(data.get("bare")),
-                    "model": case["model"],
-                    "pass": not failed,
-                    "work": not set(failed) - FORMAT_ONLY,
-                    "cost": case["cost_usd"],
-                })
+                tables = [p for p in parts if p.split("#")[0] == key]
+                for part in tables or [key]:
+                    failed = (table_failures(case["checks"], part.split("#")[1]) if tables
+                              else [c["name"] for c in case["checks"] if not c["pass"]])
+                    rows.append({
+                        "key": part,
+                        "bare": bool(data.get("bare")),
+                        "model": case["model"],
+                        "pass": not failed,
+                        "work": not set(failed) - FORMAT_ONLY,
+                        "cost": case["cost_usd"] / max(len(tables), 1),  # 综合题的花费平摊到各张表
+                    })
     return rows, skipped
 
 
@@ -122,7 +137,7 @@ def roles_from_db(path, cases):
     return roles
 
 
-def emit_config(path, out, model):
+def emit_config(path, out, model, max_steps=24):
     """JSON 也是合法的 YAML。端点只写 GLM，用别的模型自己加一段 endpoints。"""
     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     rows = db.execute("SELECT r.role_id, r.name_cn, c.body FROM roles r JOIN contexts c USING (role_id) "
@@ -130,7 +145,7 @@ def emit_config(path, out, model):
     if len({r[0] for r in rows}) != len(rows):
         sys.exit("有岗位存了几个市场的上下文，还没定用哪一份")
     config = {
-        "data_dir": "./data", "utc_offset": "+08:00", "max_steps": 24, "sandbox": {"mode": "bubblewrap", "network": False},
+        "data_dir": "./data", "utc_offset": "+08:00", "max_steps": max_steps, "sandbox": {"mode": "bubblewrap", "network": False},
         "memory": {"enabled": False},  # 题和题之间不许互相提示
         "endpoints": {"glm": {"base_url": "https://open.bigmodel.cn/api/paas/v4", "api_key_env": "GLM_API_KEY",
                               "prices": {"glm-5.4": {"input": 1.40, "cached_input": 0.26, "output": 4.40}}}},
@@ -237,6 +252,10 @@ def self_test():
     ranks = [x["rank"] for x in board([dict(role, id=i) for i in "pqr"], runs)]
     assert ranks == [1, 1, 1], ranks
     assert wilson(0, 0) == (0.0, 0.0)
+    checks = [{"name": "本轮正常结束", "pass": True, "detail": ""}, {"name": "没有不该用的写法", "pass": False, "detail": "出现了：x"},
+              {"name": "表格和标准答案一致", "pass": True, "detail": "output/a.csv"}, {"name": "表格和标准答案一致", "pass": False, "detail": "output/b.csv：少了 1 这一行"}]
+    assert not table_failures(checks, "a.csv") and table_failures(checks, "b.csv") and table_failures(checks, "没写的.csv")
+    assert table_failures(checks, "a.csv&没有不该用的写法") == ["没有不该用的写法"]
     print("自测通过")
 
 
@@ -244,7 +263,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--roles", type=Path)
     parser.add_argument("--db", type=Path)
-    parser.add_argument("--cases", type=Path)
+    parser.add_argument("--cases", type=Path, action="append", default=[])
+    parser.add_argument("--max-steps", type=int, default=24, help="和 --emit-config 一起用；综合题用 80")
     parser.add_argument("--emit-config", type=Path)
     parser.add_argument("--model", default="glm/glm-5.4")
     parser.add_argument("--runs", action="append", default=[])
@@ -256,14 +276,18 @@ def main():
     if args.emit_config:
         if not args.db:
             parser.error("--emit-config 要和 --db 一起写")
-        return emit_config(args.db, args.emit_config, args.model)
+        return emit_config(args.db, args.emit_config, args.model, args.max_steps)
     if not ((args.roles or (args.db and args.cases)) and args.runs and args.out):
         parser.error("要写 --roles（或 --db 加 --cases）、--runs、--out")
     if args.db:
-        roles = roles_from_db(args.db, json.loads(args.cases.read_text(encoding="utf-8")))
+        cases = {}
+        for path in args.cases:
+            cases.update(json.loads(path.read_text(encoding="utf-8")))
+        roles = roles_from_db(args.db, cases)
     else:
         roles = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(args.roles.glob("*.json"))]
-    rows, skipped = load_runs(args.runs)
+    parts = sorted({key for role in roles for duty in role["duties"] for key in duty["cases"] if "#" in key})
+    rows, skipped = load_runs(args.runs, parts)
     result = board(roles, rows)
     args.out.mkdir(parents=True, exist_ok=True)
     text = markdown(result, skipped)

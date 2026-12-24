@@ -1,0 +1,10 @@
+change_id,result
+M1,superseded
+M2,apply
+M3,verify_sender
+M4,need_contract
+M5,apply
+M6,need_letter
+M7,apply
+M8,unknown_customer
+M9,need_contract

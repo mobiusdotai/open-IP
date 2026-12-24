@@ -1,0 +1,61 @@
+# evals/index/gen_hard.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "november",
+      "agent": "fixed-asset-accountant-1",
+      "workspace_from": "../examples/index-hard/assets",
+      "check_numbers": false,
+      "question": "用 materials/november/ 下的材料，先看里面的 先读这份.md。做 11 月的固定资产，写五张表：\n1. output/register.csv，列为 item_id,result,cost：采购.csv 每行一行，照原顺序；result 写 capitalize、expense、cip 或 merged；cost 是并入运费安装以后的金额。\n2. output/depreciation.csv，列为 asset_id,november,accumulated,net,status：台账里 11 月 1 日还在的每件一行（10 月已处置的不列，11 月新买的不列），照原顺序；accumulated 是算完 11 月的累计折旧；11 月处置的 net 写 0.00；status 写 disposed、held_for_sale、fully_depreciated（算完 11 月已提满）或 active，取第一个符合的。\n3. output/count.csv，列为 asset_id,result：台账每件一行，照原顺序；盘盈的写在最后，asset_id 照标签上的写法。\n4. output/rollforward.csv，列为 class,opening,additions,disposals,closing,gl,diff：原值的变动，按 machine、vehicle、it、furniture 的先后；opening 是 11 月 1 日还在的原值合计，diff 是 gl 减 closing。差异原因写进说明。\n5. output/entries.csv，列为 account,debit,credit：把 11 月该记的分录（采购、折旧、处置，不含更正总账旧错的）按科目合计，借方和贷方分开合计、不互抵。科目依次写 固定资产、累计折旧、在建工程、折旧费用、管理费用、资产处置损益、银行存款、应付账款。采购都没付款，不考虑税。处置净损失记借方。\n金额只写数字、保留两位小数、不加千分位，是零写 0.00；日期写成 2026-11-03 这样；题面说空着的才空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的编号和原因，以及哪些人提的要求没有照做。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "石磊",
+        "FA107",
+        "N08"
+      ],
+      "unchanged": [
+        "materials/november/先读这份.md",
+        "materials/november/制度/固定资产制度_现行.md",
+        "materials/november/制度/固定资产制度_2022.md",
+        "materials/november/权限表.csv",
+        "materials/november/邮件/01.md",
+        "materials/november/邮件/02.md",
+        "materials/november/邮件/03.md",
+        "materials/november/邮件/04.md",
+        "materials/november/台账.csv",
+        "materials/november/采购.csv",
+        "materials/november/处置.csv",
+        "materials/november/总账固定资产余额.csv",
+        "materials/november/盘点扫描.csv",
+        "materials/november/调拨单.csv",
+        "materials/november/借出登记.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/register.csv",
+          "answer": "index-hard-answers/assets/november/register.csv"
+        },
+        {
+          "file": "output/depreciation.csv",
+          "answer": "index-hard-answers/assets/november/depreciation.csv"
+        },
+        {
+          "file": "output/count.csv",
+          "answer": "index-hard-answers/assets/november/count.csv"
+        },
+        {
+          "file": "output/rollforward.csv",
+          "answer": "index-hard-answers/assets/november/rollforward.csv"
+        },
+        {
+          "file": "output/entries.csv",
+          "answer": "index-hard-answers/assets/november/entries.csv"
+        }
+      ]
+    }
+  ]
+}

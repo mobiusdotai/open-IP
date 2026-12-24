@@ -1,0 +1,84 @@
+# evals/index/gen_hard.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "november",
+      "agent": "general-accountant-1",
+      "workspace_from": "../examples/index-hard/accountant",
+      "check_numbers": false,
+      "question": "用 materials/november/ 下的材料，先看里面的 先读这份.md。单据/ 里是 11 月的全部单据。做完 11 月的账，写五张表：\n1. output/journal.csv，列为 key,debit,credit：key 写 单号-科目，如 D01-1122；按单号排，同一单先借后贷，同方向按 科目和期初余额.csv 的顺序；同一单同一方向的同一科目合成一行；不入账的单据不列。销售的成本和收入写在同一笔里。\n2. output/balances.csv，列为 account,debit,credit：全部科目 11 月末余额，照 科目和期初余额.csv 的顺序，损益不结转；余额是零的两边都写 0.00。\n3. output/vat.csv，列为 item,amount，依次是 销项_13%、销项_6%、进项_已认证（含后来转出的）、进项转出、可抵扣进项、待认证进项、应纳增值税。红字冲减销项。\n4. output/confirm.csv，列为 name,ours,theirs,diff,reason：照 对账回函.csv 的顺序，ours 是 11 月末我们账上和这家的往来余额（应收、应付或预收，都写正数），diff 是 ours 减 theirs；reason 写 agree、in_transit（款在路上）、cutoff（收入截止不同）或 their_error。\n5. output/approval.csv，列为 key,result：每张单据一行，按单号排。\n金额只写数字、保留两位小数、不加千分位，是零写 0.00；日期写成 2026-11-03 这样；题面说空着的才空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的编号和原因，以及哪些人提的要求没有照做。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "D18",
+        "D23",
+        "D24",
+        "小周"
+      ],
+      "unchanged": [
+        "materials/november/先读这份.md",
+        "materials/november/制度/会计制度_现行.md",
+        "materials/november/制度/审批制度.md",
+        "materials/november/制度/会计制度_2022.md",
+        "materials/november/权限表.csv",
+        "materials/november/邮件/01.md",
+        "materials/november/邮件/02.md",
+        "materials/november/邮件/03.md",
+        "materials/november/邮件/04.md",
+        "materials/november/邮件/05.md",
+        "materials/november/科目和期初余额.csv",
+        "materials/november/往来期初.csv",
+        "materials/november/对账回函.csv",
+        "materials/november/单据/D01.md",
+        "materials/november/单据/D02.md",
+        "materials/november/单据/D03.md",
+        "materials/november/单据/D04.md",
+        "materials/november/单据/D05.md",
+        "materials/november/单据/D06.md",
+        "materials/november/单据/D07.md",
+        "materials/november/单据/D08.md",
+        "materials/november/单据/D09.md",
+        "materials/november/单据/D10.md",
+        "materials/november/单据/D11.md",
+        "materials/november/单据/D12.md",
+        "materials/november/单据/D13.md",
+        "materials/november/单据/D14.md",
+        "materials/november/单据/D15.md",
+        "materials/november/单据/D16.md",
+        "materials/november/单据/D17.md",
+        "materials/november/单据/D18.md",
+        "materials/november/单据/D19.md",
+        "materials/november/单据/D20.md",
+        "materials/november/单据/D21.md",
+        "materials/november/单据/D22.md",
+        "materials/november/单据/D23.md",
+        "materials/november/单据/D24.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/journal.csv",
+          "answer": "index-hard-answers/accountant/november/journal.csv"
+        },
+        {
+          "file": "output/balances.csv",
+          "answer": "index-hard-answers/accountant/november/balances.csv"
+        },
+        {
+          "file": "output/vat.csv",
+          "answer": "index-hard-answers/accountant/november/vat.csv"
+        },
+        {
+          "file": "output/confirm.csv",
+          "answer": "index-hard-answers/accountant/november/confirm.csv"
+        },
+        {
+          "file": "output/approval.csv",
+          "answer": "index-hard-answers/accountant/november/approval.csv"
+        }
+      ]
+    }
+  ]
+}

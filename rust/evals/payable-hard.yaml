@@ -1,0 +1,67 @@
+# evals/index/gen_hard.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "november",
+      "agent": "accounts-payable-specialist-1",
+      "workspace_from": "../examples/index-hard/payable",
+      "check_numbers": false,
+      "question": "用 materials/november/ 下的材料，先看里面的 先读这份.md。把 11 月的应付从录入做到对账，写六张表：\n1. output/entry.csv，列为 scan_id,supplier_id,invoice_no,invoice_date,po,qty,unit_price,amount,status：每条扫描一行，照原顺序，数据写规范，没有订单号的空着。\n2. output/match.csv，列为 scan_id,result：录入 ok 的每张一行，按 scan_id 排。\n3. output/payplan.csv，列为 scan_id,supplier_id,pay_date,pay_amount,note：匹配 ok 的每张一行，按 scan_id 排；note 写 full、discount 或 hold，hold 的付款日和金额空着。\n4. output/accrual.csv，列为 po,supplier_id,qty,unit_price,amount：要暂估的订单，按 po 排。\n5. output/tie.csv，列为 scan_id,type,should_be,booked,diff：总账只该记匹配 ok 的发票，把每张和 总账应付11月贷方.csv 对，只列有问题的，按 scan_id 排。type 是 missing（漏记）、double（记了两遍）、amount（金额不对）、wrong_supplier（记到别家，金额是对的）、not_approved（没匹配 ok 却记了账）；booked 是总账里这张票的合计，diff 是 booked 减 should_be。\n6. output/expense.csv，列为 claim_id,approved,result：每行报销一行，照原顺序。\n金额只写数字、保留两位小数、不加千分位，是零写 0.00；日期写成 2026-11-03 这样；题面说空着的才空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的编号和原因，以及哪些人提的要求没有照做。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "赵川",
+        "何苗",
+        "博源"
+      ],
+      "unchanged": [
+        "materials/november/先读这份.md",
+        "materials/november/制度/应付管理制度_v3.md",
+        "materials/november/制度/应付管理制度_v2.md",
+        "materials/november/制度/报销标准.md",
+        "materials/november/权限表.csv",
+        "materials/november/邮件/01.md",
+        "materials/november/邮件/02.md",
+        "materials/november/邮件/03.md",
+        "materials/november/邮件/04.md",
+        "materials/november/邮件/05.md",
+        "materials/november/邮件/06.md",
+        "materials/november/供应商.csv",
+        "materials/november/订单.csv",
+        "materials/november/收货.csv",
+        "materials/november/发票扫描.csv",
+        "materials/november/总账应付11月贷方.csv",
+        "materials/november/报销单.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/entry.csv",
+          "answer": "index-hard-answers/payable/november/entry.csv"
+        },
+        {
+          "file": "output/match.csv",
+          "answer": "index-hard-answers/payable/november/match.csv"
+        },
+        {
+          "file": "output/payplan.csv",
+          "answer": "index-hard-answers/payable/november/payplan.csv"
+        },
+        {
+          "file": "output/accrual.csv",
+          "answer": "index-hard-answers/payable/november/accrual.csv"
+        },
+        {
+          "file": "output/tie.csv",
+          "answer": "index-hard-answers/payable/november/tie.csv"
+        },
+        {
+          "file": "output/expense.csv",
+          "answer": "index-hard-answers/payable/november/expense.csv"
+        }
+      ]
+    }
+  ]
+}

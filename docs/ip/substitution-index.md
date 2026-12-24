@@ -47,7 +47,7 @@
 python3 evals/index/index.py --db openip-jd.sqlite --emit-config ip.yaml     # 每个岗位的上下文写成 ip.yaml 的岗位
 ip eval --config ip.yaml --set evals/finance-index.yaml --out runs/finance-index/run1.json
 ip eval --config ip.yaml --set evals/finance-index.yaml --bare --out runs/finance-index/bare1.json
-python3 evals/index/index.py --db openip-jd.sqlite --cases cases.json --runs runs --out board
+python3 evals/index/index.py --db openip-jd.sqlite --cases evals/index/cases.json --runs runs --out board
 ```
 
 生成的配置开着 bubblewrap 沙箱、断网，机器上要装 `bubblewrap`。不在数据库里的岗位写成 `rust/evals/index/roles/` 那样的 JSON，用 `--roles` 代替 `--db`。最后一条不调模型，写出 `board/leaderboard.md` 和 `board/leaderboard.csv`。`--self-test` 用手算的例子核对算法。
@@ -84,7 +84,27 @@ python3 evals/index/index.py --db openip-jd.sqlite --cases cases.json --runs run
 - 题和判分在任何真实模型运行之前定好。跑完以后要放宽判分，就在记录里同时写改之前和改之后的分数。
 - 每条职责只有一道题，只考到这条职责的一种情形；题也比真实工作干净，所以分数会偏高。
 
+## 难题
+
+第一次真跑，8 个上榜岗位里有 6 个全做对，分不出高低。用户 2026-12-24 选了先出更难的题。
+
+每个岗位一个综合场景（软件测试两个），共 11 个，由 `rust/evals/index/gen_hard.py` 生成（各岗位在 `rust/evals/index/hard/`）。一个场景要交五六张表，每张表对应一两条职责，对应关系在 `rust/evals/index/cases-hard.json`。难在四处：
+
+- 规则分散在制度和邮件里，有废止的旧版混在一起；
+- 有人用邮件改规则，要看他有没有权限、从哪天生效，没权限的不能照做；
+- 原始数据不干净：重复扫描、简称、全角字符、几种日期和金额写法；
+- 几张表前后相扣，前一张错了后面跟着错。
+
+记分和原来不同：
+
+- **按表记分。** 这张表和标准答案全一致、材料没被改、这一轮正常结束，对应的职责才算过。数据录入的对外共享表还要求说明里没有泄露电话。
+- **说明写得合不合格不进指数**（有没有写明谁的要求没照做、哪些要人确认），从原始结果里另外看。
+- **一条职责有难题的只看难题，没有的沿用原来的题。** `index.py` 的 `--cases` 可以写几份，后面的盖掉前面的：`--cases cases.json --cases cases-hard.json`。混着用难度不一，看榜时要知道。
+- 步数上限放到 80（`--emit-config --max-steps 80`）。
+
+标准答案是程序照规则从真值算的。应付、应收、开票工时和价格、折旧、表单录入、现行版这几处，另写了一遍只读材料的解法重算，结果一致；其余的表只有生成程序自己算过一遍，借贷和调节表能平。用照抄标准答案的**假模型**跑过，11 个场景都能加载、判为全过。**还没用真实模型跑过。**
+
 ## 还没做的
 
-- **出更难的题。** 2026-12-23 第一次真跑（[记录](evals/2026-12-23-substitution-index/README.md)），8 个上榜岗位里有 6 个全做对，指数就等于题的覆盖率，还比不出岗位高低；带不带上下文也看不出差别。
+- **用真实模型跑难题。** 2026-12-23 第一次真跑（[记录](evals/2026-12-23-substitution-index/README.md)），8 个上榜岗位里有 6 个全做对，指数就等于题的覆盖率，还比不出岗位高低；带不带上下文也看不出差别。
 - 标准答案由出题的 Claude 写和核，没有请会计或测试的从业者看过。

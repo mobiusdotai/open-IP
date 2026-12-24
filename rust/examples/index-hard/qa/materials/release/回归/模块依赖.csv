@@ -1,0 +1,11 @@
+module,depends_on
+cart,pricing
+checkout,cart;payment
+report,orders
+orders,checkout
+login,
+payment,
+pricing,
+search,
+profile,login
+refund,payment;orders

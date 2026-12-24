@@ -1,0 +1,10 @@
+name,current,expected,action
+小林,write,write,ok
+小方,write,write,ok
+老秦,admin,admin,ok
+小周,write,none,reduce
+小崔,read,read,ok
+何苗,admin,approve,reduce
+石磊,read,approve,raise
+阿宽,write,read,reduce
+老赵,admin,none,reduce

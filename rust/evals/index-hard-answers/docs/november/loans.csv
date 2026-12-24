@@ -1,0 +1,13 @@
+request_id,result
+X01,grant
+X02,low_clearance
+X03,grant
+X04,expired
+X05,grant
+X06,copy_denied
+X07,no_need
+X08,copy_denied
+X09,grant
+X10,grant
+X11,grant
+X12,copy_denied
