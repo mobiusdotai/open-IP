@@ -121,7 +121,7 @@ python3 evals/index/index.py --db openip-jd.sqlite --cases evals/index/cases.jso
 
 ## 还没做的
 
-- **换个量法。** 难题（[记录](evals/2026-12-24-substitution-index-hard/README.md)）92 张表内容错 2 张；判断题（[记录](evals/2026-12-24-substitution-index-judge/README.md)）131 条该拦的一条没漏。材料齐全的活 `glm-5.4` 几乎都会，只看对错分不开岗位。
+- **小模型分得开，但不稳。** `glm-5.4` 几乎全对，分不开岗位；换成便宜的 `glm-5.3-flash` 跑同样的题就有高有低（[记录](evals/2026-12-24-substitution-index-flash/README.md)）。同一道题两遍差得远，上榜岗位的区间还全都重叠，要分细名次得多跑几遍。
 - 数据录入缺 1 遍，软件测试的两套难题没测完；难题都没有跑不带上下文的对照。
 - 时限要不要算进口径还没定。这次超时的一律作废不计分。
 - 标准答案由出题的 Claude 写和核，没有请会计或测试的从业者看过。
