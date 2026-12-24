@@ -132,8 +132,8 @@ def build():
     question = """单据/ 里是 11 月的全部单据。做完 11 月的账，写五张表：
 1. output/journal.csv，列为 key,debit,credit：key 写 单号-科目，如 D01-1122；按单号排，同一单先借后贷，同方向按 科目和期初余额.csv 的顺序；同一单同一方向的同一科目合成一行；不入账的单据不列。销售的成本和收入写在同一笔里。
 2. output/balances.csv，列为 account,debit,credit：全部科目 11 月末余额，照 科目和期初余额.csv 的顺序，损益不结转；余额是零的两边都写 0.00。
-3. output/vat.csv，列为 item,amount，依次是 销项_13%、销项_6%、进项_已认证（含后来转出的）、进项转出、可抵扣进项、待认证进项、应纳增值税。红字冲减销项。
-4. output/confirm.csv，列为 name,ours,theirs,diff,reason：照 对账回函.csv 的顺序，ours 是 11 月末我们账上和这家的往来余额（应收、应付或预收，都写正数），diff 是 ours 减 theirs；reason 写 agree、in_transit（款在路上）、cutoff（收入截止不同）或 their_error。
+3. output/vat.csv，列为 item,amount，依次是 销项_13%、销项_6%、进项_已认证、进项转出、可抵扣进项、待认证进项、应纳增值税。进项_已认证 含后来转出的。红字冲减销项。
+4. output/confirm.csv，列为 name,ours,theirs,diff,reason：照 对账回函.csv 的顺序，ours 是 11 月末我们账上和这家的往来余额（应收、应付或预收，都写正数；挂在 1221 的不算），diff 是 ours 减 theirs；reason 写 agree、in_transit（款在路上）、cutoff（收入截止不同）或 their_error。
 5. output/approval.csv，列为 key,result：每张单据一行，按单号排。
 """
     scene("accountant", ROLE, "november", files, question, {

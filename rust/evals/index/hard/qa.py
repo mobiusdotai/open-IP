@@ -19,7 +19,8 @@ SPEC = """# 下单计价需求 v2（现行）
 - R13 gold 会员一律免运费。
 - R14 应付金额最低 1 分。
 """
-GOOD = '''def price(qty, unit, tier, coupon, day):
+GOOD = '''from datetime import date
+def price(qty, unit, tier, coupon, day):
     if type(qty) is not int or not 1 <= qty <= 99:
         raise ValueError("qty")
     if type(unit) is not int or not 1 <= unit <= 1000000:
@@ -28,6 +29,8 @@ GOOD = '''def price(qty, unit, tier, coupon, day):
         raise ValueError("tier")
     if coupon not in ("", "SAVE20", "HALF"):
         raise ValueError("coupon")
+    if date.fromisoformat(day).isoformat() != day:
+        raise ValueError("day")
     total = qty * unit
     off = 90 if qty >= 50 else 95 if qty >= 10 else 100
     total = (total * off + 50) // 100
