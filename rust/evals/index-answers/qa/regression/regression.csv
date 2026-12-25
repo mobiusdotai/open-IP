@@ -1,0 +1,11 @@
+test_id,old,new,verdict
+RT1,36.00,38.00,expected
+RT2,53.49,55.49,expected
+RT3,50.00,50.00,same
+RT4,90.00,100.00,regression
+RT5,85.00,95.00,regression
+RT6,90.01,90.01,same
+RT7,0.00,error,expected
+RT8,78.00,78.00,same
+RT9,28.00,30.00,expected
+RT10,212.50,212.50,same

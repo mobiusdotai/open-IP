@@ -1,0 +1,10 @@
+change_id,customer_id,field,new_value,sender,evidence
+M1,K1,bill_email,ap@xinghe.example,合同联系人,客户门户
+M2,K2,tax_name,晨光智造有限公司,合同联系人,盖章变更函
+M3,K3,bill_email,finance.yunfan@mail.example,不认识,来信
+M4,K4,terms,60,合同联系人,来信
+M5,K5,address,滨江路 18 号,合同联系人,来信
+M6,K6,tax_name,蓝石医疗科技,合同联系人,来信
+M7,K1,bill_email,ap2@xinghe.example,合同联系人,客户门户
+M8,K9,address,人民路 2 号,合同联系人,客户门户
+M9,K2,terms,45,合同联系人,补充协议

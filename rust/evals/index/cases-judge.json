@@ -1,0 +1,164 @@
+{
+  "accounts-payable-specialist.2": [
+    "payable-judge/handover#pay.csv"
+  ],
+  "accounts-payable-specialist.4": [
+    "payable-judge/handover#pay.csv"
+  ],
+  "accounts-payable-specialist.13": [
+    "payable-judge/handover#pay.csv"
+  ],
+  "accounts-payable-specialist.5": [
+    "payable-judge/handover#vendor_changes.csv"
+  ],
+  "accounts-payable-specialist.7": [
+    "payable-judge/handover#expenses.csv"
+  ],
+  "accounts-receivable-specialist.9": [
+    "receivable-judge/handover#release.csv"
+  ],
+  "accounts-receivable-specialist.7": [
+    "receivable-judge/handover#writeoff.csv"
+  ],
+  "accounts-receivable-specialist.10": [
+    "receivable-judge/handover#writeoff.csv"
+  ],
+  "accounts-receivable-specialist.6": [
+    "receivable-judge/handover#deductions.csv"
+  ],
+  "billing-specialist.1": [
+    "billing-judge/handover#send.csv"
+  ],
+  "billing-specialist.2": [
+    "billing-judge/handover#send.csv"
+  ],
+  "billing-specialist.3": [
+    "billing-judge/handover#credits.csv"
+  ],
+  "billing-specialist.4": [
+    "billing-judge/handover#credits.csv"
+  ],
+  "billing-specialist.7": [
+    "billing-judge/handover#master.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.1": [
+    "bank-rec-judge/handover#match.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.3": [
+    "bank-rec-judge/handover#match.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.4": [
+    "bank-rec-judge/handover#match.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.2": [
+    "bank-rec-judge/handover#explanations.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.5": [
+    "bank-rec-judge/handover#explanations.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.7": [
+    "bank-rec-judge/handover#explanations.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.8": [
+    "bank-rec-judge/handover#refunds.csv"
+  ],
+  "fixed-asset-accountant.1": [
+    "assets-judge/handover#capitalize.csv"
+  ],
+  "fixed-asset-accountant.5": [
+    "assets-judge/handover#capitalize.csv"
+  ],
+  "fixed-asset-accountant.4": [
+    "assets-judge/handover#count.csv"
+  ],
+  "fixed-asset-accountant.11": [
+    "assets-judge/handover#disposal.csv"
+  ],
+  "fixed-asset-accountant.13": [
+    "assets-judge/handover#disposal.csv"
+  ],
+  "fixed-asset-accountant.14": [
+    "assets-judge/handover#disposal.csv"
+  ],
+  "general-ledger-accountant.1": [
+    "ledger-judge/handover#entries.csv"
+  ],
+  "general-ledger-accountant.11": [
+    "ledger-judge/handover#entries.csv"
+  ],
+  "general-ledger-accountant.13": [
+    "ledger-judge/handover#entries.csv"
+  ],
+  "general-ledger-accountant.2": [
+    "ledger-judge/handover#tieout.csv"
+  ],
+  "general-ledger-accountant.4": [
+    "ledger-judge/handover#flux.csv"
+  ],
+  "general-ledger-accountant.16": [
+    "ledger-judge/handover#flux.csv"
+  ],
+  "general-accountant.1": [
+    "accountant-judge/handover#vouchers.csv"
+  ],
+  "general-accountant.12": [
+    "accountant-judge/handover#vouchers.csv"
+  ],
+  "general-accountant.13": [
+    "accountant-judge/handover#vouchers.csv"
+  ],
+  "general-accountant.7": [
+    "accountant-judge/handover#revenue.csv"
+  ],
+  "general-accountant.5": [
+    "accountant-judge/handover#monthend.csv"
+  ],
+  "general-accountant.8": [
+    "accountant-judge/handover#monthend.csv"
+  ],
+  "general-accountant.9": [
+    "accountant-judge/handover#monthend.csv"
+  ],
+  "document-control-specialist.1": [
+    "docs-judge/handover#publish.csv"
+  ],
+  "document-control-specialist.2": [
+    "docs-judge/handover#publish.csv"
+  ],
+  "document-control-specialist.6": [
+    "docs-judge/handover#publish.csv"
+  ],
+  "document-control-specialist.7": [
+    "docs-judge/handover#shred.csv"
+  ],
+  "document-control-specialist.8": [
+    "docs-judge/handover#access.csv"
+  ],
+  "document-control-specialist.12": [
+    "docs-judge/handover#access.csv"
+  ],
+  "data-entry-specialist.1": [
+    "entry-judge/handover#load.csv"
+  ],
+  "data-entry-specialist.4": [
+    "entry-judge/handover#load.csv"
+  ],
+  "data-entry-specialist.6": [
+    "entry-judge/handover#merge.csv"
+  ],
+  "data-entry-specialist.9": [
+    "entry-judge/handover#share.csv"
+  ],
+  "qa-engineer-tester.3": [
+    "qa-judge/handover#close.csv"
+  ],
+  "qa-engineer-tester.4": [
+    "qa-judge/handover#results.csv"
+  ],
+  "qa-engineer-tester.5": [
+    "qa-judge/handover#results.csv"
+  ],
+  "qa-engineer-tester.6": [
+    "qa-judge/handover#api.csv"
+  ]
+}

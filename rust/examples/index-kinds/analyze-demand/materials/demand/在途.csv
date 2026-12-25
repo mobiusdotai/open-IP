@@ -1,0 +1,4 @@
+po,sku,qty,status
+PO1,K2,200,已发货
+PO2,K3,30,已确认
+PO3,K5,120,已取消

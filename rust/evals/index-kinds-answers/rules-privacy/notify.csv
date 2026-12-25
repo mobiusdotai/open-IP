@@ -1,0 +1,9 @@
+event_id,regulator,individuals,deadline,rule
+V1,no,no,,R2
+V2,yes,no,2026-11-08 14:30,R3
+V3,no,no,,R1
+V4,yes,yes,2026-11-11 08:00,R4
+V5,yes,yes,2026-11-13 16:45,R4
+V6,no,no,,R5
+V7,yes,no,2026-11-21 10:00,R3
+V8,yes,no,2026-11-23 13:00,R3

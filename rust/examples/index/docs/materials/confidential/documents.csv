@@ -1,0 +1,5 @@
+doc_id,level,need_to_know
+W1,internal,
+W2,confidential,小林;小方
+W3,secret,老秦;小林
+W4,public,

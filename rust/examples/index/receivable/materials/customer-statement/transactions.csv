@@ -1,0 +1,8 @@
+doc_no,date,type,amount,status
+Q1,2026-11-03,invoice,1450.00,posted
+Q2,2026-11-10,payment,-3120.00,posted
+Q3,2026-11-10,invoice,980.75,posted
+Q4,2026-11-17,invoice,600.00,void
+Q5,2026-11-21,credit,-145.00,posted
+Q6,2026-12-01,invoice,2210.00,posted
+Q7,2026-10-29,invoice,3120.00,posted

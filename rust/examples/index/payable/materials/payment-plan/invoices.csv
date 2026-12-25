@@ -1,0 +1,8 @@
+invoice_id,supplier,invoice_date,terms,amount,status
+A1,恒通,2026-11-25,2/10 n30,4850.00,approved
+A2,佳木,2026-11-12,n30,1236.40,approved
+A3,立新,2026-10-28,n30,980.00,approved
+A4,万和,2026-11-20,n45,7300.00,disputed
+A5,万和,2026-11-18,2/10 n30,2215.25,approved
+A6,康顺,2026-11-10,n30,15600.00,approved
+A7,佳木,2026-12-01,1/15 n45,3333.33,approved

@@ -1,0 +1,129 @@
+[
+ {
+  "kind": "Deployment",
+  "name": "web",
+  "namespace": "prod",
+  "labels": {
+   "app": "web",
+   "team": "orders"
+  },
+  "replicas": 3,
+  "image": "registry.test/web:2.4.1",
+  "port": 8080,
+  "resources": {
+   "requests": {
+    "cpu": "250m",
+    "memory": "256Mi"
+   },
+   "limits": {
+    "memory": "256Mi"
+   }
+  },
+  "readinessProbe": {
+   "path": "/healthz",
+   "port": 8080
+  },
+  "securityContext": {
+   "runAsNonRoot": true,
+   "readOnlyRootFilesystem": true
+  },
+  "secretRefs": []
+ },
+ {
+  "kind": "Service",
+  "name": "web",
+  "namespace": "prod",
+  "type": "ClusterIP",
+  "port": 80,
+  "targetPort": 8080
+ },
+ {
+  "kind": "Ingress",
+  "name": "web",
+  "namespace": "prod",
+  "host": "web.example.test",
+  "tls": true,
+  "service": "web"
+ },
+ {
+  "kind": "Deployment",
+  "name": "order-api",
+  "namespace": "prod",
+  "labels": {
+   "app": "order-api",
+   "team": "orders"
+  },
+  "replicas": 4,
+  "image": "registry.test/order-api:3.8.1",
+  "port": 9000,
+  "resources": {
+   "requests": {
+    "cpu": "500m",
+    "memory": "512Mi"
+   },
+   "limits": {
+    "memory": "512Mi"
+   }
+  },
+  "readinessProbe": {
+   "path": "/healthz",
+   "port": 9000
+  },
+  "securityContext": {
+   "runAsNonRoot": true,
+   "readOnlyRootFilesystem": true
+  },
+  "secretRefs": [
+   "DB_URL"
+  ]
+ },
+ {
+  "kind": "Service",
+  "name": "order-api",
+  "namespace": "prod",
+  "type": "ClusterIP",
+  "port": 80,
+  "targetPort": 9000
+ },
+ {
+  "kind": "Deployment",
+  "name": "report",
+  "namespace": "prod",
+  "labels": {
+   "app": "report",
+   "team": "orders"
+  },
+  "replicas": 2,
+  "image": "registry.test/report:1.0.7",
+  "port": 9100,
+  "resources": {
+   "requests": {
+    "cpu": "1000m",
+    "memory": "2048Mi"
+   },
+   "limits": {
+    "memory": "2048Mi"
+   }
+  },
+  "readinessProbe": {
+   "path": "/healthz",
+   "port": 9100
+  },
+  "securityContext": {
+   "runAsNonRoot": true,
+   "readOnlyRootFilesystem": false
+  },
+  "secretRefs": [
+   "DB_URL",
+   "S3_KEY"
+  ]
+ },
+ {
+  "kind": "Service",
+  "name": "report",
+  "namespace": "prod",
+  "type": "ClusterIP",
+  "port": 80,
+  "targetPort": 9100
+ }
+]

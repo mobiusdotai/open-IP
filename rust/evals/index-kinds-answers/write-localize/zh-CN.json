@@ -1,0 +1,18 @@
+{
+  "cart.empty": "购物车是空的。",
+  "cart.items": "购物车里有 {count} 件商品",
+  "cart.remove": "移除",
+  "checkout.pay": "立即支付 {amount}",
+  "checkout.fee": "需另付 {percent}% 的服务费。",
+  "error.card": "银行卡被拒。请换一张卡，或联系发卡银行。",
+  "error.timeout": "请求超时。请重试。",
+  "order.status.shipped": "已于 {date} 发货",
+  "order.cancel": "取消订单",
+  "order.cancel.confirm": "要取消订单 #{id} 吗？取消后无法恢复。",
+  "refund.done": "已将 {amount} 退款到尾号 {last4} 的银行卡。",
+  "account.signin": "登录",
+  "account.delete": "注销账号",
+  "ship.free": "订单满 {amount} 免运费",
+  "coupon.applied": "已使用优惠券 {code}，省了 {amount}。",
+  "settings.link": "前往<b>设置</b>开启通知。"
+}

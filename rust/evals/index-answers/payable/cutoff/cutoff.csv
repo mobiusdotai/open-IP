@@ -1,0 +1,9 @@
+ref,action,amount
+Q1,accrue,2300.00
+Q2,reverse,1450.00
+Q3,none,0.00
+Q4,accrue,615.00
+Q5,hold,
+Q6,none,0.00
+Q7,accrue,1275.50
+net_adjustment,,2740.50

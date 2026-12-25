@@ -1,0 +1,9 @@
+row,line_key,error
+1,Z-1,ok
+2,Z-2,bad_amount
+3,Z-3,bad_customer
+4,Z-4,bad_plan
+5,Z-5,bad_period
+6,Z-1,dup_key
+7,Z-7,bad_customer
+8,Z-8,ok
