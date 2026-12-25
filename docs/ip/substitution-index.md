@@ -119,6 +119,16 @@ python3 evals/index/index.py --db openip-jd.sqlite --cases evals/index/cases.jso
 
 用照抄答案的**假模型**跑过，10 个场景 30 张表全过。应付的发票和报销、银行的匹配、录入的单子另用脚本查过，平常的条目里没有不小心带进去的矛盾；其余的只有出题的 Claude 自己复查过，没有别人独立做过一遍。真实模型的结果见[记录](evals/2026-12-24-substitution-index-judge/README.md)。
 
+## 1000 个岗位：按工作类型推算
+
+给 1000 个岗位逐个出题太贵，用户 2026-12-25 选了按工作类型测。`rust/evals/index/kinds/classify.py` 把职责归成 12 类活（1 类要人出面，按 0 算），`gen_kinds.py` 给其余 11 类各出 4 道题，`kinds/score.py` 按各岗位的职责构成推算：
+
+```
+python3 evals/index/kinds/score.py openip-jd-1000.sqlite runs/ 输出.json
+```
+
+和上面的口径有三处不同：泛词职责不去掉，按平均权重算；运维、排期、制图、方案四类乘 50%，这是假设，没有测过；所有岗位都给名次，草稿岗位单独标出。**推算分和逐个实测的分对得不好，两张榜的分不能混着比。** 结果和局限见[记录](evals/2026-12-25-substitution-index-1000/README.md)。
+
 ## 还没做的
 
 - **小模型分得开，但不稳。** `glm-5.4` 几乎全对，分不开岗位；换成便宜的 `glm-5.3-flash` 跑同样的题就有高有低（[记录](evals/2026-12-24-substitution-index-flash/README.md)）。同一道题两遍差得远，上榜岗位的区间还全都重叠，要分细名次得多跑几遍。

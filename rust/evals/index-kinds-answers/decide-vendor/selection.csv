@@ -1,0 +1,6 @@
+vendor,cost,score,gate,rank
+V1,128000,7.96,ok,2
+V2,98000,8.30,ok,1
+V3,130200,7.78,ok,3
+V4,156000,,budget,
+V5,77000,,region,

@@ -55,6 +55,8 @@ WebSocket 接口在 `/ws`。发一条消息：
 
 替代指数：`evals/index/index.py` 把 `ip eval --out` 的结果按岗位职责加权，算出每个岗位的分数和排名；`ip eval --bare` 去掉岗位上下文再跑一遍做对照。口径和上榜条件见 [`docs/ip/substitution-index.md`](../docs/ip/substitution-index.md)。
 
+`evals/index/kinds/` 把职责归成 12 类活，按每类的实测通过率推算 1000 个岗位的指数（推算，不是逐个实测）。记录见 [`docs/ip/evals/2026-12-25-substitution-index-1000`](../docs/ip/evals/2026-12-25-substitution-index-1000/README.md)。
+
 团队上下文评测：`evals/team-context/run.sh` 起一个本机的 `tcms serve`，装上 `evals/team-context/context/` 里造的上下文仓库，用 `evals/team-context.yaml` 的 10 道题比较不接、接上、小预算三种配置。这一套题看员工在对话里的最后一条回复（`reply: true`），检查必含项（一项可以写几种说法）和不该出现的写法（`must_not_contain`）。`--echo` 换成回声假模型，不花钱，只看团队上下文进没进提示词。2026-11-23 用真实模型跑过（[记录](../docs/ip/evals/2026-11-23-team-context/README.md)）。
 
 性能基准：

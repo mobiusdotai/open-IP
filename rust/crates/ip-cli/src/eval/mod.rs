@@ -1442,6 +1442,7 @@ mod tests {
             "entry-hard.yaml",
             "docs-hard.yaml",
             // 判断题，由 evals/index/gen_judge.py 生成
+            "all-kinds.yaml",
             "accountant-judge.yaml",
             "bank-rec-judge.yaml",
             "payable-judge.yaml",

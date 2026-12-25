@@ -1,0 +1,1 @@
+WITH t AS (SELECT c.region, i.sku, SUM(i.qty) q FROM orders o JOIN customers c ON c.id=o.customer_id JOIN items i ON i.order_id=o.id WHERE o.status<>'cancelled' GROUP BY 1,2), k AS (SELECT *, RANK() OVER (PARTITION BY region ORDER BY q DESC) rk FROM t) SELECT region, sku, q AS units FROM k WHERE rk<=2 ORDER BY region, units DESC, sku;
