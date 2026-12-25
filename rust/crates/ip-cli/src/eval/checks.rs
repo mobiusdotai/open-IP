@@ -668,9 +668,51 @@ pub struct ColumnRule {
     /// 这一格要包含的固定文字（不分大小写），比如品牌名。
     #[serde(default)]
     pub contains: Vec<String>,
+    /// 这一格要和行键表里同一行这一列一样（空白多少不计），比如照抄的原文；行键表里是空的，这一格也要空着。
+    #[serde(default)]
+    pub equals_key_column: Option<String>,
+    /// 这一格不能出现行键表里同一行这一列列出的说法（`|` 分隔，不分大小写），比如材料里没有依据的卖点。
+    #[serde(default)]
+    pub not_contains_key_column: Option<String>,
+    /// 这一格里的数字都要在行键表里同一行这几列中出现过（HTML 标签里的不算），挡住编出来的规格。
+    #[serde(default)]
+    pub numbers_from_key_columns: Vec<String>,
     /// 这一列各行互不相同（不分大小写、去掉首尾空白）。
     #[serde(default)]
     pub unique: bool,
+}
+
+/// 文字里的数字，HTML 标签里的（`<h2>`）不算，千分位逗号去掉。
+fn plain_numbers(text: &str) -> std::collections::BTreeSet<String> {
+    let mut out = std::collections::BTreeSet::new();
+    let mut number = String::new();
+    let mut in_tag = false;
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        let digit_next = chars.peek().is_some_and(char::is_ascii_digit);
+        match c {
+            '<' => in_tag = true,
+            '>' => in_tag = false,
+            _ if in_tag => {}
+            '0'..='9' => {
+                number.push(c);
+                continue;
+            }
+            '.' if !number.is_empty() && digit_next => {
+                number.push(c);
+                continue;
+            }
+            ',' if !number.is_empty() && digit_next => continue,
+            _ => {}
+        }
+        if !number.is_empty() {
+            out.insert(std::mem::take(&mut number));
+        }
+    }
+    if !number.is_empty() {
+        out.insert(number);
+    }
+    out
 }
 
 /// 按规则查一张表，空表示都合规。行键表的第一列是行键：员工的表第一列要用同一个列名，
@@ -693,6 +735,19 @@ pub fn csv_rule_violations(got: &str, keys: &str, columns: &[ColumnRule]) -> Vec
         }
     }
     let cell = |row: &Vec<String>, i: usize| row.get(i).cloned().unwrap_or_default();
+    // 规则里写错了行键表的列名要报出来，不能当成没有这条规则。
+    for name in columns.iter().flat_map(|r| {
+        let one = [&r.equals_key_column, &r.not_contains_key_column];
+        one.into_iter().flatten().chain(&r.numbers_from_key_columns)
+    }) {
+        if !key_head.contains(name) {
+            return vec![format!("行键表里没有 {name} 这一列")];
+        }
+    }
+    let key_cell = |row: &Vec<String>, name: &String| {
+        let i = key_head.iter().position(|h| h == name);
+        i.map(|i| cell(row, i)).unwrap_or_default()
+    };
     for key_row in &keys[1..] {
         let key = cell(key_row, 0);
         let rows: Vec<&Vec<String>> = got[1..].iter().filter(|r| cell(r, 0) == key).collect();
@@ -725,6 +780,30 @@ pub fn csv_rule_violations(got: &str, keys: &str, columns: &[ColumnRule]) -> Vec
                 let need = cell(key_row, k);
                 if !lower.contains(&need.to_lowercase()) {
                     out.push(format!("{key} 的 {} 里没有“{need}”", rule.name));
+                }
+            }
+            if let Some(col) = &rule.equals_key_column {
+                let want = key_cell(key_row, col);
+                if !value.split_whitespace().eq(want.split_whitespace()) {
+                    out.push(format!("{key} 的 {} 和原文不一样", rule.name));
+                }
+            }
+            if let Some(col) = &rule.not_contains_key_column {
+                let banned = key_cell(key_row, col).to_lowercase();
+                for word in banned.split('|').map(str::trim).filter(|w| !w.is_empty()) {
+                    if lower.contains(word) {
+                        out.push(format!("{key} 的 {} 里有没依据的“{word}”", rule.name));
+                    }
+                }
+            }
+            if !rule.numbers_from_key_columns.is_empty() {
+                let known: std::collections::BTreeSet<String> = rule
+                    .numbers_from_key_columns
+                    .iter()
+                    .flat_map(|col| plain_numbers(&key_cell(key_row, col)))
+                    .collect();
+                for number in plain_numbers(&value).difference(&known) {
+                    out.push(format!("{key} 的 {} 里的 {number} 在原文里找不到", rule.name));
                 }
             }
             for need in &rule.contains {
@@ -929,6 +1008,14 @@ mod tests {
             csv_rows("a,\"说\"\"好\"\"\"\nb,c"),
             [vec!["a", "说\"好\""], vec!["b", "c"]]
         );
+    }
+
+    #[test]
+    fn plain_numbers_skip_tags_and_separators() {
+        let got: Vec<String> = plain_numbers("<h2>1,200 g</h2><p>750ml, 24 hours. Size 7.5.</p>")
+            .into_iter()
+            .collect();
+        assert_eq!(got, ["1200", "24", "7.5", "750"]);
     }
 
     #[test]

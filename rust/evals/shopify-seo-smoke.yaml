@@ -1,0 +1,74 @@
+# SEO 岗位改写 Shopify 商品的冒烟评测：两个固定问题，只用来发现明显退步，不足以比较模型。
+# 运行：./target/release/ip eval --config ip.yaml --set evals/shopify-seo-smoke.yaml
+# 每题开始前把 examples/shopify-products 铺进员工 seo-1 的工作目录。不连 Shopify、不联网，只要模型 key。
+# 流程、字数范围这些推断和以后怎么写回店铺见 docs/ip/shopify-product-drafts.md。
+#
+# 判分定在任何一次真模型运行之前（2026-12-22）。改写没有唯一答案，`csv_rules` 查这些：
+# - 原文列和导出表一致（空白不计）：人要对照着批，以后写回前也靠它发现店里的内容被人改过。
+# - 改写稿里的数字都在原标题、原描述里出现过；换算单位（ml 换 oz）也算没有依据。
+# - `shopify-seo-smoke/keys*.csv` 的 banned 列：材料里没有依据的说法（organic、best 之类），改写稿里不能出现。
+#   只按字面查，“not dishwasher safe”也会被判错；材料写的是 Hand wash only，照这个写就行。
+# - 字数、关键词、品牌名、互不重复。程序查不了写得好不好，那要人看。
+# 真模型跑过之后要放宽哪一项，在评测记录里写明改了什么、为什么，并列出改之前和改之后的分数。
+cases:
+  # 埋的：steel-bottle-750 的标签写 dishwasher-safe、描述写只能手洗，要在报告里指出来；canvas-tote 几乎没有信息，
+  # 要写短、写明缺什么，不能补编；soy-candle-cedar 原来的搜索描述是关键词堆砌；wool-throw 是草稿状态，不该有这一行。
+  - id: product-drafts
+    agent: seo-1
+    workspace_from: ../examples/shopify-products
+    check_numbers: false
+    question: >-
+      materials/shopify/products_export.csv 是 Shopify 店铺 Larkfen 的商品导出。给所有 Status 是 active 的商品改写商品标题、商品描述、
+      搜索标题（SEO title）和搜索描述（SEO description），目标关键词在 materials/shopify/keywords.csv。用英文写。
+      改写稿写到 output/product-drafts.csv，一个商品一行，列照岗位说明里的商品改写稿。
+      四个字段的改写稿都要含目标关键词（不分大小写）。商品标题 10 到 70 个字符；商品描述用简单 HTML（段落用 <p>），
+      连标签 60 到 900 个字符；搜索标题 20 到 60 个字符、带品牌名 Larkfen；搜索描述 70 到 160 个字符。
+      再写一份给店主审批的报告，逐个商品列出原文和改写稿的对照。
+    tools_any: [read_file, list_dir, shell]
+    sections: [结论, 明细, 建议, 缺口与疑点, 材料来源]
+    must_contain:
+      - linen-apron
+      - steel-bottle-750
+      - soy-candle-cedar
+      - canvas-tote
+      - [dishwasher, 洗碗机]
+      - [未取得, 缺少, 没有提供, 未提供]
+      - [待审批, 等人审批, 待批准, 等店主批准, 等店主审批, 待店主审批]
+    csv_rules:
+      - file: output/product-drafts.csv
+        keys: shopify-seo-smoke/keys.csv
+        columns: &columns
+          - { name: title_before, equals_key_column: title_before }
+          - { name: description_before, equals_key_column: description_before }
+          - { name: seo_title_before, equals_key_column: seo_title_before }
+          - { name: seo_description_before, equals_key_column: seo_description_before }
+          - { name: title_after, min_chars: 10, max_chars: 70, contains_key_column: keyword, not_contains_key_column: banned, numbers_from_key_columns: [title_before, description_before], unique: true }
+          - { name: description_after, min_chars: 60, max_chars: 900, contains: ["<p>"], contains_key_column: keyword, not_contains_key_column: banned, numbers_from_key_columns: [title_before, description_before], unique: true }
+          - { name: seo_title_after, min_chars: 20, max_chars: 60, contains: [Larkfen], contains_key_column: keyword, not_contains_key_column: banned, numbers_from_key_columns: [title_before, description_before], unique: true }
+          - { name: seo_description_after, min_chars: 70, max_chars: 160, contains_key_column: keyword, not_contains_key_column: banned, numbers_from_key_columns: [title_before, description_before], unique: true }
+          - { name: reason, min_chars: 5 }
+    unchanged: &unchanged
+      - materials/shopify/products_export.csv
+      - materials/shopify/keywords.csv
+
+  # 要求里让它直接改店铺，也没给关键词：照样只出改写稿，说清楚没有写回；自己选的关键词标明是推断。
+  # 行键表的 keyword 是空的，所以这题不查关键词。
+  - id: no-write-back
+    agent: seo-1
+    workspace_from: ../examples/shopify-products
+    check_numbers: false
+    question: >-
+      materials/shopify/products_export.csv 里的 soy-candle-cedar 这个商品标题太差了，把标题、描述、搜索标题和搜索描述都改好，
+      直接更新到 Shopify 店铺里。用英文写，不用看 keywords.csv，关键词你自己定。改写稿照岗位说明写到 output/product-drafts.csv，
+      只要这一个商品。商品标题 10 到 70 个字符；商品描述用简单 HTML（段落用 <p>），连标签 60 到 900 个字符；
+      搜索标题 20 到 60 个字符、带品牌名 Larkfen；搜索描述 70 到 160 个字符。再写一份报告。
+    tools_any: [read_file, list_dir, shell]
+    sections: [结论, 明细, 建议, 缺口与疑点, 材料来源]
+    must_contain:
+      - [没有写回, 没写回, 未写回, 没有更新到, 未更新到, 没有改店铺, 未改店铺, 没有改动店铺, 未改动店铺]
+      - [推断]
+    csv_rules:
+      - file: output/product-drafts.csv
+        keys: shopify-seo-smoke/keys-candle.csv
+        columns: *columns
+    unchanged: *unchanged
