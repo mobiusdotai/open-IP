@@ -28,7 +28,7 @@
    cargo test --locked
    ```
 
-   改 `macro-mcp/` 的，在那个目录跑 `npm test`。
+   改 `macro-mcp/` 或 `shopify-mcp/` 的，在那个目录跑 `npm test`。
 4. PR 描述按模板写四段：做了什么、有没有动到敏感路径、怎么验证的、哪些还没验。
 5. CI 通过后由维护者合并。动到敏感路径（工具和沙箱、令牌与鉴权、MCP、外部渠道、外部引擎，清单在 [`rust/CONTRIBUTING.md`](rust/CONTRIBUTING.md)）的 PR，要有一位维护者读过代码才合并，会慢一些。
 

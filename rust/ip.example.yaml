@@ -682,6 +682,14 @@ mcp_servers:
   #   bearer_token_env: WHICHAPI_API_KEY
   #   roles: [macro-researcher]
   #   timeout_secs: 120
+  # Shopify 店铺数据（只读）：订单、退款、商品、库存，代码在仓库根目录的 shopify-mcp/，要 Node.js 18.17 以上。怎么建应用、拿凭据见 shopify-mcp/README.md。
+  # 没有店铺时 export SHOPIFY_MOCK=1 用模拟数据。只用模拟数据测过，还没连过真实店铺。
+  # shopify:
+  #   command: node
+  #   args: [../shopify-mcp/bin/shopify-mcp.js, mcp]
+  #   env_inherit: [SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, SHOPIFY_API_VERSION, SHOPIFY_MOCK]
+  #   roles: [shop-operator]           # 换成你的岗位 id；店铺数据只给要用的岗位
+  #   timeout_secs: 120                # 翻页多、又被限流时要等一会儿
   # github:
   #   command: github-mcp-server
   #   args: [stdio]

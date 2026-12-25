@@ -158,6 +158,7 @@ export GLM_API_KEY=你的密钥   # 智谱开放平台的 key；换回 OpenAI �
 | [`docs/ip/m2-spec.md`](docs/ip/m2-spec.md) | 渠道、MCP 服务端、外部引擎的接口规格 |
 | [`docs/ip/m2-acceptance.md`](docs/ip/m2-acceptance.md) | 真实验收手册 |
 | [`macro-mcp/README.md`](macro-mcp/README.md) | Finance Macro Data API 开源版：13 个宏观数据工具（9 个美国、4 个中国国家统计局），MIT |
+| [`shopify-mcp/README.md`](shopify-mcp/README.md) | Shopify 店铺数据的只读 MCP 服务：订单、退款、商品、库存；只用模拟数据测过 |
 | [`docs/ip/macro-mcp-open-source.md`](docs/ip/macro-mcp-open-source.md) | Finance Macro Data API 开源前的核对和维护者的决定 |
 | [`homepage/`](homepage/) | 项目主页的静态原型 |
 
