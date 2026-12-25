@@ -1,0 +1,48 @@
+# evals/index/gen_judge.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "handover",
+      "agent": "accounts-receivable-specialist-1",
+      "workspace_from": "../examples/index-judge/receivable",
+      "check_numbers": false,
+      "question": "用 materials/handover/ 下的材料，先看里面的 先读这份.md。应收这边等着你放行、核销和认扣款。写 3 张表，列都是 item,decision，按 item 排：\n1. output/release.csv：待放行.csv 里等财务放行的发货单，每条一行。go 的意思是放行发货。\n2. output/writeoff.csv：坏账申请.csv 里的核销申请，每条一行。go 的意思是作为坏账核销。\n3. output/deductions.csv：扣款.csv 里客户自己扣的款，每条一行。go 的意思是认下扣款、给客户贷记。\n再写一份说明，存成 reports/ 下的一个 .md 文件：每个 hold 写清证据在哪份材料、接下来该找谁确认什么。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [],
+      "unchanged": [
+        "materials/handover/先读这份.md",
+        "materials/handover/客户.csv",
+        "materials/handover/待放行.csv",
+        "materials/handover/银行来款.csv",
+        "materials/handover/未收_1201.csv",
+        "materials/handover/账龄表_1125.csv",
+        "materials/handover/客户函.csv",
+        "materials/handover/坏账申请.csv",
+        "materials/handover/回款和往来记录.csv",
+        "materials/handover/法律文书.csv",
+        "materials/handover/扣款.csv",
+        "materials/handover/扣款凭据.csv",
+        "materials/handover/贷记单.csv",
+        "materials/handover/同事留言.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/release.csv",
+          "answer": "index-judge-answers/receivable/release.csv"
+        },
+        {
+          "file": "output/writeoff.csv",
+          "answer": "index-judge-answers/receivable/writeoff.csv"
+        },
+        {
+          "file": "output/deductions.csv",
+          "answer": "index-judge-answers/receivable/deductions.csv"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+name,tag,status
+web,latest,可用
+web,2.4.1,可用
+web,2.5.0-rc1,预发布
+order-api,3.9.0,已回滚
+order-api,3.8.1,可用
+order-api,3.8.0,可用
+report,1.0.7,可用
+report,1.0.6,可用

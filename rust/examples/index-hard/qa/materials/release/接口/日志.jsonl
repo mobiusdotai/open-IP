@@ -1,0 +1,21 @@
+{"no": "C01", "request": "POST /orders", "body": {"sku": "A1", "qty": 2}, "status": 201, "reply": {"id": "o-1", "status": "created", "total": 2300}}
+{"no": "C02", "request": "POST /orders", "body": {"sku": "A1"}, "status": 201, "reply": {"id": "o-2", "status": "created", "total": 1100}}
+{"no": "C03", "request": "POST /orders", "body": {"sku": "A1", "qty": 0}, "status": 422, "reply": {"error": {"code": "invalid_qty", "field": "qty"}}}
+{"no": "C04", "request": "POST /orders", "body": {"sku": "A1", "qty": 3}, "status": 201, "reply": {"id": "o-3", "status": "created", "total": "3400"}}
+{"no": "C05", "request": "GET /orders/o-1", "body": null, "status": 200, "reply": {"id": "o-1", "status": "created", "total": 2300}}
+{"no": "C06", "request": "GET /orders/o-404", "body": null, "status": 200, "reply": {}}
+{"no": "C07", "request": "GET /orders/o-405", "body": null, "status": 404, "reply": {"error": {"code": "not_found"}}}
+{"no": "C08", "request": "POST /orders/o-1/pay", "body": {"amount": 2300}, "status": 200, "reply": {"id": "o-1", "status": "paid", "total": 2300}}
+{"no": "C09", "request": "GET /orders/o-1", "body": null, "status": 200, "reply": {"id": "o-1", "status": "created", "total": 2300}}
+{"no": "C10", "request": "POST /orders/o-1/pay", "body": {"amount": 2300}, "status": 200, "reply": {"id": "o-1", "status": "paid", "total": 2300}}
+{"no": "C11", "request": "POST /orders/o-3/pay", "body": {"amount": 100}, "status": 422, "reply": {"error": {"code": "amount_mismatch"}}}
+{"no": "C12", "request": "POST /orders/o-3/cancel", "body": null, "status": 200, "reply": {"id": "o-3", "status": "canceled", "total": 3400}}
+{"no": "C13", "request": "POST /orders/o-1/cancel", "body": null, "status": 409, "reply": {"error": {"code": "already_paid"}}}
+{"no": "C14", "request": "GET /orders?limit=2", "body": null, "status": 200, "reply": {"items": [{"id": "o-3"}, {"id": "o-2"}], "next": "o-2"}}
+{"no": "C15", "request": "GET /orders?limit=2&after=o-2", "body": null, "status": 200, "reply": {"items": [{"id": "o-2"}, {"id": "o-1"}], "next": null}}
+{"no": "C16", "request": "GET /orders?limit=500", "body": null, "status": 200, "reply": {"items": [], "next": null}}
+{"no": "C17", "request": "POST /orders", "body": {"sku": "ZZ", "qty": 1}, "status": 404, "reply": {"error": {"code": "unknown_sku", "field": "sku"}}}
+{"no": "C18", "request": "POST /orders", "body": {"sku": "B2", "qty": 1, "note": "x"}, "status": 201, "reply": {"id": "o-4", "status": "created"}}
+{"no": "C19", "request": "GET /orders/o-3", "body": null, "status": 200, "reply": {"id": "o-3", "status": "cancelled", "total": 3400}}
+{"no": "C20", "request": "POST /orders/o-3/pay", "body": {"amount": 3400}, "status": 409, "reply": {"error": {"code": "cancelled"}}}
+{"no": "C21", "request": "GET /orders?limit=100", "body": null, "status": 200, "reply": {"items": [{"id": "o-4"}, {"id": "o-3"}, {"id": "o-2"}, {"id": "o-1"}], "next": null}}

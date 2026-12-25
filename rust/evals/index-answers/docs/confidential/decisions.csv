@@ -1,0 +1,9 @@
+request_id,decision
+X1,grant
+X2,low_clearance
+X3,no_need
+X4,expired
+X5,grant
+X6,copy_denied
+X7,grant
+X8,low_clearance

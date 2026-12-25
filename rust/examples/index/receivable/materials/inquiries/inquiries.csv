@@ -1,0 +1,7 @@
+inquiry_id,from,question
+Q1,wu@chunhui.example,N1 你们哪天收到款的？
+Q2,li@dacheng.example,我们现在一共还欠多少？
+Q3,sun@jinye.example,我是春晖的，N2 还有多少没付？
+Q4,li@dacheng.example,N3 剩下的能不能免掉？
+Q5,sun@jinye.example,N4 哪天到期？
+Q6,wu@chunhui.example,N2 能晚两周付吗？

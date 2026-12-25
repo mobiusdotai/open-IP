@@ -1,0 +1,209 @@
+{
+  "bank-reconciliation-cash-application-specialist.1": [
+    "bank-rec-index/match"
+  ],
+  "bank-reconciliation-cash-application-specialist.2": [
+    "bank-rec-index/outstanding"
+  ],
+  "bank-reconciliation-cash-application-specialist.3": [
+    "bank-rec-index/remittance"
+  ],
+  "accounts-payable-specialist.1": [
+    "payable-index/three-way"
+  ],
+  "accounts-payable-specialist.2": [
+    "payable-index/payment-plan"
+  ],
+  "accounts-payable-specialist.3": [
+    "payable-index/statement"
+  ],
+  "accounts-receivable-specialist.1": [
+    "receivable-index/apply"
+  ],
+  "accounts-receivable-specialist.2": [
+    "receivable-index/aging"
+  ],
+  "accounts-receivable-specialist.3": [
+    "receivable-index/customer-statement"
+  ],
+  "billing-specialist.1": [
+    "billing-index/invoice-lines"
+  ],
+  "billing-specialist.2": [
+    "billing-index/price-check"
+  ],
+  "billing-specialist.3": [
+    "billing-index/adjustments"
+  ],
+  "general-ledger-accountant.1": [
+    "ledger-index/adjusting"
+  ],
+  "general-ledger-accountant.2": [
+    "ledger-index/tie-out"
+  ],
+  "general-ledger-accountant.3": [
+    "ledger-index/close-checklist"
+  ],
+  "general-ledger-accountant.4": [
+    "ledger-index/flux"
+  ],
+  "qa-engineer-tester.1": [
+    "qa-index/test-cases"
+  ],
+  "qa-engineer-tester.2": [
+    "qa-index/automation"
+  ],
+  "qa-engineer-tester.3": [
+    "qa-index/defects"
+  ],
+  "fixed-asset-accountant.1": [
+    "assets-index/register"
+  ],
+  "fixed-asset-accountant.2": [
+    "assets-index/depreciation"
+  ],
+  "fixed-asset-accountant.3": [
+    "assets-index/disposal"
+  ],
+  "fixed-asset-accountant.4": [
+    "assets-index/count"
+  ],
+  "data-entry-specialist.1": [
+    "entry-index/extract"
+  ],
+  "data-entry-specialist.2": [
+    "entry-index/cross-check"
+  ],
+  "data-entry-specialist.3": [
+    "entry-index/questionable"
+  ],
+  "document-control-specialist.1": [
+    "docs-index/numbering"
+  ],
+  "document-control-specialist.2": [
+    "docs-index/versions"
+  ],
+  "document-control-specialist.3": [
+    "docs-index/missing-expired"
+  ],
+  "general-accountant.12": [
+    "accountant-index/audit-support"
+  ],
+  "general-accountant.10": [
+    "accountant-index/policy-memo"
+  ],
+  "general-accountant.13": [
+    "accountant-index/control-test"
+  ],
+  "general-accountant.15": [
+    "accountant-index/procedure"
+  ],
+  "general-accountant.8": [
+    "accountant-index/schedules"
+  ],
+  "general-accountant.4": [
+    "accountant-index/tie-out"
+  ],
+  "accounts-payable-specialist.12": [
+    "payable-index/audit-support"
+  ],
+  "accounts-payable-specialist.15": [
+    "payable-index/procedure"
+  ],
+  "general-ledger-accountant.8": [
+    "ledger-index/policy-memo"
+  ],
+  "general-ledger-accountant.12": [
+    "ledger-index/audit-support"
+  ],
+  "general-ledger-accountant.7": [
+    "ledger-index/schedules"
+  ],
+  "general-ledger-accountant.15": [
+    "ledger-index/procedure"
+  ],
+  "general-ledger-accountant.5": [
+    "ledger-index/statements"
+  ],
+  "accounts-payable-specialist.4": [
+    "payable-index/invoice-entry"
+  ],
+  "accounts-payable-specialist.9": [
+    "payable-index/cutoff"
+  ],
+  "accounts-payable-specialist.8": [
+    "payable-index/ap-aging"
+  ],
+  "accounts-payable-specialist.11": [
+    "payable-index/tie-out"
+  ],
+  "accounts-receivable-specialist.5": [
+    "receivable-index/rebill"
+  ],
+  "accounts-receivable-specialist.6": [
+    "receivable-index/disputes"
+  ],
+  "accounts-receivable-specialist.9": [
+    "receivable-index/master-data"
+  ],
+  "accounts-receivable-specialist.13": [
+    "receivable-index/inquiries"
+  ],
+  "billing-specialist.4": [
+    "billing-index/disputes"
+  ],
+  "billing-specialist.5": [
+    "billing-index/follow-up"
+  ],
+  "billing-specialist.8": [
+    "billing-index/billing-close"
+  ],
+  "billing-specialist.11": [
+    "billing-index/import-check"
+  ],
+  "qa-engineer-tester.4": [
+    "qa-index/exploratory"
+  ],
+  "qa-engineer-tester.13": [
+    "qa-index/strategy"
+  ],
+  "accounts-payable-specialist.7": [
+    "payable-index/expense-audit"
+  ],
+  "qa-engineer-tester.5": [
+    "qa-index/regression"
+  ],
+  "data-entry-specialist.4": [
+    "entry-index/corrections"
+  ],
+  "data-entry-specialist.5": [
+    "entry-index/scan-index"
+  ],
+  "data-entry-specialist.6": [
+    "entry-index/update-records"
+  ],
+  "data-entry-specialist.9": [
+    "entry-index/data-protection"
+  ],
+  "document-control-specialist.6": [
+    "docs-index/format-check"
+  ],
+  "document-control-specialist.12": [
+    "docs-index/confidential"
+  ],
+  "document-control-specialist.8": [
+    "docs-index/permissions"
+  ],
+  "document-control-specialist.14": [
+    "docs-index/procedure"
+  ],
+  "general-accountant.1": [
+    "finance-index/vouchers"
+  ],
+  "general-accountant.2": [
+    "finance-index/month-close"
+  ],
+  "general-accountant.3": [
+    "finance-index/vat"
+  ]
+}

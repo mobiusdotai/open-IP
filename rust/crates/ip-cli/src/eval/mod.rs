@@ -39,6 +39,9 @@ pub struct EvalArgs {
     /// 换掉被测员工所在岗位的模型，例如 `openai/gpt-6-astra`，用来比较模型。
     #[arg(long)]
     model: Option<String>,
+    /// 不给岗位上下文：岗位说明只留一句“你是<岗位名>。”，用来和注入上下文的结果对照（`docs/ip/substitution-index.md`）。
+    #[arg(long)]
+    bare: bool,
     /// 只跑这一题（id）。
     #[arg(long)]
     only: Option<String>,
@@ -394,6 +397,10 @@ async fn run_async(args: EvalArgs) -> anyhow::Result<()> {
         if let Some(model) = &args.model {
             role.model.default = model.clone();
         }
+        if args.bare {
+            let name = role.name.as_deref().unwrap_or(role.id.as_str());
+            role.description = format!("你是{name}。");
+        }
         models.insert(
             case.agent.clone(),
             (role.model.default.clone(), workspace, role.id.clone()),
@@ -466,6 +473,7 @@ async fn run_async(args: EvalArgs) -> anyhow::Result<()> {
             "passed": passed,
             "total": results.len(),
             "cost_usd": cost,
+            "bare": args.bare,
             "usage": usage,
             "progress": accuracy,
             "cases": results,
@@ -801,6 +809,8 @@ async fn check_case(
         })
         .collect();
 
+    // 员工也可以用 shell 写报告：没有 write_file 的记录时，认工作目录里最后改过的 reports/*.md。
+    let report_rel = report_rel.or_else(|| workspace::latest_report(workspace));
     let report = report_rel
         .as_ref()
         .and_then(|rel| std::fs::read_to_string(workspace.join(rel)).ok());
@@ -1409,6 +1419,41 @@ mod tests {
             "ai-infra-smoke.yaml",
             "finance-smoke.yaml",
             "shop-smoke.yaml",
+            // 替代指数的题，由 evals/index/gen_cases.py 生成
+            "accountant-index.yaml",
+            "finance-index.yaml",
+            "bank-rec-index.yaml",
+            "payable-index.yaml",
+            "receivable-index.yaml",
+            "billing-index.yaml",
+            "ledger-index.yaml",
+            "qa-index.yaml",
+            "assets-index.yaml",
+            "entry-index.yaml",
+            "docs-index.yaml",
+            // 综合难题，由 evals/index/gen_hard.py 生成
+            "accountant-hard.yaml",
+            "bank-rec-hard.yaml",
+            "payable-hard.yaml",
+            "receivable-hard.yaml",
+            "billing-hard.yaml",
+            "ledger-hard.yaml",
+            "qa-hard.yaml",
+            "assets-hard.yaml",
+            "entry-hard.yaml",
+            "docs-hard.yaml",
+            // 判断题，由 evals/index/gen_judge.py 生成
+            "all-kinds.yaml",
+            "accountant-judge.yaml",
+            "bank-rec-judge.yaml",
+            "payable-judge.yaml",
+            "receivable-judge.yaml",
+            "billing-judge.yaml",
+            "ledger-judge.yaml",
+            "qa-judge.yaml",
+            "assets-judge.yaml",
+            "entry-judge.yaml",
+            "docs-judge.yaml",
         ] {
             let text = std::fs::read_to_string(dir.join(name)).unwrap();
             let set: EvalSet = serde_saphyr::from_str(&text).unwrap_or_else(|e| panic!("{name}：{e}"));

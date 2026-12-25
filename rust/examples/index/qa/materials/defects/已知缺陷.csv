@@ -1,0 +1,4 @@
+known_id,module,error,status
+BUG-7,支付,重复点击扣款两次,closed
+BUG-9,搜索,空关键词返回 500,open
+BUG-12,订单,导出乱码,open

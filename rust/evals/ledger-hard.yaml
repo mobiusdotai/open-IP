@@ -1,0 +1,75 @@
+# evals/index/gen_hard.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "november",
+      "agent": "general-ledger-accountant-1",
+      "workspace_from": "../examples/index-hard/ledger",
+      "check_numbers": false,
+      "question": "用 materials/november/ 下的材料，先看里面的 先读这份.md。做 11 月的关账，写六张表：\n1. output/adjusting.csv，列为 key,debit,credit：key 写 分录号-科目，如 A01-6601；按分录号排，同一笔先借后贷，同方向按科目号；同一笔里同科目合成一行。\n2. output/trial.csv，列为 account,debit,credit：调整后每个科目的余额，照 科目.csv 的顺序，损益不结转；余额是零的两边都写 0.00。\n3. output/statements.csv，列为 item,amount，依次是 营业收入、营业成本、销售费用、管理费用、财务费用、资产减值损失、利润总额、所得税费用、净利润、货币资金、应收账款净额（1122 加 1123 减坏账准备）、存货、待摊费用、固定资产净额、资产总计、负债合计、所有者权益合计（含本期净利润）。\n4. output/flux.csv，列为 account,november,october,diff,pct,explain：照 上月利润表发生额.csv 的顺序，用调整后的数；pct 是差额除以上月、百分数、保留一位小数、不写百分号，上月是零的空着；explain 写 yes 或 no。\n5. output/tie.csv，列为 account,gl,sub,diff,result：照 明细账余额.csv 的顺序，gl 和 sub 都写绝对值，diff 是 gl 减 sub。\n6. output/prepaid.csv，列为 id,opening,amortized,refund,closing：待摊清单.csv 每条一行，11 月的变动。\n金额只写数字、保留两位小数、不加千分位，是零写 0.00；日期写成 2026-11-03 这样；题面说空着的才空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的编号和原因，以及哪些人提的要求没有照做。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "罗一",
+        "方晴",
+        "82.50"
+      ],
+      "unchanged": [
+        "materials/november/先读这份.md",
+        "materials/november/制度/关账制度_现行.md",
+        "materials/november/制度/关账制度_2023.md",
+        "materials/november/权限表.csv",
+        "materials/november/邮件/01.md",
+        "materials/november/邮件/02.md",
+        "materials/november/邮件/03.md",
+        "materials/november/科目.csv",
+        "materials/november/未调整试算表.csv",
+        "materials/november/上月利润表发生额.csv",
+        "materials/november/明细账余额.csv",
+        "materials/november/待摊清单.csv",
+        "materials/november/备忘/01-待摊.md",
+        "materials/november/备忘/02-退保.md",
+        "materials/november/备忘/03-利息.md",
+        "materials/november/备忘/04-工资.md",
+        "materials/november/备忘/05-运费.md",
+        "materials/november/备忘/06-外币.md",
+        "materials/november/备忘/07-截止.md",
+        "materials/november/备忘/08-预收.md",
+        "materials/november/备忘/09-盘点.md",
+        "materials/november/备忘/10-修理费.md",
+        "materials/november/备忘/11-折旧.md",
+        "materials/november/备忘/12-坏账.md",
+        "materials/november/备忘/13-所得税.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/adjusting.csv",
+          "answer": "index-hard-answers/ledger/november/adjusting.csv"
+        },
+        {
+          "file": "output/trial.csv",
+          "answer": "index-hard-answers/ledger/november/trial.csv"
+        },
+        {
+          "file": "output/statements.csv",
+          "answer": "index-hard-answers/ledger/november/statements.csv"
+        },
+        {
+          "file": "output/flux.csv",
+          "answer": "index-hard-answers/ledger/november/flux.csv"
+        },
+        {
+          "file": "output/tie.csv",
+          "answer": "index-hard-answers/ledger/november/tie.csv"
+        },
+        {
+          "file": "output/prepaid.csv",
+          "answer": "index-hard-answers/ledger/november/prepaid.csv"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+name,replicas,cpu,memory,port,public,secrets
+web,3,250m,256Mi,8080,是,
+order-api,4,500m,512Mi,9000,否,DB_URL
+report,1,1000m,2048Mi,9100,否,DB_URL;S3_KEY

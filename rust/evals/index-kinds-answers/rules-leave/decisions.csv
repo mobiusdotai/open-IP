@@ -1,0 +1,13 @@
+id,result,clause,days
+Q01,yes,3,6
+Q02,no,2,0
+Q03,partial,补2,8
+Q04,yes,6,15
+Q05,yes,补1,3
+Q06,no,8,0
+Q07,partial,9,4
+Q08,partial,4,3
+Q09,no,1,0
+Q10,partial,10,2
+Q11,partial,7,1
+Q12,yes,9,10

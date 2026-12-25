@@ -1,0 +1,6 @@
+sku,weekly_mean,safety_stock,reorder_point,available,order_qty
+K1,36.86,12,86,70,168
+K2,122.71,52,421,400,550
+K3,13.38,8,66,70,0
+K4,75.71,14,90,300,0
+K5,21.00,14,149,100,144

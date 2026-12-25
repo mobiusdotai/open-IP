@@ -1,0 +1,9 @@
+asset_id,serial,location,status
+G01,SN-110,一楼,in_use
+G02,SN-111,一楼,in_use
+G03,SN-112,二楼,in_use
+G04,SN-113,二楼,disposed
+G05,SN-114,仓库,in_use
+G06,SN-115,仓库,disposed
+G07,SN-116,三楼,in_use
+G08,SN-117,三楼,in_use

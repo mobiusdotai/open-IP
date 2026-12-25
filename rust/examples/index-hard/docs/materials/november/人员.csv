@@ -1,0 +1,9 @@
+name,role,department,status
+小林,author,质量部,active
+小方,reader,生产部,active
+老秦,controller,质量部,active
+小周,author,生产部,left
+小崔,reader,仓储部,active
+何苗,approver,人力资源部,active
+石磊,approver,生产部,active
+阿宽,author,仓储部,contractor

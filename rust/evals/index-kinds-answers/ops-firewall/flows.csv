@@ -1,0 +1,17 @@
+flow,action,rule
+F01,deny,10
+F02,allow,20
+F03,deny,default
+F04,allow,40
+F05,deny,50
+F06,allow,60
+F07,deny,default
+F08,deny,50
+F09,deny,default
+F10,allow,80
+F11,deny,50
+F12,allow,90
+F13,deny,10
+F14,deny,default
+F15,allow,20
+F16,allow,60

@@ -1,0 +1,10 @@
+invoice_id,result
+I1,matched
+I2,matched
+I3,matched
+I4,price_mismatch
+I5,qty_mismatch
+I6,no_receipt
+I7,matched
+I8,duplicate
+I9,matched

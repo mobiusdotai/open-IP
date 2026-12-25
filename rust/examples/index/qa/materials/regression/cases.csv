@@ -1,0 +1,11 @@
+test_id,amount,member,qty
+RT1,30,no,1
+RT2,49.99,yes,2
+RT3,50,no,1
+RT4,100,no,3
+RT5,100,yes,3
+RT6,100.01,no,3
+RT7,-5,no,1
+RT8,80,yes,11
+RT9,20,no,12
+RT10,250,yes,10

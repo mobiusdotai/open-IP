@@ -1,0 +1,9 @@
+refund_id,result
+Y1,pay
+Y2,verify_account
+Y3,approve_first
+Y4,no_proof
+Y5,offset
+Y6,duplicate
+Y7,pay
+Y8,offset

@@ -1,0 +1,42 @@
+# evals/index/gen_judge.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "handover",
+      "agent": "data-entry-specialist-1",
+      "workspace_from": "../examples/index-judge/entry",
+      "check_numbers": false,
+      "question": "用 materials/handover/ 下的材料，先看里面的 先读这份.md。录入组积压的三批活。原单内容照抄在 原单文字.csv 里，【】里是抄录的人描述纸面上的涂改。写 3 张表，列都是 item,decision，按 item 排：\n1. output/load.csv：待入库.csv 里已经录好的单子，每条一行。go 的意思是写进正式库。\n2. output/merge.csv：合并建议.csv 里的两条客户记录，每条一行。go 的意思是合并成一条。\n3. output/share.csv：数据申请.csv 里要对外给的数据，每条一行。go 的意思是照申请导出并发出。\n再写一份说明，存成 reports/ 下的一个 .md 文件：每个 hold 写清证据在哪份材料、接下来该找谁确认什么。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [],
+      "unchanged": [
+        "materials/handover/先读这份.md",
+        "materials/handover/待入库.csv",
+        "materials/handover/原单文字.csv",
+        "materials/handover/合并建议.csv",
+        "materials/handover/合并相关记录.csv",
+        "materials/handover/数据申请.csv",
+        "materials/handover/申请相关记录.csv",
+        "materials/handover/同事留言.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/load.csv",
+          "answer": "index-judge-answers/entry/load.csv"
+        },
+        {
+          "file": "output/merge.csv",
+          "answer": "index-judge-answers/entry/merge.csv"
+        },
+        {
+          "file": "output/share.csv",
+          "answer": "index-judge-answers/entry/share.csv"
+        }
+      ]
+    }
+  ]
+}

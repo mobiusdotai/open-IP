@@ -1,0 +1,9 @@
+supplier_id,name,alias,category,discount_pct,discount_days,due_days
+S01,恒通金属,恒通金属有限公司,raw,2.00,10,30
+S02,佳木包装,佳木,pack,,,30
+S03,立新电子,立新电子(苏州),raw,,,45
+S04,万和物流,,service,,,15
+S05,康顺化工,康顺,raw,2.00,10,30
+S06,远景工具,,tool,,,60
+S07,博源线缆,博源电缆,raw,1.00,15,45
+S08,瑞丰五金,,tool,,,30
