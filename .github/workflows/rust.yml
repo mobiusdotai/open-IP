@@ -73,8 +73,7 @@ jobs:
 
   sandbox-macos:
     # macOS 的 Seatbelt 沙箱（docs/ip/m2-spec.md D-73）只能在 macOS 上测。只跑 ip-tools，不要 PostgreSQL。
-    # 用 Intel 机器：macos-latest（arm64）从 2026-12-22 起一直等不到机器，任务 15 分钟后被 GitHub 取消。测试和芯片无关。
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
