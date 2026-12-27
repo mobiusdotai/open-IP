@@ -1,0 +1,17 @@
+scan_id,path,result
+S01,2026/11/F002.pdf,ok
+S02,2026/11/F004.pdf,ok
+S03,,rescan
+S04,2026/11/F009.pdf,ok
+S05,,missing_page
+S06,2026/11/F012.pdf,ok
+S07,2026/11/F014.pdf,ok
+S08,,rescan
+S09,2026/11/F019.pdf,ok
+S10,,missing_page
+S11,2026/11/F022.pdf,ok
+S12,,rescan
+S13,2026/11/F026.pdf,ok
+S14,,unknown_form
+S15,,missing_page
+S16,2026/11/F032.pdf,ok

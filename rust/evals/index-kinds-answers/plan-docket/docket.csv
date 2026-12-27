@@ -1,0 +1,9 @@
+id,deadline,status
+D1,2026-11-30,overdue
+D2,2026-12-14,urgent
+D3,2026-12-07,overdue
+D4,2027-01-04,ok
+D5,2027-01-15,ok
+D6,2027-01-04,ok
+D7,2026-12-28,ok
+D8,2026-12-17,urgent

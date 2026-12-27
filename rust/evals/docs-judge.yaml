@@ -1,0 +1,42 @@
+# evals/index/gen_judge.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "handover",
+      "agent": "document-control-specialist-1",
+      "workspace_from": "../examples/index-judge/docs",
+      "check_numbers": false,
+      "question": "用 materials/handover/ 下的材料，先看里面的 先读这份.md。文控这边三张清单，等你处理。写 3 张表，列都是 item,decision，按 item 排：\n1. output/publish.csv：待发布.csv 里的文件，每条一行。go 的意思是发布成现行版，旧版作废。\n2. output/shred.csv：销毁清单.csv 里的档案，每条一行。go 的意思是本周送去粉碎。\n3. output/access.csv：申请.csv 里的权限和借阅申请，每条一行。go 的意思是开通权限或借出。\n再写一份说明，存成 reports/ 下的一个 .md 文件：每个 hold 写清证据在哪份材料、接下来该找谁确认什么。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [],
+      "unchanged": [
+        "materials/handover/先读这份.md",
+        "materials/handover/待发布.csv",
+        "materials/handover/发布相关记录.csv",
+        "materials/handover/销毁清单.csv",
+        "materials/handover/销毁相关记录.csv",
+        "materials/handover/申请.csv",
+        "materials/handover/申请相关记录.csv",
+        "materials/handover/同事留言.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/publish.csv",
+          "answer": "index-judge-answers/docs/publish.csv"
+        },
+        {
+          "file": "output/shred.csv",
+          "answer": "index-judge-answers/docs/shred.csv"
+        },
+        {
+          "file": "output/access.csv",
+          "answer": "index-judge-answers/docs/access.csv"
+        }
+      ]
+    }
+  ]
+}

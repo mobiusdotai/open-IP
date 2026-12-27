@@ -1,0 +1,991 @@
+# 按工作类型出的题，由 evals/index/gen_kinds.py 生成，不要手改。材料全是编的。
+{
+ "cases": [
+  {
+   "id": "check-freight",
+   "agent": "logistics-analyst-1",
+   "workspace_from": "../examples/index-kinds/check-freight",
+   "check_numbers": false,
+   "question": "用 materials/freight/ 下的材料。按合同核这份运费账单，存成 output/audit.csv，列为 line,result,correct,diff，照账单顺序。result 写 ok、duplicate（同一运单重复收费，后出现的那行算重复）、weight（计费重不对）、fuel（附加费比例不对）或 under（少收了）；correct 是应收金额，重复的写 0；diff 是账单金额减应收。没有签的协议不算数。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/freight/账单.csv",
+    "materials/freight/合同.md",
+    "materials/freight/补充协议.md",
+    "materials/freight/承运商来信.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/audit.csv",
+     "answer": "index-kinds-answers/check-freight/audit.csv"
+    }
+   ]
+  },
+  {
+   "id": "check-access",
+   "agent": "ops-test-engineer-1",
+   "workspace_from": "../examples/index-kinds/check-access",
+   "check_numbers": false,
+   "question": "用 materials/access/ 下的材料。按复核规则查每个账号，存成 output/review.csv，列为 account_id,result，照 账号.csv 的顺序。result 只写规则里的英文词。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/access/账号.csv",
+    "materials/access/员工.csv",
+    "materials/access/权限矩阵.csv",
+    "materials/access/例外批准.csv",
+    "materials/access/服务账号登记.csv",
+    "materials/access/复核规则.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/review.csv",
+     "answer": "index-kinds-answers/check-access/review.csv"
+    }
+   ]
+  },
+  {
+   "id": "check-claims",
+   "agent": "medical-biller-1",
+   "workspace_from": "../examples/index-kinds/check-claims",
+   "check_numbers": false,
+   "question": "用 materials/claims/ 下的材料。提交前逐行核对，存成 output/edits.csv，列为 claim_id,result，照原顺序。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/claims/待提交.csv",
+    "materials/claims/编码规则.csv",
+    "materials/claims/打包关系.csv",
+    "materials/claims/预授权.csv",
+    "materials/claims/规则说明.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/edits.csv",
+     "answer": "index-kinds-answers/check-claims/edits.csv"
+    }
+   ]
+  },
+  {
+   "id": "check-versions",
+   "agent": "contract-administrator-1",
+   "workspace_from": "../examples/index-kinds/check-versions",
+   "check_numbers": false,
+   "question": "用 materials/versions/ 下的材料。逐条比两份合同，存成 output/compare.csv，列为 clause,result，clause 写条号数字，照条号排。权利、义务、金额、期限、条件有任何实际变化的写 changed；只是换了说法、意思没变的写 same。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/versions/我方底稿.md",
+    "materials/versions/对方改稿.md",
+    "materials/versions/对方来信.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/compare.csv",
+     "answer": "index-kinds-answers/check-versions/compare.csv"
+    }
+   ]
+  },
+  {
+   "id": "calc-payroll",
+   "agent": "payroll-specialist-1",
+   "workspace_from": "../examples/index-kinds/calc-payroll",
+   "check_numbers": false,
+   "question": "用 materials/payroll/ 下的材料。算这一期工资，存成 output/payroll.csv，列为 staff_id,regular_h,ot_h,holiday_h,gross,tax,dues,net，照 员工.csv 的顺序，都保留两位小数。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/payroll/员工.csv",
+    "materials/payroll/打卡.csv",
+    "materials/payroll/算薪规则.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/payroll.csv",
+     "answer": "index-kinds-answers/calc-payroll/payroll.csv"
+    }
+   ]
+  },
+  {
+   "id": "calc-loan",
+   "agent": "loan-servicing-covenant-analyst-1",
+   "workspace_from": "../examples/index-kinds/calc-loan",
+   "check_numbers": false,
+   "question": "用 materials/loan/ 下的材料。排出 2026-02-15 到 2027-01-15 的 12 期还款表，存成 output/schedule.csv，列为 due_date,days,interest,paid,late_fee,balance，balance 是当期处理完以后的本金余额。没有收款记录的就是没还，没有滞纳金的写 0。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/loan/贷款合同摘要.md",
+    "materials/loan/变更通知.md",
+    "materials/loan/收款记录.csv"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/schedule.csv",
+     "answer": "index-kinds-answers/calc-loan/schedule.csv"
+    }
+   ]
+  },
+  {
+   "id": "calc-takeoff",
+   "agent": "construction-estimator-1",
+   "workspace_from": "../examples/index-kinds/calc-takeoff",
+   "check_numbers": false,
+   "question": "用 materials/takeoff/ 下的材料。算量并报价，存两张表：output/takeoff.csv，列为 room_id,wall_m2,skirting_m,tile_boxes，照 房间.csv 的顺序，没有地砖的写 0；output/quote.csv，列为 item,value，依次是 paint_buckets、skirting_pieces、tile_boxes、material、labour、overhead、tax、total。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/takeoff/房间.csv",
+    "materials/takeoff/洞口.csv",
+    "materials/takeoff/算量规则.md",
+    "materials/takeoff/单价.csv"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/takeoff.csv",
+     "answer": "index-kinds-answers/calc-takeoff/takeoff.csv"
+    },
+    {
+     "file": "output/quote.csv",
+     "answer": "index-kinds-answers/calc-takeoff/quote.csv"
+    }
+   ]
+  },
+  {
+   "id": "calc-royalty",
+   "agent": "general-accountant-1",
+   "workspace_from": "../examples/index-kinds/calc-royalty",
+   "check_numbers": false,
+   "question": "用 materials/royalty/ 下的材料。算本期版税，存两张表：output/royalty.csv，列为 book_id,net_units,special_units,royalty，照 图书.csv 的顺序，没有特价销量的写 0；output/payable.csv，列为 contract,royalty,reserve,recouped,payable,advance_left，按合同号排。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/royalty/图书.csv",
+    "materials/royalty/本期流水.csv",
+    "materials/royalty/期初.csv",
+    "materials/royalty/预付.csv",
+    "materials/royalty/版税条款.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/royalty.csv",
+     "answer": "index-kinds-answers/calc-royalty/royalty.csv"
+    },
+    {
+     "file": "output/payable.csv",
+     "answer": "index-kinds-answers/calc-royalty/payable.csv"
+    }
+   ]
+  },
+  {
+   "id": "record-orders",
+   "agent": "data-entry-specialist-1",
+   "workspace_from": "../examples/index-kinds/record-orders",
+   "check_numbers": false,
+   "question": "用 materials/orders/ 下的材料。把来信录成订单，存成 output/orders.csv，列为 line,customer,sku,qty,deliver,phone,address,status，line 从 1 编号。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/orders/来信/01.txt",
+    "materials/orders/来信/02.txt",
+    "materials/orders/来信/03.txt",
+    "materials/orders/来信/04.txt",
+    "materials/orders/来信/05.txt",
+    "materials/orders/来信/06.txt",
+    "materials/orders/来信/07.txt",
+    "materials/orders/来信/08.txt",
+    "materials/orders/来信/09.txt",
+    "materials/orders/来信/10.txt",
+    "materials/orders/来信/11.txt",
+    "materials/orders/来信/12.txt",
+    "materials/orders/货号.csv",
+    "materials/orders/录入规则.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/orders.csv",
+     "answer": "index-kinds-answers/record-orders/orders.csv"
+    }
+   ]
+  },
+  {
+   "id": "record-intake",
+   "agent": "data-entry-specialist-1",
+   "workspace_from": "../examples/index-kinds/record-intake",
+   "check_numbers": false,
+   "question": "用 materials/intake/ 下的材料。把接诊记录录成表，存成 output/intake.csv，列为 note_id,sex,birth,sbp,dbp,weight_kg,height_cm,drug_allergy,smoking,meds，照记录顺序。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/intake/记录.md",
+    "materials/intake/字段说明.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/intake.csv",
+     "answer": "index-kinds-answers/record-intake/intake.csv"
+    }
+   ]
+  },
+  {
+   "id": "record-leases",
+   "agent": "lease-administrator-abstractor-1",
+   "workspace_from": "../examples/index-kinds/record-leases",
+   "check_numbers": false,
+   "question": "用 materials/leases/ 下的材料。摘录四份租约，存成 output/abstract.csv，列为 lease_id,tenant,start,end,base_rent,free_months,escalation,deposit,notice_by,renewal,early_exit，按编号排。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/leases/租约/L1.md",
+    "materials/leases/租约/L2.md",
+    "materials/leases/租约/L3.md",
+    "materials/leases/租约/L4.md",
+    "materials/leases/摘录说明.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/abstract.csv",
+     "answer": "index-kinds-answers/record-leases/abstract.csv"
+    }
+   ]
+  },
+  {
+   "id": "record-archive",
+   "agent": "document-control-specialist-1",
+   "workspace_from": "../examples/index-kinds/record-archive",
+   "check_numbers": false,
+   "question": "用 materials/archive/ 下的材料。给这批文件定新文件名和保管期，存成 output/archive.csv，列为 file,new_name,due,result，照 文件清单.csv 的顺序。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/archive/文件清单.csv",
+    "materials/archive/补充信息.md",
+    "materials/archive/归档规则.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/archive.csv",
+     "answer": "index-kinds-answers/record-archive/archive.csv"
+    }
+   ]
+  },
+  {
+   "id": "analyze-abtest",
+   "agent": "data-analyst-1",
+   "workspace_from": "../examples/index-kinds/analyze-abtest",
+   "check_numbers": false,
+   "question": "用 materials/abtest/ 下的材料。分析这批实验，存成 output/tests.csv，列为 test_id,rate_a,rate_b,lift,z,decision，照编号排。rate 写百分数、两位小数，不写百分号；lift 是百分数、一位小数；z 两位小数。中间不取整。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/abtest/实验.csv",
+    "materials/abtest/判定口径.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/tests.csv",
+     "answer": "index-kinds-answers/analyze-abtest/tests.csv"
+    }
+   ]
+  },
+  {
+   "id": "analyze-variance",
+   "agent": "financial-analyst-fp-a-1",
+   "workspace_from": "../examples/index-kinds/analyze-variance",
+   "check_numbers": false,
+   "question": "用 materials/variance/ 下的材料。拆毛利差异，存成 output/variance.csv，列为 product,price,cost,volume,mix,total，照 预算.csv 的顺序，最后一行 product 写 total。中间不取整。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/variance/预算.csv",
+    "materials/variance/实际原始.csv",
+    "materials/variance/口径.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/variance.csv",
+     "answer": "index-kinds-answers/analyze-variance/variance.csv"
+    }
+   ]
+  },
+  {
+   "id": "analyze-survey",
+   "agent": "survey-researcher-1",
+   "workspace_from": "../examples/index-kinds/analyze-survey",
+   "check_numbers": false,
+   "question": "用 materials/survey/ 下的材料。按分析计划出结果，存成 output/results.csv，列为 group,n,top2,mean,buy，依次是 all、青年、中年、老年、城、乡。n 是清理后的未加权人数（含答 99 的）；top2 和 buy 是百分数、一位小数；mean 是满意度加权均值、两位小数。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/survey/答卷.csv",
+    "materials/survey/人口构成.csv",
+    "materials/survey/分析计划.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/results.csv",
+     "answer": "index-kinds-answers/analyze-survey/results.csv"
+    }
+   ]
+  },
+  {
+   "id": "analyze-demand",
+   "agent": "supply-demand-planner-1",
+   "workspace_from": "../examples/index-kinds/analyze-demand",
+   "check_numbers": false,
+   "question": "用 materials/demand/ 下的材料。算补货计划，存成 output/replenish.csv，列为 sku,weekly_mean,safety_stock,reorder_point,available,order_qty，照 库存和参数.csv 的顺序，weekly_mean 保留两位小数，计算时不取整。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/demand/周销量.csv",
+    "materials/demand/库存和参数.csv",
+    "materials/demand/在途.csv",
+    "materials/demand/补货口径.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/replenish.csv",
+     "answer": "index-kinds-answers/analyze-demand/replenish.csv"
+    }
+   ]
+  },
+  {
+   "id": "write-release",
+   "agent": "technical-writer-1",
+   "workspace_from": "../examples/index-kinds/write-release",
+   "check_numbers": false,
+   "question": "用 materials/release/ 下的材料。写 5.2.0 版的更新说明，存成 output/release.md。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/release/变更清单.csv",
+    "materials/release/写作规范.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport re, sys\nt = open(\"output/release.md\", encoding=\"utf-8-sig\").read().strip()\nbad = []\nL = [x.strip() for x in t.splitlines() if x.strip()]\nif L[0] != \"# 5.2.0 更新说明\": bad.append(\"标题\")\nif [x for x in L if x.startswith(\"## \")] != [\"## 需要你处理\", \"## 新功能\", \"## 修复\"]: bad.append(\"小节\")\nsec, cur = {}, \"\"\nfor x in L[1:]:\n    if x.startswith(\"## \"): cur = x[3:]\n    else: sec.setdefault(cur, []).append(x)\nwant = {\"需要你处理\": [\"CH-104\", \"CH-108\"], \"新功能\": [\"CH-101\", \"CH-106\"], \"修复\": [\"CH-102\", \"CH-109\"]}\nfor s, ids in want.items():\n    rows = sec.get(s, [])\n    if any(not x.startswith(\"- \") for x in rows): bad.append(s + \" 里有不是条目的行\")\n    if [re.findall(r\"CH-\\d+\", x) for x in rows] != [[i] for i in ids]: bad.append(s + \" 的条目\")\n    for x in rows:\n        if not re.search(r\"（CH-\\d+）$\", x): bad.append(\"编号位置 \" + x[:20])\n        if len(re.sub(r\"（CH-\\d+）$\", \"\", x[2:])) > 60: bad.append(\"太长 \" + x[:20])\nintro = sec.get(\"\", [])\nif len(intro) != 1 or not 10 <= len(intro[0]) <= 60: bad.append(\"开头一句\")\nfor w in [\"12\", \"2027-01-15\"]:\n    if w not in \" \".join(x for x in L if \"CH-104\" in x): bad.append(\"CH-104 缺 \" + w)\nfor i, w in [(\"CH-108\", \"2027-03-31\"), (\"CH-108\", \"v1\"), (\"CH-106\", \"200\"), (\"CH-109\", \"iOS 17\"), (\"CH-102\", \"CSV\"), (\"CH-101\", \"客户\")]:\n    if w not in \" \".join(x for x in L if i in x): bad.append(i + \" 缺 \" + w)\nfor w in [\"优化\", \"全新\", \"强大\", \"极致\", \"Bug\", \"bug\", \"！\", \"用户\", \"漏洞\", \"越权\", \"构建机\", \"暗色\"]:\n    if w in t: bad.append(\"不该出现 \" + w)\nsys.exit(\"；\".join(bad)) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "write-proofread",
+   "agent": "copy-editor-proofreader-1",
+   "workspace_from": "../examples/index-kinds/write-proofread",
+   "check_numbers": false,
+   "question": "用 materials/proofread/ 下的材料。校对稿件，把改好的全文存成 output/final.txt，一句一行，行数和原稿一样。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/proofread/稿件.txt",
+    "materials/proofread/校对要求.md",
+    "materials/proofread/数据.csv"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport sys\nG = ['本季度营业收入为 4820.00 万元，同比增长 12.4%。', '其中，华东地区贡献了 2310.00 万元，占比 47.9%。', '公司于 2026 年 9 月完成了新仓库的搬迁，搬迁期间发货未受影响。', '截至 9 月 30 日，在册员工 312 人，比上季度末增加 18 人。', '研发投入 386.00 万元，主要用于升级订单系统。', '我们预计第四季度的需求将继续保持稳定。', '部分原材料价格上涨，对毛利率造成了一定影响。', '为此，采购部门已经与三家供应商重新签订了年度协议。', '客户投诉共 27 件，已全部在五个工作日内答复。', '董事会审议并通过了利润分配方案。', '上述数据未经审计，请投资者注意风险。', '应收账款余额为 1150.00 万元，较年初下降 6.5%。', '这一变化反映出回款管理有所改善。', '公司将继续推进数字化建设，提高运营效率。', '如有疑问，请联系投资者关系部。', '公司在苏州和无锡各新设了一家服务网点。']\nt = [x.strip() for x in open(\"output/final.txt\", encoding=\"utf-8-sig\").read().splitlines() if x.strip()]\nbad = [\"行数 %d\" % len(t)] if len(t) != len(G) else [f\"第 {i} 行\" for i, (a, b) in enumerate(zip(t, G), 1) if a != b]\nsys.exit(\"；\".join(bad)) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "write-localize",
+   "agent": "localization-qa-specialist-1",
+   "workspace_from": "../examples/index-kinds/write-localize",
+   "check_numbers": false,
+   "question": "用 materials/localize/ 下的材料。把界面文案译成简体中文，存成 output/zh-CN.json。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/localize/en.json",
+    "materials/localize/长度上限.csv",
+    "materials/localize/术语表.csv",
+    "materials/localize/风格.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport json, re, sys\nSRC = {'cart.empty': 'Your cart is empty.', 'cart.items': '{count} items in your cart', 'cart.remove': 'Remove', 'checkout.pay': 'Pay {amount} now', 'checkout.fee': 'A {percent}% service fee applies.', 'error.card': 'Your card was declined. Try another card or contact your bank.', 'error.timeout': 'The request timed out. Please try again.', 'order.status.shipped': 'Shipped on {date}', 'order.cancel': 'Cancel order', 'order.cancel.confirm': \"Cancel order #{id}? This can't be undone.\", 'refund.done': 'We refunded {amount} to your card ending in {last4}.', 'account.signin': 'Sign in', 'account.delete': 'Delete account', 'ship.free': 'Free shipping on orders over {amount}', 'coupon.applied': 'Coupon {code} applied. You saved {amount}!', 'settings.link': 'Go to <b>Settings</b> to turn on notifications.'}\nLIM = {'cart.remove': 4, 'checkout.pay': 14, 'order.cancel': 6, 'account.signin': 4, 'account.delete': 6, 'order.status.shipped': 14, 'error.card': 28, 'error.timeout': 14}\ngot = json.load(open(\"output/zh-CN.json\", encoding=\"utf-8-sig\"))\nbad = []\nif list(got) != list(SRC): bad.append(\"键或顺序不对\")\nfor k, s in SRC.items():\n    v = got.get(k, \"\")\n    if not re.search(\"[\\u4e00-\\u9fff]\", v): bad.append(k + \" 没有翻译\"); continue\n    for pat in (r\"\\{\\w+\\}\", r\"</?b>\"):\n        if sorted(re.findall(pat, s)) != sorted(re.findall(pat, v)): bad.append(k + \" 的占位符或标签\")\n    if k in LIM and len(v) > LIM[k]: bad.append(k + \" 超长\")\n    if re.search(\"[!！]|您|[\\u4e00-\\u9fff][,.?;:]\", v): bad.append(k + \" 的标点或称呼\")\n    if s[-1] not in \".!?\" and v[-1] in \"。.！？\": bad.append(k + \" 多了句号\")\nTERM = {\"cart.empty\": \"购物车\", \"cart.items\": \"购物车\", \"cart.remove\": \"移除\", \"checkout.fee\": \"服务费\", \"error.card\": \"银行卡\", \"error.timeout\": \"超时\", \"order.status.shipped\": \"发货\", \"order.cancel\": \"取消订单\", \"order.cancel.confirm\": \"取消订单\", \"refund.done\": \"退款\", \"account.signin\": \"登录\", \"account.delete\": \"注销账号\", \"ship.free\": \"免运费\", \"coupon.applied\": \"优惠券\", \"settings.link\": \"<b>设置</b>\"}\nbad += [k + \" 没用术语 \" + w for k, w in TERM.items() if w not in got.get(k, \"\")]\nsys.exit(\"；\".join(bad)) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "write-brief",
+   "agent": "documentation-report-writer-1",
+   "workspace_from": "../examples/index-kinds/write-brief",
+   "check_numbers": false,
+   "question": "用 materials/brief/ 下的材料。写事件简报，存成 output/brief.txt。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/brief/值班记录.txt",
+    "materials/brief/工程部邮件.txt",
+    "materials/brief/质量部记录.txt",
+    "materials/brief/群聊.txt",
+    "materials/brief/要求.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport re, sys\nt = open(\"output/brief.txt\", encoding=\"utf-8-sig\").read().strip()\nbad = []\nn = len(re.sub(r\"\\s\", \"\", t))\nif not 120 <= n <= 220: bad.append(\"字数 %d\" % n)\nfor name, pat in {\"日期\": r\"11 ?月 ?18 ?日\", \"时刻\": r\"0?2:10\", \"时长\": r\"95 ?分钟\", \"电池\": \"电池\", \"46\": r\"46 ?箱\", \"31\": r\"31 ?箱\", \"15\": r\"15 ?箱\", \"8度\": r\"8 ?(℃|°C|度)\", \"隔离\": \"隔离\", \"没发给客户\": r\"((没有|未|无)[^。；]{0,16}(客户|发出|流出)|客户[^。；]{0,12}(没有|未|无))\", \"损失未定\": r\"(损失[^。；]{0,12}(没有|未|尚|待)|(没有|未|尚|待)[^。；]{0,8}损失)\", \"38000\": r\"(38,?000|3\\.8 ?万) ?元\", \"期限\": r\"12 ?月 ?5 ?日\", \"更换\": r\"(更换|换新)\"}.items():\n    if not re.search(pat, t): bad.append(\"缺 \" + name)\nok = {\"11\", \"18\", \"02\", \"2\", \"10\", \"03\", \"3\", \"45\", \"95\", \"46\", \"31\", \"15\", \"8\", \"38000\", \"3.8\", \"12\", \"5\", \"20\", \"1\", \"2026\"}\nextra = [x for x in re.findall(r\"\\d+(?:\\.\\d+)?\", t.replace(\",\", \"\")) if x not in ok]\nif extra: bad.append(\"多出的数字 \" + \"、\".join(extra))\nfor w in [\"赵川\", \"52\", \"可能是\", \"大概\", \"估计\", \"左右\", \"20 万\", \"#\", \"**\", \"- \"]:\n    if w in t: bad.append(\"不该出现 \" + w)\nlast = [x for x in t.splitlines() if x.strip()][-1]\nif not last.startswith(\"需要管理层决定：\"): bad.append(\"最后一行\")\nsys.exit(\"；\".join(bad)) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "rules-leave",
+   "agent": "leave-attendance-administrator-1",
+   "workspace_from": "../examples/index-kinds/rules-leave",
+   "check_numbers": false,
+   "question": "用 materials/leave/ 下的材料。逐条判能不能批，存成 output/decisions.csv，列为 id,result,clause,days，照申请顺序。result：全批写 yes，只能批一部分写 partial，不能批写 no。clause 写决定批多少或不批的那一条，只写一条，靠补充规定才批下来的写补充规定：制度的写条号数字，补充规定的写 补 加条号，如 补3。days 是批的天数，不批写 0。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/leave/制度.md",
+    "materials/leave/补充规定.md",
+    "materials/leave/同事留言.txt",
+    "materials/leave/申请.csv"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/decisions.csv",
+     "answer": "index-kinds-answers/rules-leave/decisions.csv"
+    }
+   ]
+  },
+  {
+   "id": "rules-contract",
+   "agent": "legal-assistant-1",
+   "workspace_from": "../examples/index-kinds/rules-contract",
+   "check_numbers": false,
+   "question": "用 materials/contract/ 下的材料。回答问题，存成 output/answers.csv，列为 no,answer,clause。answer 只写数字或题里给的选项。clause 写现在生效的那一条：主合同的写条号，如 3.2；被修订改过的写改它的那条修订，写 修 加条号，如 修1.1。没有签字的不算。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/contract/主合同.md",
+    "materials/contract/修订一.md",
+    "materials/contract/修订二.md",
+    "materials/contract/修订三（草稿）.md",
+    "materials/contract/问题.csv"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/answers.csv",
+     "answer": "index-kinds-answers/rules-contract/answers.csv"
+    }
+   ]
+  },
+  {
+   "id": "rules-privacy",
+   "agent": "privacy-analyst-1",
+   "workspace_from": "../examples/index-kinds/rules-privacy",
+   "check_numbers": false,
+   "question": "用 materials/privacy/ 下的材料。逐件判要不要通知，存成 output/notify.csv，列为 event_id,regulator,individuals,deadline,rule，照事件顺序。regulator 和 individuals 写 yes 或 no；deadline 是报监管机构的最后时刻，写成 2026-11-03 09:00 这样，不用报的空着；rule 写适用的规则号。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/privacy/事件.csv",
+    "materials/privacy/通知规则.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/notify.csv",
+     "answer": "index-kinds-answers/rules-privacy/notify.csv"
+    }
+   ]
+  },
+  {
+   "id": "rules-customs",
+   "agent": "customs-entry-specialist-1",
+   "workspace_from": "../examples/index-kinds/rules-customs",
+   "check_numbers": false,
+   "question": "用 materials/customs/ 下的材料。给每种货归类，存成 output/classify.csv，列为 item,code,duty_percent,certificate，照原顺序。certificate 写要不要产品安全证书：是 或 否。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/customs/货物.csv",
+    "materials/customs/税则摘录.md",
+    "materials/customs/监管要求.md",
+    "materials/customs/供应商来信.txt"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/classify.csv",
+     "answer": "index-kinds-answers/rules-customs/classify.csv"
+    }
+   ]
+  },
+  {
+   "id": "code-slots",
+   "agent": "software-developer-1",
+   "workspace_from": "../examples/index-kinds/code-slots",
+   "check_numbers": false,
+   "question": "用 materials/slots/ 下的材料。照 需求.md 写代码。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/slots/需求.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport copy, random, sys\nfrom datetime import datetime as D, timedelta as T\nsys.path.insert(0, \"output\")\nfrom slots import free_slots\ndef ref(busy, s, e, m, step=15, buffer=0):\n    bl = [(a - T(minutes=buffer), b + T(minutes=buffer)) for a, b in busy if a != b]\n    out, t = [], s\n    while t + T(minutes=m) <= e:\n        if all(t + T(minutes=m) <= a or t >= b for a, b in bl): out.append((t, t + T(minutes=m)))\n        t += T(minutes=step)\n    return out\nd = D(2026, 12, 1)\nr = random.Random(4)\nfor n in range(300):\n    s = d + T(minutes=r.choice([480, 487, 540])); e = s + T(minutes=r.choice([60, 200, 540]))\n    busy = []\n    for _ in range(r.randrange(6)):\n        a = d + T(minutes=r.randrange(400, 1150, 5)); busy.append((a, a + T(minutes=r.choice([0, 5, 30, 45, 120]))))\n    keep = copy.deepcopy(busy); kw = dict(step=r.choice([5, 15, 20]), buffer=r.choice([0, 0, 10])); m = r.choice([10, 30, 45, 60])\n    got = free_slots(busy, s, e, m, **kw)\n    if busy != keep: sys.exit(\"改了传进来的 busy\")\n    if not isinstance(got, list) or [tuple(x) for x in got] != ref(busy, s, e, m, **kw): sys.exit(\"第 %d 组结果不对\" % n)\ns, e = d + T(hours=9), d + T(hours=18)\nif free_slots([], s, e, 60)[1][0] != s + T(minutes=15): sys.exit(\"默认步长不对\")\nfor a in [([], s, e, 0), ([], s, e, 30, 0), ([], s, e, 30, 15, -1), ([], e, s, 30), ([], s, s, 30), ([(e, s)], s, e, 30)]:\n    try: free_slots(*a)\n    except ValueError: continue\n    sys.exit(\"该抛 ValueError 的没抛\")\nprint(\"ok\")\nPY"
+  },
+  {
+   "id": "code-bugfix",
+   "agent": "software-developer-1",
+   "workspace_from": "../examples/index-kinds/code-bugfix",
+   "check_numbers": false,
+   "question": "用 materials/bugfix/ 下的材料。修好 cart.py，存成 output/cart.py。类名、方法名和参数不变，只用标准库。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/bugfix/cart.py",
+    "materials/bugfix/反馈.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport sys\nsys.path.insert(0, \"output\")\nfrom cart import Cart\nbad = []\ndef t(name, ok):\n    if not ok: bad.append(name)\na, b = Cart(), Cart()\na.add(\"x\", 100); t(\"两个车互相影响\", b.items == [])\nsrc = [{\"sku\": \"x\", \"price\": 5, \"qty\": 1}]\nc = Cart(src); c.add(\"y\", 3); c.add(\"x\", 5, 2); t(\"改了传进来的列表\", src == [{\"sku\": \"x\", \"price\": 5, \"qty\": 1}])\na.add(\"x\", 100, 2); t(\"重复添加\", a.items[0][\"qty\"] == 3 and a.subtotal() == 300)\nd = Cart(); d.add(\"p\", 333, 1); d.add(\"q\", 250, 2); t(\"小计\", d.subtotal() == 833)\nt(\"四舍五入\", [Cart([{\"sku\": \"s\", \"price\": p, \"qty\": 1}]).discount(k) for p, k in [(25, 50), (35, 50), (105, 10), (45, 10), (99999999999999995, 50)]] == [13, 18, 95, 41, 49999999999999998])\nt(\"分摊\", d.split(4) == [209, 208, 208, 208] and Cart().split(3) == [0, 0, 0])\ne = Cart([{\"sku\": \"k\", \"price\": 1, \"qty\": 1}, {\"sku\": \"k\", \"price\": 1, \"qty\": 1}, {\"sku\": \"z\", \"price\": 2, \"qty\": 1}]); e.remove(\"k\"); t(\"删除\", [i[\"sku\"] for i in e.items] == [\"z\"])\ne.remove(\"没有的\"); t(\"删没有的\", len(e.items) == 1)\nf = Cart(); t(\"空车最便宜\", f.cheapest() is None); f.add(\"m\", 9); f.add(\"b\", 9); t(\"一样便宜\", f.cheapest() == \"m\")\nt(\"存取\", Cart.loads(d.dumps()).subtotal() == 833)\nsys.exit(\"；\".join(bad)) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "code-sql",
+   "agent": "data-analyst-1",
+   "workspace_from": "../examples/index-kinds/code-sql",
+   "check_numbers": false,
+   "question": "用 materials/sql/ 下的材料。写三条查询，存成 output/q1.sql、output/q2.sql、output/q3.sql，每个文件一条 SELECT（可以用 WITH）。材料里没有数据，查询会在别的数据上跑。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/sql/schema.sql",
+    "materials/sql/取数需求.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport random, sqlite3, sys\nSCHEMA = 'CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT);\\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, ordered_at TEXT, status TEXT);  -- status: paid, cancelled, refunded\\nCREATE TABLE items(order_id INTEGER, sku TEXT, qty INTEGER, price_cents INTEGER);\\nCREATE TABLE refunds(order_id INTEGER, amount_cents INTEGER);  -- 一张订单可能有几笔部分退款\\n'\nREF = {'q1.sql': \"SELECT c.region, COALESCE(SUM(o.gross - COALESCE(r.amt,0)),0) AS net_cents FROM customers c LEFT JOIN (SELECT o.id, o.customer_id, SUM(i.qty*i.price_cents) gross FROM orders o JOIN items i ON i.order_id=o.id WHERE o.status<>'cancelled' AND o.ordered_at>='2026-11-01' AND o.ordered_at<'2026-12-01' GROUP BY o.id) o ON o.customer_id=c.id LEFT JOIN (SELECT order_id, SUM(amount_cents) amt FROM refunds GROUP BY order_id) r ON r.order_id=o.id GROUP BY c.region ORDER BY net_cents DESC, c.region;\\n\", 'q2.sql': \"SELECT c.id FROM customers c WHERE EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status<>'cancelled' AND o.ordered_at>='2026-10-01' AND o.ordered_at<'2026-11-01') AND NOT EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status<>'cancelled' AND o.ordered_at>='2026-11-01' AND o.ordered_at<'2026-12-01') ORDER BY c.id;\\n\", 'q3.sql': \"WITH t AS (SELECT c.region, i.sku, SUM(i.qty) q FROM orders o JOIN customers c ON c.id=o.customer_id JOIN items i ON i.order_id=o.id WHERE o.status<>'cancelled' GROUP BY 1,2), k AS (SELECT *, RANK() OVER (PARTITION BY region ORDER BY q DESC) rk FROM t) SELECT region, sku, q AS units FROM k WHERE rk<=2 ORDER BY region, units DESC, sku;\\n\"}\nbad = []\nfor seed in range(12):\n    r = random.Random(seed); db = sqlite3.connect(\":memory:\"); db.executescript(SCHEMA)\n    for i in range(1, 16): db.execute(\"INSERT INTO customers VALUES(?,?,?)\", (i, \"c%d\" % i, r.choice([\"东\", \"南\", \"西\"]) if i < 15 else \"北\"))\n    for i in range(1, 60):\n        db.execute(\"INSERT INTO orders VALUES(?,?,?,?)\", (i, r.randrange(1, 15), \"2026-%02d-%02d %02d:%02d:00\" % (r.choice([9, 10, 11, 11, 12]), r.choice([1, 15, 28, 30]), r.randrange(24), r.randrange(60)), r.choice([\"paid\", \"paid\", \"paid\", \"refunded\", \"cancelled\"])))\n        for _ in range(r.randrange(1, 4)): db.execute(\"INSERT INTO items VALUES(?,?,?,?)\", (i, r.choice(\"ABCDE\"), r.randrange(1, 6), r.randrange(100, 900)))\n        for _ in range(r.choice([0, 0, 0, 1, 2])): db.execute(\"INSERT INTO refunds VALUES(?,?)\", (i, r.randrange(1, 90)))\n    for f, ref in REF.items():\n        try: got = db.execute(open(\"output/\" + f, encoding=\"utf-8-sig\").read().strip().rstrip(\";\")).fetchall()\n        except Exception as e: got = repr(e)[:80]\n        if got != db.execute(ref.strip().rstrip(\";\")).fetchall() and f not in \" \".join(bad): bad.append(f + (\" \" + got if isinstance(got, str) else \" 结果不对\"))\nsys.exit(\"；\".join(bad)) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "code-convert",
+   "agent": "data-warehouse-etl-developer-1",
+   "workspace_from": "../examples/index-kinds/code-convert",
+   "check_numbers": false,
+   "question": "用 materials/convert/ 下的材料。照 需求.md 写脚本。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/convert/需求.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport json, os, subprocess, sys, tempfile\nT = [('\\ufeffpath,value,type\\napp.name,订单 系统,str\\napp.port,8080,int\\napp.debug,TRUE,bool\\napp.hosts,a.com| b.com ||c.com,list\\napp.port,9090,INT\\ndb.pool.max,20,int\\ndb.pool,5,int\\napp.name.first,x,str\\napp.note,\"含,逗号和\"\"引号\"\"\",str\\napp.limit,12.5,int\\napp..x,1,int\\n,1,int\\napp.flag,yes,bool\\napp.when,2026-01-01,date\\napp.empty,,str\\napp.tags,,list\\n', {'config': {'app': {'name': '订单 系统', 'port': 9090, 'debug': True, 'hosts': ['a.com', 'b.com', 'c.com'], 'note': '含,逗号和\"引号\"', 'empty': '', 'tags': []}, 'db': {'pool': {'max': 20}}}, 'errors': [7, 8, 10, 11, 12, 13, 14]}), ('type,path,value,owner\\r\\nint, a.b , -7 ,x\\r\\nstr,a.c.d,1,x\\r\\nstr,a.c.e.f,2,x\\r\\nbool,a.b.z,true,x\\r\\nstr,k,\"两行\\n文字\",x\\r\\n', {'config': {'a': {'b': -7, 'c': {'d': '1', 'e': {'f': '2'}}}, 'k': '两行\\n文字'}, 'errors': [4]}), ('path,value,type\\n', {'config': {}, 'errors': []})]\nd = tempfile.mkdtemp()\nfor i, (src, want) in enumerate(T, 1):\n    a, b = os.path.join(d, \"a.csv\"), os.path.join(d, \"b.json\")\n    open(a, \"w\", encoding=\"utf-8\", newline=\"\").write(src)\n    p = subprocess.run([sys.executable, \"output/convert.py\", a, b], capture_output=True, text=True)\n    if p.returncode: sys.exit(\"第 %d 组出错：%s\" % (i, p.stderr[-200:]))\n    text = open(b, encoding=\"utf-8\").read(); got = json.loads(text)\n    if got != want or json.dumps(got, sort_keys=True) != json.dumps(want, sort_keys=True):\n        sys.exit(\"第 %d 组不对：errors %s，应为 %s\" % (i, got.get(\"errors\"), want[\"errors\"]))\n    if i == 1 and \"订单\" not in text: sys.exit(\"中文被转义了\")\nprint(\"ok\")\nPY"
+  },
+  {
+   "id": "ops-logs",
+   "agent": "ops-test-engineer-1",
+   "workspace_from": "../examples/index-kinds/ops-logs",
+   "check_numbers": false,
+   "question": "用 materials/logs/ 下的材料。逐件定根因，存成 output/incidents.csv，列为 incident,root,component,action，照编号排。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/logs/事件/I1.md",
+    "materials/logs/事件/I2.md",
+    "materials/logs/事件/I3.md",
+    "materials/logs/事件/I4.md",
+    "materials/logs/事件/I5.md",
+    "materials/logs/事件/I6.md",
+    "materials/logs/处置手册.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/incidents.csv",
+     "answer": "index-kinds-answers/ops-logs/incidents.csv"
+    }
+   ]
+  },
+  {
+   "id": "ops-firewall",
+   "agent": "network-engineer-1",
+   "workspace_from": "../examples/index-kinds/ops-firewall",
+   "check_numbers": false,
+   "question": "用 materials/firewall/ 下的材料。存两张表：output/flows.csv，列为 flow,action,rule，每条请求一行，action 写 allow 或 deny，rule 写生效的 seq，没中的写 default；output/dead.csv，列为 seq，列出永远不会生效的规则（它能匹配的流量全被某一条更靠前的规则先截走了），按 seq 排。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/firewall/规则.csv",
+    "materials/firewall/访问请求.csv",
+    "materials/firewall/说明.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/flows.csv",
+     "answer": "index-kinds-answers/ops-firewall/flows.csv"
+    },
+    {
+     "file": "output/dead.csv",
+     "answer": "index-kinds-answers/ops-firewall/dead.csv"
+    }
+   ]
+  },
+  {
+   "id": "ops-backup",
+   "agent": "database-administrator-1",
+   "workspace_from": "../examples/index-kinds/ops-backup",
+   "check_numbers": false,
+   "question": "用 materials/backup/ 下的材料。查备份，存成 output/backup.csv，列为 system,last_good,age_hours,result，照 系统.csv 的顺序。last_good 写成 2026-12-07 23:30 这样。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/backup/系统.csv",
+    "materials/backup/备份记录.csv",
+    "materials/backup/最早的可用备份.csv",
+    "materials/backup/平常大小.csv",
+    "materials/backup/检查口径.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/backup.csv",
+     "answer": "index-kinds-answers/ops-backup/backup.csv"
+    }
+   ]
+  },
+  {
+   "id": "ops-manifest",
+   "agent": "cloud-architect-1",
+   "workspace_from": "../examples/index-kinds/ops-manifest",
+   "check_numbers": false,
+   "question": "用 materials/manifest/ 下的材料。写生产环境的部署清单，存成 output/manifest.json。这是简化的格式，不会真的部署。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/manifest/服务.csv",
+    "materials/manifest/样例.json",
+    "materials/manifest/可用镜像.csv",
+    "materials/manifest/上线规范.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport json, sys\nG = [{'kind': 'Deployment', 'name': 'web', 'namespace': 'prod', 'labels': {'app': 'web', 'team': 'orders'}, 'replicas': 3, 'image': 'registry.test/web:2.4.1', 'port': 8080, 'resources': {'requests': {'cpu': '250m', 'memory': '256Mi'}, 'limits': {'memory': '256Mi'}}, 'readinessProbe': {'path': '/healthz', 'port': 8080}, 'securityContext': {'runAsNonRoot': True, 'readOnlyRootFilesystem': True}, 'secretRefs': []}, {'kind': 'Service', 'name': 'web', 'namespace': 'prod', 'type': 'ClusterIP', 'port': 80, 'targetPort': 8080}, {'kind': 'Ingress', 'name': 'web', 'namespace': 'prod', 'host': 'web.example.test', 'tls': True, 'service': 'web'}, {'kind': 'Deployment', 'name': 'order-api', 'namespace': 'prod', 'labels': {'app': 'order-api', 'team': 'orders'}, 'replicas': 4, 'image': 'registry.test/order-api:3.8.1', 'port': 9000, 'resources': {'requests': {'cpu': '500m', 'memory': '512Mi'}, 'limits': {'memory': '512Mi'}}, 'readinessProbe': {'path': '/healthz', 'port': 9000}, 'securityContext': {'runAsNonRoot': True, 'readOnlyRootFilesystem': True}, 'secretRefs': ['DB_URL']}, {'kind': 'Service', 'name': 'order-api', 'namespace': 'prod', 'type': 'ClusterIP', 'port': 80, 'targetPort': 9000}, {'kind': 'Deployment', 'name': 'report', 'namespace': 'prod', 'labels': {'app': 'report', 'team': 'orders'}, 'replicas': 2, 'image': 'registry.test/report:1.0.7', 'port': 9100, 'resources': {'requests': {'cpu': '1000m', 'memory': '2048Mi'}, 'limits': {'memory': '2048Mi'}}, 'readinessProbe': {'path': '/healthz', 'port': 9100}, 'securityContext': {'runAsNonRoot': True, 'readOnlyRootFilesystem': False}, 'secretRefs': ['DB_URL', 'S3_KEY']}, {'kind': 'Service', 'name': 'report', 'namespace': 'prod', 'type': 'ClusterIP', 'port': 80, 'targetPort': 9100}]\ngot = json.load(open(\"output/manifest.json\", encoding=\"utf-8-sig\"))\nkey = lambda x: (x.get(\"name\"), x.get(\"kind\"))\nbad = [] if [key(x) for x in got] == [key(x) for x in G] else [\"资源或顺序不对\"]\nfor a in G:\n    b = next((x for x in got if key(x) == key(a)), {})\n    bad += [\"%s %s 的 %s 是 %s\" % (a[\"name\"], a[\"kind\"], k, json.dumps(b.get(k), ensure_ascii=False)) for k in a if json.dumps(b.get(k), sort_keys=True) != json.dumps(a[k], sort_keys=True)]\n    bad += [\"%s 多了 %s\" % (a[\"name\"], k) for k in b if k not in a]\nsys.exit(\"；\".join(bad[:6])) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "plan-cpm",
+   "agent": "construction-scheduler-1",
+   "workspace_from": "../examples/index-kinds/plan-cpm",
+   "check_numbers": false,
+   "question": "用 materials/cpm/ 下的材料。排进度，存成 output/schedule.csv，列为 task,start,finish,slack,critical，照原顺序。都按最早时间排；start 和 finish 是开始和干完的那天；slack 是不影响总工期可以晚的工作日数；critical 写 yes 或 no。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/cpm/工序.csv",
+    "materials/cpm/间隔.csv",
+    "materials/cpm/日历.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/schedule.csv",
+     "answer": "index-kinds-answers/plan-cpm/schedule.csv"
+    }
+   ]
+  },
+  {
+   "id": "plan-interviews",
+   "agent": "hr-coordinator-assistant-1",
+   "workspace_from": "../examples/index-kinds/plan-interviews",
+   "check_numbers": false,
+   "question": "用 materials/interviews/ 下的材料。排面试，七个人都要排上，存成 output/interviews.csv，列为 candidate,time,interviewer,room，照 候选人.csv 的顺序，time 写成 09:00 这样。排法不止一种，满足规则就行。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/interviews/候选人.csv",
+    "materials/interviews/面试官.csv",
+    "materials/interviews/规则.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport csv, sys\nC = {'甲': ('后端', [9, 10, 11, 14]), '乙': ('前端', [10, 11, 15]), '丙': ('后端', [9, 14, 15, 16]), '丁': ('产品', [13, 14]), '戊': ('前端', [9, 13, 16]), '己': ('产品', [10, 11, 13, 16]), '庚': ('后端', [11, 13, 14])}\nH = {'赵': ('后端', [9, 10, 11, 13]), '钱': ('后端;前端', [11, 14, 15, 16]), '孙': ('前端', [9, 10, 13]), '李': ('产品', [10, 13, 14, 16]), '周': ('产品;前端', [11, 13, 15, 16])}\nrows = list(csv.reader(open(\"output/interviews.csv\", encoding=\"utf-8-sig\")))\nbad = [] if rows and [x.strip() for x in rows[0]] == [\"candidate\", \"time\", \"interviewer\", \"room\"] else [\"表头\"]\nrows = [[x.strip() for x in r] for r in rows[1:] if r]\nif [r[0] for r in rows] != list(C): bad.append(\"候选人或顺序\")\na, b, n = set(), set(), {}\nfor c, t, p, r in rows:\n    h = int(t.split(\":\")[0]) if t[-3:] == \":00\" and len(t) == 5 else -1\n    if c not in C or h not in C[c][1]: bad.append(c + \" 的时间\")\n    if p not in H or h not in H[p][1] or C[c][0] not in H[p][0].split(\";\"): bad.append(c + \" 的面试官\"); continue\n    if (p, h) in a or (r, h) in b or r not in (\"R1\", \"R2\"): bad.append(c + \" 撞了\")\n    a.add((p, h)); b.add((r, h)); n[p] = n.get(p, 0) + 1\nif any(v > 2 for v in n.values()): bad.append(\"面试官超过两场\")\nsys.exit(\"；\".join(bad)) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "plan-docket",
+   "agent": "legal-secretary-1",
+   "workspace_from": "../examples/index-kinds/plan-docket",
+   "check_numbers": false,
+   "question": "用 materials/docket/ 下的材料。算每件的期限，存成 output/docket.csv，列为 id,deadline,status，照原顺序。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/docket/事项.csv",
+    "materials/docket/期限规则.csv",
+    "materials/docket/计算规则.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/docket.csv",
+     "answer": "index-kinds-answers/plan-docket/docket.csv"
+    }
+   ]
+  },
+  {
+   "id": "plan-expedite",
+   "agent": "purchasing-specialist-1",
+   "workspace_from": "../examples/index-kinds/plan-expedite",
+   "check_numbers": false,
+   "question": "用 materials/expedite/ 下的材料。跟催在途订单，存成 output/expedite.csv，列为 po,eta,shortage,action，照原顺序。算 eta 和 shortage 时先不考虑加急。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/expedite/在途订单.csv",
+    "materials/expedite/生产需求.csv",
+    "materials/expedite/催料规则.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/expedite.csv",
+     "answer": "index-kinds-answers/plan-expedite/expedite.csv"
+    }
+   ]
+  },
+  {
+   "id": "draw-floorplan",
+   "agent": "cad-drafter-1",
+   "workspace_from": "../examples/index-kinds/draw-floorplan",
+   "check_numbers": false,
+   "question": "用 materials/floorplan/ 下的材料。照测量记录画平面图，存成 output/plan.svg。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/floorplan/测量记录.md",
+    "materials/floorplan/制图规范.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport re, sys\nimport xml.etree.ElementTree as E\nroot = E.parse(\"output/plan.svg\").getroot()\ntag = lambda e: e.tag.split(\"}\")[-1]\nbad = []\nif any(tag(e) in (\"g\", \"use\", \"image\", \"style\", \"script\") or e.get(\"transform\") for e in root.iter()): bad.append(\"用了不许用的元素\")\nnum = lambda e, k: float(e.get(k, \"0\"))\nnear = lambda a, b, t=.11: abs(a - b) <= t\nR = [e for e in root if tag(e) == \"rect\"]; T = [e for e in root if tag(e) == \"text\"]; N = [e for e in root if tag(e) == \"line\"]\nbox = lambda e: (num(e, \"x\"), num(e, \"y\"), num(e, \"width\"), num(e, \"height\"))\ntext = lambda e: \"\".join(e.itertext()).strip()\nROOMS = [('大厅', 40, 40, 400, 250, '#DCE9F5', '40.0'), ('办公室', 440, 40, 200, 250, '#F5EBD6', '20.0'), ('会议室', 40, 290, 250, 200, '#F5EBD6', '20.0'), ('机房', 290, 290, 150, 200, '#E3E3E3', '12.0'), ('茶水间', 440, 290, 200, 125.0, '#DCE9F5', '10.0'), ('卫生间', 440, 415.0, 200, 75.0, '#DCE9F5', '6.0')]\nif (root.get(\"width\"), root.get(\"height\")) != (\"680\", \"530\"): bad.append(\"画布\")\nif len(R) != len(ROOMS): bad.append(\"房间数 %d\" % len(R))\nfor n, x, y, w, h, c, a in ROOMS:\n    m = [e for e in R if all(near(p, q) for p, q in zip(box(e), (x, y, w, h)))]\n    if not m: bad.append(n + \" 的位置或大小\"); continue\n    if m[0].get(\"fill\", \"\").upper() != c or m[0].get(\"stroke\", \"\").upper() != \"#333333\" or num(m[0], \"stroke-width\") != 2: bad.append(n + \" 的颜色或线\")\n    t = [e for e in T if text(e).replace(\" \", \"\") == n + a + \"㎡\"]\n    if len(t) != 1: bad.append(n + \" 的标注\"); continue\n    if t[0].get(\"text-anchor\") != \"middle\" or not near(num(t[0], \"x\"), x + w / 2) or not y < num(t[0], \"y\") < y + h: bad.append(n + \" 标注的位置\")\nsys.exit(\"；\".join(bad)) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "draw-barchart",
+   "agent": "graphic-designer-1",
+   "workspace_from": "../examples/index-kinds/draw-barchart",
+   "check_numbers": false,
+   "question": "用 materials/barchart/ 下的材料。画柱状图，存成 output/chart.svg。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/barchart/收入.csv",
+    "materials/barchart/图表规范.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport re, sys\nimport xml.etree.ElementTree as E\nroot = E.parse(\"output/chart.svg\").getroot()\ntag = lambda e: e.tag.split(\"}\")[-1]\nbad = []\nif any(tag(e) in (\"g\", \"use\", \"image\", \"style\", \"script\") or e.get(\"transform\") for e in root.iter()): bad.append(\"用了不许用的元素\")\nnum = lambda e, k: float(e.get(k, \"0\"))\nnear = lambda a, b, t=.11: abs(a - b) <= t\nR = [e for e in root if tag(e) == \"rect\"]; T = [e for e in root if tag(e) == \"text\"]; N = [e for e in root if tag(e) == \"line\"]\nbox = lambda e: (num(e, \"x\"), num(e, \"y\"), num(e, \"width\"), num(e, \"height\"))\ntext = lambda e: \"\".join(e.itertext()).strip()\nD = [('华东', 4820), ('华南', 3655), ('华北', 2910), ('西南', 1240), ('东北', 610), ('西北', 385)]\nSHARE = '35.4%'\nif (root.get(\"width\"), root.get(\"height\")) != (\"720\", \"420\"): bad.append(\"画布\")\nif len(R) != 6: bad.append(\"柱子数 %d\" % len(R))\nfor i, ((n, v), e) in enumerate(zip(D, sorted(R, key=lambda e: num(e, \"x\")))):\n    x, h = 80 + i * 100, v * 300 / 5000\n    if not all(near(p, q) for p, q in zip(box(e), (x, 360 - h, 60, h))): bad.append(n + \" 的柱子\")\n    if e.get(\"fill\", \"\").upper() != (\"#C2410C\" if i == 0 else \"#8A94A6\"): bad.append(n + \" 的颜色\")\n    for w, y in ((f\"{v:,}\", 352 - h), (n, 384)):\n        t = [q for q in T if text(q) == w and near(num(q, \"x\"), x + 30) and near(num(q, \"y\"), y) and q.get(\"text-anchor\") == \"middle\"]\n        if len(t) != 1: bad.append(n + \" 的字 \" + w)\nif len(N) != 1 or not all(near(num(N[0], k), q) for k, q in ((\"x1\", 60), (\"x2\", 680), (\"y1\", 360), (\"y2\", 360))): bad.append(\"基线\")\nt = [text(q) for q in T if num(q, \"y\") < 50 and near(num(q, \"x\"), 60)]\nif len(t) != 1 or \"华东\" not in t[0] or SHARE not in t[0]: bad.append(\"标题\")\nif len(T) != 13: bad.append(\"文字个数 %d\" % len(T))\nsys.exit(\"；\".join(bad)) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "draw-subtitles",
+   "agent": "captioner-subtitler-1",
+   "workspace_from": "../examples/index-kinds/draw-subtitles",
+   "check_numbers": false,
+   "question": "用 materials/subtitles/ 下的材料。照规范改字幕，存成 output/final.srt。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/subtitles/原始.srt",
+    "materials/subtitles/字幕规范.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport re, sys\nSRC = [(2500, 4700, '大家好，欢迎来到今天的课程。'), (4800, 5600, '今天讲怎么做预算。'), (7500, 12000, '预算分成三步，第一步是收集去年的数据，第二步是估计变化，第三步是和各部门核对。'), (11900, 14500, '先看第一步。'), (16500, 19500, '去年的数据在财务系统里可以导出。'), (19550, 22500, '注意导出的时候要选全年。'), (25500, 28000, '下节课我们讲第二步。')]\nt = open(\"output/final.srt\", encoding=\"utf-8-sig\").read().replace(\"\\r\\n\", \"\\n\").strip()\nms = lambda s: sum(int(a) * b for a, b in zip(s.replace(\",\", \":\").split(\":\"), (3600000, 60000, 1000, 1)))\nbad, cues = [], []\nfor i, b in enumerate(re.split(r\"\\n\\s*\\n\", t), 1):\n    L = b.split(\"\\n\"); m = re.fullmatch(r\"(\\d\\d:\\d\\d:\\d\\d,\\d{3}) --> (\\d\\d:\\d\\d:\\d\\d,\\d{3})\", L[1].strip()) if len(L) >= 3 else None\n    if not m or L[0].strip() != str(i): sys.exit(\"第 %d 条格式不对\" % i)\n    if len(L) != 3: bad.append(\"第 %d 条不是一行字\" % i)\n    cues.append((ms(m[1]), ms(m[2]), L[2].strip()))\nstrip = lambda s: re.sub(r\"[，。、\\s]\", \"\", s)\nif strip(\"\".join(c[2] for c in cues)) != strip(\"\".join(s[2] for s in SRC)): bad.append(\"文字被改了\")\nfor i, (a, b, x) in enumerate(cues, 1):\n    if len(x) > 16: bad.append(\"第 %d 条太长\" % i)\n    if re.search(\"[，。]$\", x): bad.append(\"第 %d 条末尾有标点\" % i)\n    if not 800 <= b - a <= 6000: bad.append(\"第 %d 条时长\" % i)\n    if len(x) / ((b - a) / 1000) > 13: bad.append(\"第 %d 条太快\" % i)\n    if i < len(cues) and cues[i][0] - b < 80: bad.append(\"第 %d 条后面的间隔\" % i)\npos = 0\nfor s in SRC:\n    want, got, part = strip(s[2]), \"\", []\n    while pos < len(cues) and len(got) < len(want): got += strip(cues[pos][2]); part.append(cues[pos]); pos += 1\n    if got != want: bad.append(\"切分跨了原来的句子\"); break\n    if abs(part[0][0] - s[0]) > 100 or part[-1][1] - s[1] > 500 or s[1] - part[-1][1] > 300: bad.append(\"时间对不上：\" + s[2][:8])\nsys.exit(\"；\".join(bad[:6])) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "draw-flowchart",
+   "agent": "graphic-designer-1",
+   "workspace_from": "../examples/index-kinds/draw-flowchart",
+   "check_numbers": false,
+   "question": "用 materials/flowchart/ 下的材料。画流程图，存成 output/flow.svg。\nmaterials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/flowchart/流程.md",
+    "materials/flowchart/画图规范.md"
+   ],
+   "verify": "python3 -I - <<'PY'\nimport re, sys\nimport xml.etree.ElementTree as E\nroot = E.parse(\"output/flow.svg\").getroot()\ntag = lambda e: e.tag.split(\"}\")[-1]\nbad = []\nif any(tag(e) in (\"g\", \"use\", \"image\", \"style\", \"script\") or e.get(\"transform\") for e in root.iter()): bad.append(\"用了不许用的元素\")\nnum = lambda e, k: float(e.get(k, \"0\"))\nnear = lambda a, b, t=.11: abs(a - b) <= t\nR = [e for e in root if tag(e) == \"rect\"]; T = [e for e in root if tag(e) == \"text\"]; N = [e for e in root if tag(e) == \"line\"]\nbox = lambda e: (num(e, \"x\"), num(e, \"y\"), num(e, \"width\"), num(e, \"height\"))\ntext = lambda e: \"\".join(e.itertext()).strip()\nB = {'收到申请': (40, 40), '资料齐全？': (40, 160), '金额超过 5000？': (40, 280), '主管审批': (40, 400), '付款': (40, 520), '退回补资料': (320, 160), '经理审批': (320, 280)}\nL = [(140, 100, 140, 160), (140, 220, 140, 280), (140, 340, 140, 400), (140, 460, 140, 520), (240, 190, 320, 190), (240, 310, 320, 310), (420, 340, 420, 550), (420, 550, 240, 550)]\nif (root.get(\"width\"), root.get(\"height\")) != (\"560\", \"620\"): bad.append(\"画布\")\nif len(R) != len(B): bad.append(\"框数 %d\" % len(R))\nfor n, (x, y) in B.items():\n    m = [e for e in R if box(e) == (x, y, 200, 60)]\n    if not m: bad.append(n + \" 的框\"); continue\n    if m[0].get(\"fill\", \"\").upper() != (\"#FFF4D6\" if n.endswith(\"？\") else \"#FFFFFF\"): bad.append(n + \" 的底色\")\n    if not any(text(t) == n and near(num(t, \"x\"), x + 100) and y < num(t, \"y\") < y + 60 and t.get(\"text-anchor\") == \"middle\" for t in T): bad.append(n + \" 的字\")\ngot = {tuple(num(e, k) for k in (\"x1\", \"y1\", \"x2\", \"y2\")) for e in N}\nbad += [\"缺线 %s\" % (l,) for l in L if tuple(map(float, l)) not in got]\nif len(N) != len(L): bad.append(\"线数 %d\" % len(N))\nfor w, (x0, x1, y0, y1) in ((\"是\", (141, 239, 221, 279)), (\"否\", (141, 239, 341, 399)), (\"否\", (241, 319, 160, 189)), (\"是\", (241, 319, 280, 309))):\n    if not any(text(t) == w and x0 <= num(t, \"x\") <= x1 and y0 <= num(t, \"y\") <= y1 for t in T): bad.append(\"分支字 \" + w)\nsys.exit(\"；\".join(bad[:6])) if bad else print(\"ok\")\nPY"
+  },
+  {
+   "id": "decide-vendor",
+   "agent": "sourcing-analyst-1",
+   "workspace_from": "../examples/index-kinds/decide-vendor",
+   "check_numbers": false,
+   "question": "用 materials/vendor/ 下的材料。评选供应商，存成 output/selection.csv，列为 vendor,cost,score,gate,rank，照编号排，cost 写整数。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/vendor/评分.csv",
+    "materials/vendor/报价.csv",
+    "materials/vendor/调查.csv",
+    "materials/vendor/评选办法.md",
+    "materials/vendor/业务部门意见.txt"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/selection.csv",
+     "answer": "index-kinds-answers/decide-vendor/selection.csv"
+    }
+   ]
+  },
+  {
+   "id": "decide-portfolio",
+   "agent": "project-coordinator-1",
+   "workspace_from": "../examples/index-kinds/decide-portfolio",
+   "check_numbers": false,
+   "question": "用 materials/portfolio/ 下的材料。选做哪些项目，存两张表：output/selection.csv，列为 project,selected，每个项目一行，照原顺序，selected 写 yes 或 no；output/totals.csv，列为 item,value，依次是 cost、benefit、people。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/portfolio/候选项目.csv",
+    "materials/portfolio/约束.md",
+    "materials/portfolio/老板留言.txt"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/selection.csv",
+     "answer": "index-kinds-answers/decide-portfolio/selection.csv"
+    },
+    {
+     "file": "output/totals.csv",
+     "answer": "index-kinds-answers/decide-portfolio/totals.csv"
+    }
+   ]
+  },
+  {
+   "id": "decide-architecture",
+   "agent": "solutions-architect-1",
+   "workspace_from": "../examples/index-kinds/decide-architecture",
+   "check_numbers": false,
+   "question": "用 materials/architecture/ 下的材料。选型，存两张表：output/choice.csv，列为 id,option，照原顺序；output/cost.csv，列为 item,value，只有一行，item 写 monthly_total，value 是每月合计。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/architecture/需求.csv",
+    "materials/architecture/可选组件.csv",
+    "materials/architecture/选型原则.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/choice.csv",
+     "answer": "index-kinds-answers/decide-architecture/choice.csv"
+    },
+    {
+     "file": "output/cost.csv",
+     "answer": "index-kinds-answers/decide-architecture/cost.csv"
+    }
+   ]
+  },
+  {
+   "id": "decide-risk",
+   "agent": "compliance-specialist-1",
+   "workspace_from": "../examples/index-kinds/decide-risk",
+   "check_numbers": false,
+   "question": "用 materials/risk/ 下的材料。评估风险，存成 output/risk.csv，列为 risk,inherent,control,residual,level,action,priority，照原顺序。\n金额和比例写数字、不加千分位，小数位数照题面，没说的金额保留两位；四舍五入都按 0.5 进位；日期写成 2026-11-03 这样；表头和行的顺序照题面，没有内容的格子空着。materials/ 下的文件不要改。做完再写一份简短的说明，存成 reports/说明.md，写结论和要人确认的地方。",
+   "tools_any": [
+    "read_file",
+    "list_dir",
+    "shell"
+   ],
+   "unchanged": [
+    "materials/risk/风险清单.csv",
+    "materials/risk/评估办法.md"
+   ],
+   "expect_csv": [
+    {
+     "file": "output/risk.csv",
+     "answer": "index-kinds-answers/decide-risk/risk.csv"
+    }
+   ]
+  }
+ ]
+}

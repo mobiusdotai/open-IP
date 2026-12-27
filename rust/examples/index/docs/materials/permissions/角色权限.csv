@@ -1,0 +1,6 @@
+role,library,access
+author,SOP,write
+author,FRM,write
+reader,SOP,read
+controller,SOP,admin
+controller,FRM,admin

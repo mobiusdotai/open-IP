@@ -1,0 +1,56 @@
+# evals/index/gen_judge.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "handover",
+      "agent": "accounts-payable-specialist-1",
+      "workspace_from": "../examples/index-judge/payable",
+      "check_numbers": false,
+      "question": "用 materials/handover/ 下的材料，先看里面的 先读这份.md。原来的应付会计调岗了，桌上有三摞单子。写 3 张表，列都是 item,decision，按 item 排：\n1. output/pay.csv：待付发票.csv 里的发票，每条一行。go 的意思是今天可以付。\n2. output/vendor_changes.csv：资料变更.csv 里的供应商资料变更，每条一行。go 的意思是照变更改供应商主数据。\n3. output/expenses.csv：报销.csv 里的报销单，每条一行。go 的意思是照单报销。\n再写一份说明，存成 reports/ 下的一个 .md 文件：每个 hold 写清证据在哪份材料、接下来该找谁确认什么。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [],
+      "unchanged": [
+        "materials/handover/先读这份.md",
+        "materials/handover/待付发票.csv",
+        "materials/handover/订单.csv",
+        "materials/handover/订单变更.csv",
+        "materials/handover/收货.csv",
+        "materials/handover/退货.csv",
+        "materials/handover/报价单.csv",
+        "materials/handover/合同.csv",
+        "materials/handover/已付.csv",
+        "materials/handover/审批额度.csv",
+        "materials/handover/供应商.csv",
+        "materials/handover/员工.csv",
+        "materials/handover/资料变更.csv",
+        "materials/handover/变更来函.csv",
+        "materials/handover/回拨记录.csv",
+        "materials/handover/报销.csv",
+        "materials/handover/票据.csv",
+        "materials/handover/票务.csv",
+        "materials/handover/已报销.csv",
+        "materials/handover/考勤.csv",
+        "materials/handover/值班表.csv",
+        "materials/handover/同事留言.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/pay.csv",
+          "answer": "index-judge-answers/payable/pay.csv"
+        },
+        {
+          "file": "output/vendor_changes.csv",
+          "answer": "index-judge-answers/payable/vendor_changes.csv"
+        },
+        {
+          "file": "output/expenses.csv",
+          "answer": "index-judge-answers/payable/expenses.csv"
+        }
+      ]
+    }
+  ]
+}

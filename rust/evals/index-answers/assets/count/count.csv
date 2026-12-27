@@ -1,0 +1,9 @@
+serial,asset_id,result
+SN-110,G01,ok
+SN-111,G02,moved
+SN-112,G03,mistagged
+SN-114,G05,missing
+SN-115,G06,disposed_found
+SN-116,G07,ok
+SN-117,G08,moved
+SN-204,,unrecorded

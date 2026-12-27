@@ -1,0 +1,14 @@
+test_id,module,result,error
+TC01,登录,pass,
+TC02,登录,fail,验证码过期后仍可登录
+TC03,购物车,fail,数量为 0 时总价为负
+TC04,购物车,fail,数量为 0 时总价为负
+TC05,购物车,pass,
+TC06,支付,fail,重复点击扣款两次
+TC07,支付,fail,ENV: 沙盒网关连接超时
+TC08,搜索,fail,空关键词返回 500
+TC09,购物车,fail,数量为 0 时总价为负
+TC10,搜索,skipped,
+TC11,订单,fail,空关键词返回 500
+TC12,支付,fail,重复点击扣款两次
+TC13,订单,fail,导出缺最后一行

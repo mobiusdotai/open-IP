@@ -1,0 +1,81 @@
+{
+  "id": "finance",
+  "name": "财务（全盘会计）",
+  "market": "cn",
+  "jd_sample": 277,
+  "jd_source": "docs/ip/finance-jd-research.md 中文 JD；去掉“Excel、财务软件”，那是技能不是职责",
+  "duties": [
+    {
+      "id": "tax",
+      "name": "税务和发票",
+      "jd_rate": 0.75,
+      "cases": [
+        "finance-smoke/vat"
+      ]
+    },
+    {
+      "id": "close",
+      "name": "月结和报表",
+      "jd_rate": 0.75,
+      "cases": [
+        "finance-smoke/month-close"
+      ]
+    },
+    {
+      "id": "vouchers",
+      "name": "凭证记账、全盘账务",
+      "jd_rate": 0.72,
+      "cases": [
+        "finance-smoke/vouchers"
+      ]
+    },
+    {
+      "id": "analysis",
+      "name": "经营、财务分析",
+      "jd_rate": 0.61,
+      "cases": []
+    },
+    {
+      "id": "recon",
+      "name": "往来对账",
+      "jd_rate": 0.57,
+      "cases": []
+    },
+    {
+      "id": "cost",
+      "name": "成本核算、存货盘点",
+      "jd_rate": 0.57,
+      "cases": []
+    },
+    {
+      "id": "audit",
+      "name": "审计、内控配合",
+      "jd_rate": 0.53,
+      "cases": []
+    },
+    {
+      "id": "treasury",
+      "name": "银行和资金、出纳",
+      "jd_rate": 0.53,
+      "cases": []
+    },
+    {
+      "id": "archive",
+      "name": "会计档案",
+      "jd_rate": 0.38,
+      "cases": []
+    },
+    {
+      "id": "expense",
+      "name": "费用报销审核",
+      "jd_rate": 0.37,
+      "cases": []
+    },
+    {
+      "id": "budget",
+      "name": "预算",
+      "jd_rate": 0.32,
+      "cases": []
+    }
+  ]
+}

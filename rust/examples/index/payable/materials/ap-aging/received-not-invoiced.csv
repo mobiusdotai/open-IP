@@ -1,0 +1,4 @@
+receipt,supplier,qty,unit_price,invoiced,invoiced_amount
+W1,恒通,100,12.50,partial,380.00
+W2,佳木,60,20.00,full,1200.00
+W3,立新,50,2.51,none,0.00

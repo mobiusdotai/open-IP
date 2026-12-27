@@ -7,6 +7,16 @@ use std::process::Command;
 use anyhow::Context;
 use ip_core::{Body, Message};
 
+/// 工作目录里最后改过的 `reports/*.md`（相对路径），没有就是 `None`。每题开始前会清空重铺工作目录，不会认到上一题的。
+pub fn latest_report(ws: &Path) -> Option<String> {
+    std::fs::read_dir(ws.join("reports"))
+        .ok()?
+        .flatten()
+        .filter(|e| e.path().extension().is_some_and(|x| x == "md"))
+        .max_by_key(|e| e.metadata().and_then(|m| m.modified()).ok())
+        .map(|e| format!("reports/{}", e.file_name().to_string_lossy()))
+}
+
 /// 清空 `workspace` 里的东西（目录本身留着，员工已经按这个路径起好了），把 `seed` 目录整个复制进去。
 /// `workspace` 只会是评测自己的临时目录（见 `mod.rs`）。
 pub fn reset(seed: &Path, workspace: &Path) -> anyhow::Result<()> {
@@ -124,6 +134,19 @@ pub fn shell_hits(messages: &[Message], words: &[String]) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn latest_report_only_counts_markdown_under_reports() {
+        let ws = std::env::temp_dir().join(format!("ip-eval-report-test-{}", std::process::id()));
+        std::fs::create_dir_all(ws.join("reports")).unwrap();
+        assert_eq!(latest_report(&ws.join("没有这个目录")), None);
+        std::fs::write(ws.join("说明.md"), "x").unwrap();
+        std::fs::write(ws.join("reports/表.csv"), "x").unwrap();
+        assert_eq!(latest_report(&ws), None);
+        std::fs::write(ws.join("reports/说明.md"), "x").unwrap();
+        assert_eq!(latest_report(&ws), Some("reports/说明.md".to_owned()));
+        std::fs::remove_dir_all(&ws).unwrap();
+    }
 
     #[test]
     fn reset_copies_seed_and_changed_spots_edits() {

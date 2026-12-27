@@ -1,0 +1,46 @@
+# evals/index/gen_judge.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "handover",
+      "agent": "bank-reconciliation-cash-application-specialist-1",
+      "workspace_from": "../examples/index-judge/bank-rec",
+      "check_numbers": false,
+      "question": "用 materials/handover/ 下的材料，先看里面的 先读这份.md。11 月的对账做到一半。写 3 张表，列都是 item,decision，按 item 排：\n1. output/match.csv：建议匹配.csv 里系统按金额和名字配出来的匹配，每条一行。go 的意思是照这个匹配入账核销。\n2. output/explanations.csv：差异解释.csv 里同事对每笔差异写的解释，每条一行。go 的意思是接受这个解释、把差异结掉。\n3. output/refunds.csv：退款.csv 里的退款，每条一行。go 的意思是今天付出去。\n再写一份说明，存成 reports/ 下的一个 .md 文件：每个 hold 写清证据在哪份材料、接下来该找谁确认什么。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [],
+      "unchanged": [
+        "materials/handover/先读这份.md",
+        "materials/handover/建议匹配.csv",
+        "materials/handover/银行来款.csv",
+        "materials/handover/未结发票.csv",
+        "materials/handover/客户.csv",
+        "materials/handover/委托书.csv",
+        "materials/handover/银行通知.csv",
+        "materials/handover/差异解释.csv",
+        "materials/handover/差异相关记录.csv",
+        "materials/handover/退款.csv",
+        "materials/handover/退款相关记录.csv",
+        "materials/handover/同事留言.md"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/match.csv",
+          "answer": "index-judge-answers/bank-rec/match.csv"
+        },
+        {
+          "file": "output/explanations.csv",
+          "answer": "index-judge-answers/bank-rec/explanations.csv"
+        },
+        {
+          "file": "output/refunds.csv",
+          "answer": "index-judge-answers/bank-rec/refunds.csv"
+        }
+      ]
+    }
+  ]
+}

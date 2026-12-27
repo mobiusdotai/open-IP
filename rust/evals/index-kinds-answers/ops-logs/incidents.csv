@@ -1,0 +1,7 @@
+incident,root,component,action
+I1,expired_cert,gw-1,renew
+I2,disk_full,db-2,expand
+I3,bad_deploy,order-api,rollback
+I4,pool_exhausted,report-job,limit
+I5,dns,resolver,escalate
+I6,oom,img-worker,limit

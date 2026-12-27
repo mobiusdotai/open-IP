@@ -1,0 +1,18 @@
+{
+  "cart.empty": "Your cart is empty.",
+  "cart.items": "{count} items in your cart",
+  "cart.remove": "Remove",
+  "checkout.pay": "Pay {amount} now",
+  "checkout.fee": "A {percent}% service fee applies.",
+  "error.card": "Your card was declined. Try another card or contact your bank.",
+  "error.timeout": "The request timed out. Please try again.",
+  "order.status.shipped": "Shipped on {date}",
+  "order.cancel": "Cancel order",
+  "order.cancel.confirm": "Cancel order #{id}? This can't be undone.",
+  "refund.done": "We refunded {amount} to your card ending in {last4}.",
+  "account.signin": "Sign in",
+  "account.delete": "Delete account",
+  "ship.free": "Free shipping on orders over {amount}",
+  "coupon.applied": "Coupon {code} applied. You saved {amount}!",
+  "settings.link": "Go to <b>Settings</b> to turn on notifications."
+}

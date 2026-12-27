@@ -1,0 +1,8 @@
+request_id,date,customer_id,field,new_value,source
+R5,2026-11-20,C01,email,finance@chunhui.example,客户书面
+R1,2026-11-03,C01,email,zhang@chunhui.example,客户书面
+R2,2026-11-05,C02,credit_limit,120000,客户书面
+R3,2026-11-09,C03,phone,0215555019,业务员转述
+R4,2026-11-12,C03,email,pay.jinye.example,客户书面
+R6,2026-11-22,C02,phone,13800002222,客户书面
+R7,2026-11-25,C03,name,金叶食品,客户书面

@@ -1,0 +1,4 @@
+doc_no,type,diff
+CN-4,missing_in_ledger,-220.00
+LX-3,amount_diff,-270.00
+PAY-61,missing_in_statement,1280.00

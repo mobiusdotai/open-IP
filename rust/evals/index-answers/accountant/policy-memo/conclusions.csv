@@ -1,0 +1,8 @@
+item,treatment,rule
+C1,capitalize,1
+C2,expense,1
+C3,capitalize,2
+C4,recognize_lease,3
+C5,pending,5
+C6,disclose,4
+C7,expense,2

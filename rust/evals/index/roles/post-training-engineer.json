@@ -1,0 +1,99 @@
+{
+  "id": "post-training-engineer",
+  "name": "模型后训练工程师",
+  "market": "cn",
+  "jd_sample": 158,
+  "jd_source": "docs/ip/post-training-jd-research.md 全部 JD；对应的题照该文“第一版”一列",
+  "duties": [
+    {
+      "id": "eval",
+      "name": "评测：建评测集、基准、自动评测流水线",
+      "jd_rate": 0.7,
+      "cases": [
+        "post-training-smoke/judge-calibration"
+      ]
+    },
+    {
+      "id": "rl",
+      "name": "强化学习",
+      "jd_rate": 0.63,
+      "cases": []
+    },
+    {
+      "id": "agents",
+      "name": "智能体、工具调用能力训练",
+      "jd_rate": 0.59,
+      "cases": []
+    },
+    {
+      "id": "data",
+      "name": "训练数据：构造、清洗、合成、配比",
+      "jd_rate": 0.48,
+      "cases": [
+        "post-training-smoke/sft-data"
+      ]
+    },
+    {
+      "id": "sft",
+      "name": "SFT 指令微调",
+      "jd_rate": 0.46,
+      "cases": []
+    },
+    {
+      "id": "diagnose",
+      "name": "实验设计、诊断训练问题",
+      "jd_rate": 0.43,
+      "cases": [
+        "post-training-smoke/run-analysis"
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "安全、对齐、红队",
+      "jd_rate": 0.43,
+      "cases": []
+    },
+    {
+      "id": "domain",
+      "name": "落到业务、客户、垂直领域",
+      "jd_rate": 0.43,
+      "cases": [
+        "post-training-smoke/training-plan"
+      ]
+    },
+    {
+      "id": "reward",
+      "name": "奖励模型、打分器、验证器、评分细则",
+      "jd_rate": 0.31,
+      "cases": [
+        "post-training-smoke/judge-calibration"
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "name": "选 checkpoint、模型合版、上线",
+      "jd_rate": 0.31,
+      "cases": [
+        "post-training-smoke/run-analysis"
+      ]
+    },
+    {
+      "id": "dpo",
+      "name": "偏好优化（DPO 等）",
+      "jd_rate": 0.19,
+      "cases": []
+    },
+    {
+      "id": "distill",
+      "name": "蒸馏、量化、小模型、端侧",
+      "jd_rate": 0.18,
+      "cases": []
+    },
+    {
+      "id": "labeling",
+      "name": "人工标注、标注规范",
+      "jd_rate": 0.17,
+      "cases": []
+    }
+  ]
+}

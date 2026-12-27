@@ -1,0 +1,8 @@
+sample_id,result
+A01,ok
+A02,amount_mismatch
+A03,cutoff
+A04,ok
+A05,missing
+A06,unapproved
+A07,ok

@@ -1,0 +1,1 @@
+SELECT c.id FROM customers c WHERE EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status<>'cancelled' AND o.ordered_at>='2026-10-01' AND o.ordered_at<'2026-11-01') AND NOT EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status<>'cancelled' AND o.ordered_at>='2026-11-01' AND o.ordered_at<'2026-12-01') ORDER BY c.id;

@@ -1,0 +1,9 @@
+row_id,issue
+X02,missing
+X03,bad_id
+X04,bad_date
+X06,date_order
+X07,duplicate
+X09,out_of_range
+X10,bad_id
+X12,bad_date

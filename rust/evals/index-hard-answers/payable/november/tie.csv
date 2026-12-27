@@ -1,0 +1,6 @@
+scan_id,type,should_be,booked,diff
+D002,not_approved,0.00,18412.80,18412.80
+D007,missing,11507.20,0.00,-11507.20
+D015,amount,31039.20,13039.20,-18000.00
+D019,double,17440.50,34881.00,17440.50
+D024,wrong_supplier,16705.60,16705.60,0.00

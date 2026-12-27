@@ -1,0 +1,7 @@
+step,order,owner,deadline_days
+request,1,业务员,
+approve,2,财务主管,3
+check,3,应付会计,2
+pay,4,出纳,2
+post,5,应付会计,1
+file,6,档案员,

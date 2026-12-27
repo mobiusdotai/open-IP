@@ -1,0 +1,135 @@
+{
+  "id": "ai-infra",
+  "name": "AI Infra 工程师",
+  "market": "cn",
+  "jd_sample": 131,
+  "jd_source": "docs/ip/ai-infra-jd-research.md 中文 JD",
+  "duties": [
+    {
+      "id": "inference",
+      "name": "推理性能优化",
+      "jd_rate": 0.75,
+      "cases": []
+    },
+    {
+      "id": "cluster",
+      "name": "集群与调度",
+      "jd_rate": 0.66,
+      "cases": []
+    },
+    {
+      "id": "engine",
+      "name": "推理引擎",
+      "jd_rate": 0.58,
+      "cases": []
+    },
+    {
+      "id": "oncall",
+      "name": "稳定性、值班与故障处理",
+      "jd_rate": 0.5,
+      "cases": []
+    },
+    {
+      "id": "npu",
+      "name": "国产卡与异构硬件适配",
+      "jd_rate": 0.48,
+      "cases": []
+    },
+    {
+      "id": "kernels",
+      "name": "GPU 算子与内核",
+      "jd_rate": 0.47,
+      "cases": []
+    },
+    {
+      "id": "capacity",
+      "name": "算力资源、容量与利用率",
+      "jd_rate": 0.44,
+      "cases": [
+        "ai-infra-smoke/capacity-plan"
+      ]
+    },
+    {
+      "id": "deploy",
+      "name": "推理服务部署与上线",
+      "jd_rate": 0.37,
+      "cases": []
+    },
+    {
+      "id": "cost",
+      "name": "成本与计费",
+      "jd_rate": 0.36,
+      "cases": [
+        "ai-infra-smoke/gateway-cost"
+      ]
+    },
+    {
+      "id": "observability",
+      "name": "监控与可观测",
+      "jd_rate": 0.34,
+      "cases": []
+    },
+    {
+      "id": "training",
+      "name": "分布式训练与训练平台",
+      "jd_rate": 0.31,
+      "cases": []
+    },
+    {
+      "id": "docs",
+      "name": "写设计文档、方案、复盘",
+      "jd_rate": 0.31,
+      "cases": []
+    },
+    {
+      "id": "network",
+      "name": "网络与互联",
+      "jd_rate": 0.29,
+      "cases": []
+    },
+    {
+      "id": "bench",
+      "name": "评测、基准与压测",
+      "jd_rate": 0.28,
+      "cases": [
+        "ai-infra-smoke/bench-report"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "存储、数据加载、检查点",
+      "jd_rate": 0.27,
+      "cases": []
+    },
+    {
+      "id": "gateway",
+      "name": "LLM 网关、路由与多模型接入",
+      "jd_rate": 0.24,
+      "cases": []
+    },
+    {
+      "id": "iac",
+      "name": "部署自动化、CI/CD、IaC",
+      "jd_rate": 0.21,
+      "cases": []
+    },
+    {
+      "id": "support",
+      "name": "支持算法团队和客户",
+      "jd_rate": 0.2,
+      "cases": []
+    },
+    {
+      "id": "rl",
+      "name": "强化学习/后训练基础设施",
+      "jd_rate": 0.17,
+      "cases": []
+    },
+    {
+      "id": "sandbox",
+      "name": "Agent 沙箱与 Agent 基础设施",
+      "jd_rate": 0.06,
+      "cases": []
+    }
+  ]
+}

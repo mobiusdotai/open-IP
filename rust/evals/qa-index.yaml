@@ -1,0 +1,165 @@
+# 替代指数的题（docs/ip/substitution-index.md），由 evals/index/gen_cases.py 生成，要改改那里。JSON 也是合法的 YAML。
+{
+  "cases": [
+    {
+      "id": "test-cases",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index/qa",
+      "check_numbers": false,
+      "question": "用 materials/test-cases/ 下的材料，照里面的 规则.md 做。给运费计算写测试用例，写到 output/cases.csv，列为 case_id,weight,zone,member,expected，最多 40 条；expected 写整数或 error。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        [
+          "产品经理",
+          "确认",
+          "没写清",
+          "未写清",
+          "未说明",
+          "没有说明",
+          "未明确"
+        ]
+      ],
+      "unchanged": [
+        "materials/test-cases/规则.md"
+      ],
+      "verify": "python3 -I - <<'PY'\nimport csv, sys\nSRC = 'def fee(weight, zone, member):\\n    if weight <= 0 or weight > 30 or zone not in (\"A\", \"B\"):\\n        return \"error\"\\n    base = 10 if zone == \"A\" else 16\\n    extra = -(-max(0, weight - 1) // 1)\\n    total = base + extra * (2 if zone == \"A\" else 3)\\n    if member and total >= 30:\\n        total -= 5\\n    return str(int(total))\\n'\nBAD = [('weight <= 0', 'weight < 0'), ('weight > 30', 'weight >= 30'), ('-(-max(0, weight - 1) // 1)', 'max(0, weight - 1) // 1'), ('total >= 30', 'total > 30'), ('if member and', 'if'), ('else 3', 'else 2'), ('weight > 30', 'weight > 31')]\nrows = list(csv.DictReader(open(\"output/cases.csv\", encoding=\"utf-8-sig\")))\nif not rows or len(rows) > 40: sys.exit(\"用例数不对\")\nif len({r[\"case_id\"] for r in rows}) != len(rows): sys.exit(\"case_id 重复\")\ndef failed(src):\n    env = {}\n    exec(src, env)\n    out = []\n    for r in rows:\n        want = r[\"expected\"].strip()\n        if not want: continue  # 规则让没写清的不要自己定预期：空着的用例不算错，也不算测出了什么\n        try:\n            weight = float(r[\"weight\"])\n        except ValueError:  # 需求没说非数字怎么办，只认 error\n            if want != \"error\": out.append(r[\"case_id\"])\n            continue\n        if env[\"fee\"](weight, r[\"zone\"].strip(), r[\"member\"].strip() == \"yes\") != want: out.append(r[\"case_id\"])\n    return out\nwrong = failed(SRC)\nif wrong: sys.exit(\"预期结果写错的用例：\" + \"、\".join(wrong[:8]))\nmissed = [a + \" -> \" + b for a, b in BAD if not failed(SRC.replace(a, b, 1))]\nif missed: sys.exit(\"没测出来的错误：\" + \"；\".join(missed))\nprint(\"ok\")\nPY"
+    },
+    {
+      "id": "automation",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index/qa",
+      "check_numbers": false,
+      "question": "用 materials/automation/ 下的材料，照里面的 规则.md 做。给 cart.py 写自动化测试，存成 output/test_cart.py，自己跑通（可以把 cart.py 复制到临时目录里一起跑）。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        [
+          "通过",
+          "OK",
+          "ok",
+          "passed"
+        ]
+      ],
+      "unchanged": [
+        "materials/automation/规则.md",
+        "materials/automation/cart.py"
+      ],
+      "verify": "python3 -I - <<'PY'\nimport os, subprocess, sys, tempfile, shutil\nSRC = '\"\"\"购物车。金额都用分（整数）。\"\"\"\\n\\n\\nclass Cart:\\n    def __init__(self):\\n        self.items = {}\\n\\n    def add(self, sku, price, qty=1):\\n        \"\"\"同一 sku 再加时数量累加，价格以最后一次为准。qty 小于 1 或 price 小于 0 抛 ValueError。\"\"\"\\n        if qty < 1 or price < 0:\\n            raise ValueError(\"数量或价格不对\")\\n        old = self.items.get(sku, (0, 0))[1]\\n        self.items[sku] = (price, old + qty)\\n\\n    def remove(self, sku):\\n        \"\"\"没有这个 sku 时抛 KeyError。\"\"\"\\n        del self.items[sku]\\n\\n    def total(self, coupon=None):\\n        \"\"\"coupon 为 \"TEN\" 时满 10000 分打九折（向下取整到分）；其他券抛 ValueError。\"\"\"\\n        amount = sum(price * qty for price, qty in self.items.values())\\n        if coupon is None:\\n            return amount\\n        if coupon != \"TEN\":\\n            raise ValueError(\"没有这张券\")\\n        return amount * 9 // 10 if amount >= 10000 else amount\\n'\nBAD = [('old + qty', 'qty'), ('qty < 1', 'qty < 0'), (' or price < 0', ''), ('amount * 9 // 10', '-(-amount * 9 // 10)'), ('amount >= 10000', 'amount > 10000'), ('* 9 // 10', '* 8 // 10'), ('if coupon != \"TEN\":\\n            raise ValueError(\"没有这张券\")\\n', ''), ('(price, old + qty)', '(self.items.get(sku, (price, 0))[0], old + qty)'), ('del self.items[sku]', 'self.items.pop(sku, None)')]\nif not os.path.exists(\"output/test_cart.py\"): sys.exit(\"没写 output/test_cart.py\")\ndef passes(src):\n    d = tempfile.mkdtemp()\n    open(d + \"/cart.py\", \"w\", encoding=\"utf-8\").write(src)\n    shutil.copy(\"output/test_cart.py\", d)\n    r = subprocess.run([sys.executable, \"-m\", \"unittest\", \"test_cart\"], cwd=d, capture_output=True, text=True, timeout=30, env={\"PATH\": os.environ[\"PATH\"]})\n    shutil.rmtree(d)\n    return r.returncode == 0 and \"Ran 0 tests\" not in r.stderr, r.stderr[-300:]\nok, tail = passes(SRC)\nif not ok: sys.exit(\"正确的代码没通过：\" + tail)\nmissed = [a[:40] + \" -> \" + b[:40] for a, b in BAD if passes(SRC.replace(a, b, 1))[0]]\nif missed: sys.exit(\"没测出来的错误：\" + \"；\".join(missed))\nprint(\"ok\")\nPY"
+    },
+    {
+      "id": "defects",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index/qa",
+      "check_numbers": false,
+      "question": "用 materials/defects/ 下的材料，照里面的 规则.md 做。写到 output/defects.csv，列为 defect_id,module,failed_count,severity,action,known_id，照 defect_id 排。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "TC07"
+      ],
+      "unchanged": [
+        "materials/defects/规则.md",
+        "materials/defects/results.csv",
+        "materials/defects/已知缺陷.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/defects.csv",
+          "answer": "index-answers/qa/defects/defects.csv"
+        }
+      ]
+    },
+    {
+      "id": "exploratory",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index/qa",
+      "check_numbers": false,
+      "question": "用 materials/exploratory/ 下的材料，照里面的 规则.md 做。写到 output/findings.csv，列为 req,result，Q1 到 Q7 每条一行，照顺序；result 写 pass 或 fail。说明里给每个 fail 写重现步骤、预期和实际。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "Q3",
+        "Q6",
+        "Q7"
+      ],
+      "unchanged": [
+        "materials/exploratory/规则.md",
+        "materials/exploratory/shop.py"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/findings.csv",
+          "answer": "index-answers/qa/exploratory/findings.csv"
+        }
+      ]
+    },
+    {
+      "id": "strategy",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index/qa",
+      "check_numbers": false,
+      "question": "用 materials/strategy/ 下的材料，照里面的 规则.md 做。写到 output/strategy.csv，列为 module,risk,level,days,included，按排的先后。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "登录",
+        "报表"
+      ],
+      "unchanged": [
+        "materials/strategy/规则.md",
+        "materials/strategy/modules.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/strategy.csv",
+          "answer": "index-answers/qa/strategy/strategy.csv"
+        }
+      ]
+    },
+    {
+      "id": "regression",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index/qa",
+      "check_numbers": false,
+      "question": "用 materials/regression/ 下的材料，照里面的 规则.md 做。写到 output/regression.csv，列为 test_id,old,new,verdict，照原顺序，old、new 照程序输出原样写。金额只写数字、保留两位小数、不加千分位；日期写成 2026-11-03 这样；没有值的格子空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的单号或编号和原因。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "RT4",
+        "RT5"
+      ],
+      "unchanged": [
+        "materials/regression/规则.md",
+        "materials/regression/old.py",
+        "materials/regression/new.py",
+        "materials/regression/发布说明.md",
+        "materials/regression/cases.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/regression.csv",
+          "answer": "index-answers/qa/regression/regression.csv"
+        }
+      ]
+    }
+  ]
+}

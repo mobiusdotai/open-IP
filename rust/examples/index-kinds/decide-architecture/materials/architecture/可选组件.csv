@@ -1,0 +1,9 @@
+option,capability,monthly_cost
+managed_sql_ha,关系数据库，两地热备，故障自动切换，1 分钟内恢复，不丢已提交的事务,900
+sql_single,关系数据库单机，每天备份一次,60
+object_store,放文件，单个最大 5 TB，可以改和删,120
+object_store_lock,同 object_store，另外可以锁定，期满前谁都不能改删,150
+cache,内存键值，每秒 10 万次读，重启会丢,200
+queue,消息落盘，消费方按自己的速度取，至少送达一次,80
+warehouse,列式存储，适合大范围扫描和汇总，单条写入慢,600
+search,倒排索引，支持相关性排序和模糊匹配，数据要从别处同步,350

@@ -1,0 +1,9 @@
+risk,inherent,control,residual,level,action,priority
+K1,20,half,15,high,treat,2
+K2,8,full,4,low,accept,7
+K3,15,none,15,high,treat,4
+K4,9,full,3,low,accept,8
+K5,15,none,15,high,treat,3
+K6,20,half,16,high,treat,1
+K7,5,full,5,medium,monitor,6
+K8,10,none,10,medium,monitor,5

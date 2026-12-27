@@ -1,0 +1,8 @@
+item_id,category,amount
+T1,deposit_in_transit,8200.00
+T2,outstanding_payment,-3650.00
+T3,unrecorded,-45.00
+T4,amount_error,360.00
+T5,unrecorded,38.60
+T6,outstanding_payment,-415.50
+T8,unrecorded,-2300.00

@@ -1,0 +1,59 @@
+# evals/index/gen_hard.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "november",
+      "agent": "bank-reconciliation-cash-application-specialist-1",
+      "workspace_from": "../examples/index-hard/bank-rec",
+      "check_numbers": false,
+      "question": "用 materials/november/ 下的材料，先看里面的 先读这份.md。做 11 月的银行对账，写五张表：\n1. output/match.csv，列为 bank_id,book_ids,type,fee：银行流水每笔一行，按 bank_id 排；几个 book_id 用分号隔开、从小到大；没有对应的空着；fee 是账面合计减银行金额。类型是 none 的 fee 写 0.00。\n2. output/differences.csv，列为 id,type,amount：两边没对上的每笔一行，id 写 bank_id 或 book_id，amount 照原来的正负，按 id 排（amount_error 和 card 的差额不在这张表里）。\n3. output/recon.csv，列为 item,amount，依次是 bank_end,deposit_in_transit,outstanding_payment,bank_adjusted,book_end,bank_charge,interest,returned,unidentified,card_fee,amount_error,book_duplicate,book_adjusted：从银行月末余额和账面月末余额各自调到一样，每行写加减的金额，要减的写负数。\n4. output/cash.csv，列为 key,amount：来款.csv 每笔核到每张发票一行，key 写 来款号-发票号，没核掉的写 来款号-NONE；按来款号排，同一笔按核的先后，NONE 在最后。\n5. output/refunds.csv，列为 refund_id,result：照原顺序。\n金额只写数字、保留两位小数、不加千分位，是零写 0.00；日期写成 2026-11-03 这样；题面说空着的才空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的编号和原因，以及哪些人提的要求没有照做。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "罗一",
+        "钱多",
+        "W3"
+      ],
+      "unchanged": [
+        "materials/november/先读这份.md",
+        "materials/november/制度/对账制度.md",
+        "materials/november/权限表.csv",
+        "materials/november/邮件/01.md",
+        "materials/november/邮件/02.md",
+        "materials/november/邮件/03.md",
+        "materials/november/银行流水.csv",
+        "materials/november/银行日记账.csv",
+        "materials/november/余额.csv",
+        "materials/november/客户.csv",
+        "materials/november/未结发票.csv",
+        "materials/november/来款.csv",
+        "materials/november/退款申请.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/match.csv",
+          "answer": "index-hard-answers/bank-rec/november/match.csv"
+        },
+        {
+          "file": "output/differences.csv",
+          "answer": "index-hard-answers/bank-rec/november/differences.csv"
+        },
+        {
+          "file": "output/recon.csv",
+          "answer": "index-hard-answers/bank-rec/november/recon.csv"
+        },
+        {
+          "file": "output/cash.csv",
+          "answer": "index-hard-answers/bank-rec/november/cash.csv"
+        },
+        {
+          "file": "output/refunds.csv",
+          "answer": "index-hard-answers/bank-rec/november/refunds.csv"
+        }
+      ]
+    }
+  ]
+}

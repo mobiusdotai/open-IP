@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "Deployment",
+    "name": "demo",
+    "namespace": "prod",
+    "labels": {
+      "app": "demo",
+      "team": "orders"
+    },
+    "replicas": 2,
+    "image": "registry.test/demo:1.0.0",
+    "port": 7000,
+    "resources": {
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      },
+      "limits": {
+        "memory": "128Mi"
+      }
+    },
+    "readinessProbe": {
+      "path": "/healthz",
+      "port": 7000
+    },
+    "securityContext": {
+      "runAsNonRoot": true,
+      "readOnlyRootFilesystem": true
+    },
+    "secretRefs": [
+      "TOKEN"
+    ]
+  },
+  {
+    "kind": "Service",
+    "name": "demo",
+    "namespace": "prod",
+    "type": "ClusterIP",
+    "port": 80,
+    "targetPort": 7000
+  },
+  {
+    "kind": "Ingress",
+    "name": "demo",
+    "namespace": "prod",
+    "host": "demo.example.test",
+    "tls": true,
+    "service": "demo"
+  }
+]

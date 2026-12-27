@@ -1,0 +1,9 @@
+item,value
+pass,5
+fail,3
+flaky,3
+not_run,3
+known,2
+skip,10
+blocking,8
+gate,no

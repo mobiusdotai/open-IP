@@ -1,0 +1,118 @@
+{
+  "id": "corporate-counsel",
+  "name": "公司法务",
+  "market": "cn",
+  "jd_sample": 97,
+  "jd_source": "docs/ip/corporate-counsel-jd-research.md 中文 JD",
+  "duties": [
+    {
+      "id": "disputes",
+      "name": "诉讼、仲裁、纠纷处理",
+      "jd_rate": 0.74,
+      "cases": [
+        "counsel-smoke/claims-check"
+      ]
+    },
+    {
+      "id": "advice",
+      "name": "业务和产品法律支持、法律咨询",
+      "jd_rate": 0.64,
+      "cases": []
+    },
+    {
+      "id": "contracts",
+      "name": "合同起草、审查、谈判",
+      "jd_rate": 0.63,
+      "cases": [
+        "counsel-smoke/contract-review"
+      ]
+    },
+    {
+      "id": "risk",
+      "name": "法律风险识别、风控",
+      "jd_rate": 0.62,
+      "cases": []
+    },
+    {
+      "id": "labor",
+      "name": "劳动用工",
+      "jd_rate": 0.45,
+      "cases": [
+        "counsel-smoke/severance"
+      ]
+    },
+    {
+      "id": "compliance",
+      "name": "合规审查、合规体系",
+      "jd_rate": 0.44,
+      "cases": []
+    },
+    {
+      "id": "register",
+      "name": "合同管理、台账、模板",
+      "jd_rate": 0.41,
+      "cases": []
+    },
+    {
+      "id": "training",
+      "name": "法律培训、普法",
+      "jd_rate": 0.38,
+      "cases": []
+    },
+    {
+      "id": "ip",
+      "name": "知识产权",
+      "jd_rate": 0.36,
+      "cases": []
+    },
+    {
+      "id": "outside",
+      "name": "外部律师和律所管理",
+      "jd_rate": 0.32,
+      "cases": [],
+      "human": true
+    },
+    {
+      "id": "policy",
+      "name": "制度建设、法务流程",
+      "jd_rate": 0.22,
+      "cases": []
+    },
+    {
+      "id": "deals",
+      "name": "投融资、并购、尽调",
+      "jd_rate": 0.21,
+      "cases": []
+    },
+    {
+      "id": "collection",
+      "name": "合同履约、应收账款、催收",
+      "jd_rate": 0.19,
+      "cases": []
+    },
+    {
+      "id": "research",
+      "name": "法规跟踪、法律检索",
+      "jd_rate": 0.15,
+      "cases": []
+    },
+    {
+      "id": "governance",
+      "name": "公司治理、证券、主体管理",
+      "jd_rate": 0.12,
+      "cases": []
+    },
+    {
+      "id": "bidding",
+      "name": "招投标、政府事务",
+      "jd_rate": 0.08,
+      "cases": []
+    },
+    {
+      "id": "privacy",
+      "name": "数据合规、个人信息",
+      "jd_rate": 0.08,
+      "cases": []
+    }
+  ]
+}

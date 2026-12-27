@@ -1,0 +1,13 @@
+receive_id,doc_id,result
+R1,QA-SOP-003,new
+R2,PR-SOP-004,new
+R3,QA-SOP-001,revision
+R4,WH-FRM-002,new
+R5,HR-CON-002,new
+R6,,ask
+R7,PR-REC-003,new
+R8,,ask
+R9,PR-SOP-005,new
+R10,QA-SOP-004,new
+R11,,duplicate
+R12,QA-CON-003,new

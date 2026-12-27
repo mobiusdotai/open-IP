@@ -1,0 +1,10 @@
+id,option
+A1,managed_sql_ha
+A2,object_store
+A3,cache
+A4,queue
+A5,warehouse
+A6,sql_single
+A7,search
+A8,object_store_lock
+A9,managed_sql_ha

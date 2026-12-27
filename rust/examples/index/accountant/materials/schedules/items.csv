@@ -1,0 +1,8 @@
+item_id,type,total,months,start_month,end_early
+B1,prepaid,12000.00,12,2026-04,
+B2,prepaid,1000.00,3,2026-09,
+B3,prepaid,7200.00,24,2026-01,2026-11
+B4,prepaid,3600.00,6,2026-11,
+B5,asset,48000.00,48,2025-11,
+B6,asset,9000.00,36,2026-11,
+B7,prepaid,,12,2026-11,

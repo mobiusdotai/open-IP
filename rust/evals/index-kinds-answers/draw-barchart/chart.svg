@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+<text x="60" y="32">华东的收入最高，占 35.4%</text>
+<rect x="80" y="70.8" width="60" height="289.2" fill="#C2410C"/>
+<text x="110" y="62.8" text-anchor="middle">4,820</text>
+<text x="110" y="384" text-anchor="middle">华东</text>
+<rect x="180" y="140.7" width="60" height="219.3" fill="#8A94A6"/>
+<text x="210" y="132.7" text-anchor="middle">3,655</text>
+<text x="210" y="384" text-anchor="middle">华南</text>
+<rect x="280" y="185.4" width="60" height="174.6" fill="#8A94A6"/>
+<text x="310" y="177.4" text-anchor="middle">2,910</text>
+<text x="310" y="384" text-anchor="middle">华北</text>
+<rect x="380" y="285.6" width="60" height="74.4" fill="#8A94A6"/>
+<text x="410" y="277.6" text-anchor="middle">1,240</text>
+<text x="410" y="384" text-anchor="middle">西南</text>
+<rect x="480" y="323.4" width="60" height="36.6" fill="#8A94A6"/>
+<text x="510" y="315.4" text-anchor="middle">610</text>
+<text x="510" y="384" text-anchor="middle">东北</text>
+<rect x="580" y="336.9" width="60" height="23.1" fill="#8A94A6"/>
+<text x="610" y="328.9" text-anchor="middle">385</text>
+<text x="610" y="384" text-anchor="middle">西北</text>
+<line x1="60" y1="360" x2="680" y2="360" stroke="#333333"/>
+</svg>

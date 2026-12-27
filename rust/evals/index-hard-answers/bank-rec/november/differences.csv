@@ -1,0 +1,9 @@
+id,type,amount
+B30,interest,62.18
+B35,unidentified,973.00
+B39,returned,-2150.00
+B41,bank_charge,-35.00
+L36,book_duplicate,1430.00
+L47,outstanding_payment,-1275.50
+L48,deposit_in_transit,3180.00
+L49,outstanding_payment,-460.00

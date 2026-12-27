@@ -1,0 +1,8 @@
+case_id,finding,customer_credit
+H1,valid,120.00
+H2,invalid,0.00
+H3,partial,80.00
+H4,partial,120.00
+H5,invalid,0.00
+H6,invalid,0.00
+H7,need_info,

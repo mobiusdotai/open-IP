@@ -1,0 +1,17 @@
+scan_id,file,pages,dpi,readable
+S01,f002_both.pdf,2,300,yes
+S02, F004_Both.pdf,2,300,yes
+S03,Ｆ００６_双面.pdf,2,200,yes
+S04,F009_front.pdf,2,300,yes
+S05,f010_both.pdf,1,300,yes
+S06, F012_Both.pdf,2,300,yes
+S07,Ｆ０１４_双面.pdf,2,300,yes
+S08,F016_front.pdf,2,300,no
+S09,f019_both.pdf,2,300,yes
+S10, F020_Both.pdf,1,300,yes
+S11,Ｆ０２２_双面.pdf,2,300,yes
+S12,F024_front.pdf,2,200,yes
+S13,f026_both.pdf,2,300,yes
+S14,scan0007.pdf,2,300,yes
+S15,Ｆ０３０_双面.pdf,1,300,yes
+S16,F032_front.pdf,2,300,yes

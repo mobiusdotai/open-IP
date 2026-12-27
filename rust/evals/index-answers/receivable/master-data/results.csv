@@ -1,0 +1,8 @@
+request_id,result
+R1,applied
+R2,rejected_authority
+R3,rejected_source
+R4,rejected_format
+R5,applied
+R6,applied
+R7,applied

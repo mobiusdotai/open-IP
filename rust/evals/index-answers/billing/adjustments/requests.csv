@@ -1,0 +1,9 @@
+request_id,decision,reason
+Z1,accepted,
+Z2,rejected,over_limit
+Z3,accepted,
+Z4,rejected,exceeds_balance
+Z5,rejected,no_invoice
+Z6,accepted,
+Z7,rejected,no_approval
+Z8,accepted,

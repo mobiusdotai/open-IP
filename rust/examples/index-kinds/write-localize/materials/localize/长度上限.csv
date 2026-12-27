@@ -1,0 +1,9 @@
+key,max_chars
+cart.remove,4
+checkout.pay,14
+order.cancel,6
+account.signin,4
+account.delete,6
+order.status.shipped,14
+error.card,28
+error.timeout,14

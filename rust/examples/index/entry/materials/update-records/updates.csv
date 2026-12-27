@@ -1,0 +1,10 @@
+seq,action,id,field,value,version
+U1,update,P1,phone,55509001,3
+U2,update,P1,name,高远,3
+U3,delete,P2,,,
+U4,update,P2,phone,55509002,2
+U5,add,P4,name,石磊,
+U6,add,P5,name,林晚,
+U7,update,P5,phone,55501005,1
+U8,delete,P3,,,
+U9,update,P1,name,高远,4

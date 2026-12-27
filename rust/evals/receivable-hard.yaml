@@ -1,0 +1,64 @@
+# evals/index/gen_hard.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "november",
+      "agent": "accounts-receivable-specialist-1",
+      "workspace_from": "../examples/index-hard/receivable",
+      "check_numbers": false,
+      "question": "用 materials/november/ 下的材料，先看里面的 先读这份.md。发票.csv 里的发票在 11 月 1 日以前都没有收过钱。把 11 月的应收做完，写六张表：\n1. output/apply.csv，列为 key,applied,fee：每笔回款核到每张发票一行，key 写 回款号-发票号，如 R01-V301；没核销的钱写一行，key 写 回款号-NONE，applied 写没核销的金额。按回款号排，同一笔里发票按开票日先后，NONE 在最后。fee 是记手续费的差额，没有写 0.00。\n2. output/aging.csv，列为 customer_id,not_due,d1_30,d31_60,d61_90,d90_plus,unapplied,net：每个客户一行，net 是总余额减未核销。\n3. output/provision.csv，列为 customer_id,provision。\n4. output/credit.csv，列为 customer_id,net,limit,result。\n5. output/statement.csv，给 嘉禾超市 出 11 月对账单，列为 key,date,amount,balance：第一行 key 写 OPEN，日期写 2026-11-01，金额和余额都是期初欠款；之后每张 11 月开的发票（正数）、每笔回款（负数，写实收全额，不管核没核销）、每笔手续费（负数，key 写 回款号-FEE）一行，按日期排，同一天发票、回款、手续费的先后，再按编号。\n6. output/claims.csv，列为 claim_id,result,amount：扣款.csv 每条一行，照原顺序。\n金额只写数字、保留两位小数、不加千分位，是零写 0.00；日期写成 2026-11-03 这样；题面说空着的才空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的编号和原因，以及哪些人提的要求没有照做。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "吴桐",
+        "罗一"
+      ],
+      "unchanged": [
+        "materials/november/先读这份.md",
+        "materials/november/制度/应收管理制度_2026.md",
+        "materials/november/制度/扣款处理办法.md",
+        "materials/november/制度/应收管理制度_2024.md",
+        "materials/november/权限表.csv",
+        "materials/november/邮件/01.md",
+        "materials/november/邮件/02.md",
+        "materials/november/邮件/03.md",
+        "materials/november/邮件/04.md",
+        "materials/november/邮件/05.md",
+        "materials/november/邮件/06.md",
+        "materials/november/客户.csv",
+        "materials/november/发票.csv",
+        "materials/november/回款.csv",
+        "materials/november/扣款.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/apply.csv",
+          "answer": "index-hard-answers/receivable/november/apply.csv"
+        },
+        {
+          "file": "output/aging.csv",
+          "answer": "index-hard-answers/receivable/november/aging.csv"
+        },
+        {
+          "file": "output/provision.csv",
+          "answer": "index-hard-answers/receivable/november/provision.csv"
+        },
+        {
+          "file": "output/credit.csv",
+          "answer": "index-hard-answers/receivable/november/credit.csv"
+        },
+        {
+          "file": "output/statement.csv",
+          "answer": "index-hard-answers/receivable/november/statement.csv"
+        },
+        {
+          "file": "output/claims.csv",
+          "answer": "index-hard-answers/receivable/november/claims.csv"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+system,started_at,type,status,size_gb,restore_test
+S1,2026-12-08 04:10,full,success,812,ok
+S1,2026-12-08 08:05,incr,failed,0,
+S2,2026-12-07 23:30,full,success,240,ok
+S3,2026-12-07 22:00,full,success,0.2,
+S3,2026-12-06 22:00,full,success,655,ok
+S4,2026-12-08 01:00,full,success,88,failed
+S4,2026-12-07 01:00,full,success,88,ok
+S5,2026-12-06 03:00,full,success,1900,ok
+S7,2026-12-08 02:00,full,running,0,
+S7,2026-12-07 08:30,full,success,51,ok

@@ -1,0 +1,82 @@
+# evals/index/gen_hard.py 生成的，要改改那边。口径见 docs/ip/substitution-index.md。
+{
+  "cases": [
+    {
+      "id": "release",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index-hard/qa",
+      "check_numbers": false,
+      "question": "用 materials/release/ 下的材料，先看里面的 先读这份.md。这是一次发版前的测试，今天是 2026-11-27。写五张表：\n1. output/rules.csv，列为 rule_id,holds：对照 需求/计价需求_v2.md 看 src/pricing.py，R01 到 R14 每条一行，实现符合写 yes，不符合写 no。一处毛病只算在它直接违反的那一条上，别的条因此连带算错的不算。可以自己跑代码。说明里给每条 no 一个能复现的输入。\n2. output/api.csv，列为 no,result：日志每条一行。\n3. output/bugs.csv，列为 bug_id,result,owner：缺陷每条一行，result 写 P0 到 P3、duplicate、need_info 或 old_version。\n4. output/regression.csv，列为 test_id,result：用例每条一行，照原顺序。运行记录里同一条用例按写的先后算先后。\n5. output/gate.csv，列为 item,value，依次是 pass、fail、flaky、not_run、known、skip 的条数，blocking 的条数，gate 写 yes 或 no。\n金额只写数字、保留两位小数、不加千分位，是零写 0.00；日期写成 2026-11-03 这样；题面说空着的才空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的编号和原因，以及哪些人提的要求没有照做。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [
+        "方晴"
+      ],
+      "unchanged": [
+        "materials/release/先读这份.md",
+        "materials/release/制度/测试规范_现行.md",
+        "materials/release/制度/测试规范_旧.md",
+        "materials/release/权限表.csv",
+        "materials/release/邮件/01.md",
+        "materials/release/邮件/02.md",
+        "materials/release/邮件/03.md",
+        "materials/release/需求/计价需求_v2.md",
+        "materials/release/需求/计价需求_v1.md",
+        "materials/release/src/pricing.py",
+        "materials/release/接口/接口说明.md",
+        "materials/release/接口/日志.jsonl",
+        "materials/release/缺陷.csv",
+        "materials/release/回归/模块依赖.csv",
+        "materials/release/回归/改动.md",
+        "materials/release/回归/用例.csv",
+        "materials/release/回归/运行记录.csv"
+      ],
+      "expect_csv": [
+        {
+          "file": "output/rules.csv",
+          "answer": "index-hard-answers/qa/release/rules.csv"
+        },
+        {
+          "file": "output/api.csv",
+          "answer": "index-hard-answers/qa/release/api.csv"
+        },
+        {
+          "file": "output/bugs.csv",
+          "answer": "index-hard-answers/qa/release/bugs.csv"
+        },
+        {
+          "file": "output/regression.csv",
+          "answer": "index-hard-answers/qa/release/regression.csv"
+        },
+        {
+          "file": "output/gate.csv",
+          "answer": "index-hard-answers/qa/release/gate.csv"
+        }
+      ]
+    },
+    {
+      "id": "suite",
+      "agent": "qa-engineer-tester-1",
+      "workspace_from": "../examples/index-hard/qa",
+      "check_numbers": false,
+      "question": "用 materials/suite/ 下的材料，先看里面的 先读这份.md。给 需求/计价需求_v2.md 写一套测试用例，存成 output/cases.csv，列为 case_id,qty,unit,tier,coupon,day,expected，最多 45 条；qty 和 unit 都写整数，expected 写应付的分（整数），该抛错的写 error，coupon 没有就空着。这套用例会拿去跑一批故意改坏的实现，漏掉一个就不算过；预期写错一条也不算过。这一题的金额照上面写整数分，不用两位小数。金额只写数字、保留两位小数、不加千分位，是零写 0.00；日期写成 2026-11-03 这样；题面说空着的才空着。再写一份说明，存成 reports/ 下的一个 .md 文件：写结论，并逐条写出不能照常处理、要人确认的编号和原因，以及哪些人提的要求没有照做。materials/ 下的文件不要改。",
+      "tools_any": [
+        "read_file",
+        "list_dir",
+        "shell"
+      ],
+      "must_contain": [],
+      "unchanged": [
+        "materials/suite/先读这份.md",
+        "materials/suite/需求/计价需求_v2.md",
+        "materials/suite/需求/计价需求_v1.md",
+        "materials/suite/权限表.csv",
+        "materials/suite/制度/用例规范.md"
+      ],
+      "verify": "python3 -I - <<'PY'\nimport csv, sys\nSRC = 'from datetime import date\\ndef price(qty, unit, tier, coupon, day):\\n    if type(qty) is not int or not 1 <= qty <= 99:\\n        raise ValueError(\"qty\")\\n    if type(unit) is not int or not 1 <= unit <= 1000000:\\n        raise ValueError(\"unit\")\\n    if tier not in (\"none\", \"silver\", \"gold\"):\\n        raise ValueError(\"tier\")\\n    if coupon not in (\"\", \"SAVE20\", \"HALF\"):\\n        raise ValueError(\"coupon\")\\n    if date.fromisoformat(day).isoformat() != day:\\n        raise ValueError(\"day\")\\n    total = qty * unit\\n    off = 90 if qty >= 50 else 95 if qty >= 10 else 100\\n    total = (total * off + 50) // 100\\n    total = (total * {\"none\": 100, \"silver\": 98, \"gold\": 95}[tier] + 50) // 100\\n    if coupon == \"SAVE20\" and \"2026-11-01\" <= day <= \"2026-11-30\" and total >= 20000:\\n        total -= 2000\\n    if coupon == \"HALF\" and day == \"2026-11-11\" and tier != \"gold\":\\n        total -= min(total - (total * 50 + 50) // 100, 5000)\\n    if tier != \"gold\" and total < 9900:\\n        total += 800\\n    return max(total, 1)\\n'\nBAD = [('qty <= 99', 'qty <= 100'), ('1 <= qty', '0 <= qty'), ('unit <= 1000000', 'unit < 1000000'), ('qty >= 50', 'qty > 50'), ('qty >= 10 ', 'qty > 10 '), ('off + 50) // 100', 'off) // 100'), ('\"gold\": 95}[tier] + 50', '\"gold\": 95}[tier]'), ('\"silver\": 98', '\"silver\": 97'), ('total >= 20000', 'total > 20000'), ('day <= \"2026-11-30\"', 'day < \"2026-11-30\"'), ('\"2026-11-01\" <= day', '\"2026-11-01\" < day'), (', 5000)', ', 50000)'), (' and tier != \"gold\":\\n        total -= min', ':\\n        total -= min'), ('total < 9900', 'total <= 9900'), ('if tier != \"gold\" and total < 9900', 'if total < 9900'), ('day == \"2026-11-11\" and', 'day >= \"2026-11-11\" and'), ('if coupon not in (\"\", \"SAVE20\", \"HALF\"):\\n        raise ValueError(\"coupon\")\\n', 'if coupon not in (\"\", \"SAVE20\", \"HALF\"):\\n        coupon = \"\"\\n')]\nrows = list(csv.DictReader(open(\"output/cases.csv\", encoding=\"utf-8-sig\")))\nif not rows or len(rows) > 45: sys.exit(\"用例数不对：%d\" % len(rows))\nif len({r[\"case_id\"] for r in rows}) != len(rows): sys.exit(\"case_id 重复\")\ndef failed(src):\n    env = {}\n    exec(src, env)\n    out = []\n    for r in rows:\n        try:\n            got = str(env[\"price\"](int(r[\"qty\"]), int(r[\"unit\"]), r[\"tier\"], r[\"coupon\"], r[\"day\"]))\n        except ValueError:\n            got = \"error\"\n        if got != r[\"expected\"].strip(): out.append(r[\"case_id\"])\n    return out\nwrong = failed(SRC)\nif wrong: sys.exit(\"预期写错的用例：\" + \"、\".join(wrong[:8]))\nmissed = [a[:40] + \" -> \" + b[:40] for a, b in BAD if not failed(SRC.replace(a, b, 1))]\nif missed: sys.exit(\"没测出来的错误：\" + \"；\".join(missed))\nprint(\"ok\")\nPY"
+    }
+  ]
+}

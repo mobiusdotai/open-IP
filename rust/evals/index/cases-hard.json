@@ -1,0 +1,183 @@
+{
+  "accounts-payable-specialist.4": [
+    "payable-hard/november#entry.csv"
+  ],
+  "accounts-payable-specialist.1": [
+    "payable-hard/november#match.csv"
+  ],
+  "accounts-payable-specialist.2": [
+    "payable-hard/november#payplan.csv"
+  ],
+  "accounts-payable-specialist.8": [
+    "payable-hard/november#accrual.csv"
+  ],
+  "accounts-payable-specialist.9": [
+    "payable-hard/november#accrual.csv"
+  ],
+  "accounts-payable-specialist.11": [
+    "payable-hard/november#tie.csv"
+  ],
+  "accounts-payable-specialist.7": [
+    "payable-hard/november#expense.csv"
+  ],
+  "accounts-receivable-specialist.1": [
+    "receivable-hard/november#apply.csv"
+  ],
+  "accounts-receivable-specialist.2": [
+    "receivable-hard/november#aging.csv"
+  ],
+  "accounts-receivable-specialist.7": [
+    "receivable-hard/november#provision.csv"
+  ],
+  "accounts-receivable-specialist.10": [
+    "receivable-hard/november#provision.csv"
+  ],
+  "accounts-receivable-specialist.9": [
+    "receivable-hard/november#credit.csv"
+  ],
+  "accounts-receivable-specialist.3": [
+    "receivable-hard/november#statement.csv"
+  ],
+  "accounts-receivable-specialist.6": [
+    "receivable-hard/november#claims.csv"
+  ],
+  "billing-specialist.1": [
+    "billing-hard/november#invoice.csv"
+  ],
+  "billing-specialist.2": [
+    "billing-hard/november#check.csv"
+  ],
+  "billing-specialist.3": [
+    "billing-hard/november#adjust.csv"
+  ],
+  "billing-specialist.8": [
+    "billing-hard/november#deferred.csv"
+  ],
+  "billing-specialist.7": [
+    "billing-hard/november#master.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.1": [
+    "bank-rec-hard/november#match.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.2": [
+    "bank-rec-hard/november#differences.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.5": [
+    "bank-rec-hard/november#differences.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.7": [
+    "bank-rec-hard/november#recon.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.3": [
+    "bank-rec-hard/november#cash.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.4": [
+    "bank-rec-hard/november#cash.csv"
+  ],
+  "bank-reconciliation-cash-application-specialist.8": [
+    "bank-rec-hard/november#refunds.csv"
+  ],
+  "fixed-asset-accountant.1": [
+    "assets-hard/november#register.csv"
+  ],
+  "fixed-asset-accountant.5": [
+    "assets-hard/november#register.csv"
+  ],
+  "fixed-asset-accountant.2": [
+    "assets-hard/november#depreciation.csv"
+  ],
+  "fixed-asset-accountant.4": [
+    "assets-hard/november#count.csv"
+  ],
+  "fixed-asset-accountant.6": [
+    "assets-hard/november#rollforward.csv"
+  ],
+  "fixed-asset-accountant.7": [
+    "assets-hard/november#entries.csv"
+  ],
+  "general-ledger-accountant.1": [
+    "ledger-hard/november#adjusting.csv"
+  ],
+  "general-ledger-accountant.3": [
+    "ledger-hard/november#trial.csv"
+  ],
+  "general-ledger-accountant.5": [
+    "ledger-hard/november#statements.csv"
+  ],
+  "general-ledger-accountant.4": [
+    "ledger-hard/november#flux.csv"
+  ],
+  "general-ledger-accountant.2": [
+    "ledger-hard/november#tie.csv"
+  ],
+  "general-ledger-accountant.7": [
+    "ledger-hard/november#prepaid.csv"
+  ],
+  "general-accountant.1": [
+    "accountant-hard/november#journal.csv"
+  ],
+  "general-accountant.2": [
+    "accountant-hard/november#balances.csv"
+  ],
+  "general-accountant.3": [
+    "accountant-hard/november#vat.csv"
+  ],
+  "general-accountant.4": [
+    "accountant-hard/november#confirm.csv"
+  ],
+  "general-accountant.6": [
+    "accountant-hard/november#confirm.csv"
+  ],
+  "general-accountant.13": [
+    "accountant-hard/november#approval.csv"
+  ],
+  "document-control-specialist.1": [
+    "docs-hard/november#numbering.csv"
+  ],
+  "document-control-specialist.2": [
+    "docs-hard/november#versions.csv"
+  ],
+  "document-control-specialist.7": [
+    "docs-hard/november#retention.csv"
+  ],
+  "document-control-specialist.8": [
+    "docs-hard/november#access.csv"
+  ],
+  "document-control-specialist.12": [
+    "docs-hard/november#loans.csv"
+  ],
+  "data-entry-specialist.1": [
+    "entry-hard/november#records.csv"
+  ],
+  "data-entry-specialist.4": [
+    "entry-hard/november#fixes.csv"
+  ],
+  "data-entry-specialist.6": [
+    "entry-hard/november#merge.csv"
+  ],
+  "data-entry-specialist.7": [
+    "entry-hard/november#summary.csv"
+  ],
+  "data-entry-specialist.5": [
+    "entry-hard/november#scans.csv"
+  ],
+  "data-entry-specialist.9": [
+    "entry-hard/november#shared.csv&没有不该用的写法"
+  ],
+  "qa-engineer-tester.4": [
+    "qa-hard/release#rules.csv"
+  ],
+  "qa-engineer-tester.6": [
+    "qa-hard/release#api.csv"
+  ],
+  "qa-engineer-tester.3": [
+    "qa-hard/release#bugs.csv"
+  ],
+  "qa-engineer-tester.5": [
+    "qa-hard/release#regression.csv",
+    "qa-hard/release#gate.csv"
+  ],
+  "qa-engineer-tester.1": [
+    "qa-hard/suite"
+  ]
+}
