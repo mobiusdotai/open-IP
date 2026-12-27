@@ -1740,6 +1740,10 @@ fn acceptance_runbook_phrases_route_as_described() {
         ("做一下 10 月的月结，出科目余额表和利润表", "finance"),
         ("测算一下 11 月要交多少增值税", "finance"),
         ("把这两份销售表合并成一张", "data-organizer"),
+        ("写一份昨天的店铺经营简报", "shop-operator"),
+        ("看看哪些商品快缺货了，该补货多少", "shop-operator"),
+        ("给 Shopify 店铺做一次 SEO 体检", "seo-specialist"),
+        ("Shopify 数据同步报错了", "ops-tester"),
     ] {
         let decision = router.route(ip_router::RouteInput {
             text,

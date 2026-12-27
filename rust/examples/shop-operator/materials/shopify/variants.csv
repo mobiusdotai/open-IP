@@ -1,0 +1,13 @@
+variant_id,sku,product_title,variant_title,product_status,price,tracked,inventory_policy
+7001,NP-BEAN-DRK-250,深烘咖啡豆,250g,ACTIVE,16.00,true,DENY
+7002,NP-BEAN-DRK-1K,深烘咖啡豆,1kg,ACTIVE,48.00,true,DENY
+7003,NP-BEAN-LGT-250,浅烘咖啡豆,250g,ACTIVE,18.00,true,DENY
+7004,NP-FILTER-02,滤纸 02 号,100 张,ACTIVE,7.50,true,CONTINUE
+7005,NP-DRIPPER-W,陶瓷滤杯,白色,ACTIVE,26.00,true,DENY
+7006,NP-KETTLE-1L,细口壶,1L,ACTIVE,64.00,true,DENY
+7007,NP-MUG-GRN,马克杯,绿色,ACTIVE,14.00,true,DENY
+7008,NP-SCALE-01,电子秤,标准款,ACTIVE,39.00,true,DENY
+7009,NP-GRINDER-M,手摇磨豆机,中号,ACTIVE,79.00,true,DENY
+7010,NP-GIFT-50,电子礼品卡,50 美元,ACTIVE,50.00,false,CONTINUE
+7011,NP-MUG-XMAS25,马克杯,2025 圣诞款,ARCHIVED,15.00,true,DENY
+7012,NP-BEAN-SPR-250,春季拼配咖啡豆,250g,DRAFT,19.00,true,DENY

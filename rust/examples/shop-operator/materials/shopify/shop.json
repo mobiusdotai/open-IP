@@ -1,0 +1,8 @@
+{
+  "name": "Northpine Coffee（虚构）",
+  "iana_timezone": "America/New_York",
+  "currency": "USD",
+  "as_of": "2026-12-21T10:30:00Z",
+  "orders_from": "2026-12-06T05:00:00Z",
+  "orders_complete": true
+}
