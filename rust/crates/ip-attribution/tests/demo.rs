@@ -99,6 +99,8 @@ fn diagnosis_ranks_and_flags() {
     assert!(!out["诊断"].to_string().contains("drag/country/India"));
     let conflict = find("demo-store/conflict/google");
     assert_eq!(conflict["证据等级"], "按规则归因的");
+    // 来源渠道是按对照表判的，拉低总体的是某个来源时也要标成按规则归因。
+    assert_eq!(drag["证据等级"], "按规则归因的");
     assert_eq!(conflict["数字"]["完成购买"], 182);
     assert_eq!(find("demo-store/lost/checkout-link")["数字"]["完成购买"], 20);
     let ids: Vec<_> = out["还缺的数据"]

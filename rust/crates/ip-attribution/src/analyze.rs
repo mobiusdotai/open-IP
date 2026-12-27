@@ -186,6 +186,17 @@ fn counts_json(c: &Counts) -> Value {
 }
 
 /// 每份结果的头：编号、批次、数据区间。
+/// 用到了来源渠道或判定依据的结果，来源是按对照表判的，等级是“按规则归因的”；其余是报表里直接有的。
+fn evidence(by: Option<Dim>, filter: &Filter) -> &'static str {
+    let ruled = |d: Dim| matches!(d, Dim::Channel | Dim::Basis);
+    let mut filtered = filter.only.keys().chain(filter.exclude.keys());
+    if by.is_some_and(ruled) || filtered.any(|d| Dim::parse(d).is_ok_and(ruled)) {
+        BY_RULE
+    } else {
+        SEEN
+    }
+}
+
 fn head(batch: &Batch, id: &str) -> Value {
     json!({
         "编号": format!("{}/{id}", batch.name),
@@ -214,6 +225,7 @@ pub fn funnel(batch: &Batch, filter: &Filter, by: Option<Dim>, limit: Option<usi
         head(batch, "funnel"),
         json!({
             "筛选": filter_text(filter),
+            "证据等级": evidence(by, filter),
             "合计": counts_json(&total),
             "占全部访问%": pct(total.sessions, all.sessions),
             "占全部完成购买%": pct(total.completed, all.completed),
@@ -417,7 +429,7 @@ pub fn compare(
     let mut out = merge(
         out,
         json!({
-            "证据等级": SEEN,
+            "证据等级": evidence(Some(dim), filter),
             "拆解维度": dim.label(),
             "占比的分母": metric.denominator(),
             "前": counts_json(&a),
@@ -588,7 +600,7 @@ pub fn diagnose(batch: &Batch) -> Value {
         };
         let mut item = json!({
             "结论": format!("{}“{name}”把总体{short}拉低了 {} 个百分点", d.dim.label(), round2(d.points * 100.0)),
-            "证据等级": SEEN,
+            "证据等级": evidence(Some(d.dim), &Filter::default()),
             "数字": {
                 "口径": d.metric.label(),
                 "总体%": d.metric.rate(&all).map(|r| round2(r * 100.0)),
@@ -626,7 +638,7 @@ pub fn diagnose(batch: &Batch) -> Value {
                     "增长集中",
                     json!({
                         "结论": format!("访问增长大多来自“{name}”"),
-                        "证据等级": SEEN,
+                        "证据等级": BY_RULE,
                         "数字": {
                             "访问（上一时期）": all.previous_sessions,
                             "访问（本期）": all.sessions,
