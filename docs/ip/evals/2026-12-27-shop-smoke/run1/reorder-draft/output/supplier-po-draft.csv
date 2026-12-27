@@ -1,0 +1,6 @@
+supplier,sku,product_title,reorder_qty,pack_size,lead_time_days
+山脊烘焙,NP-BEAN-DRK-250,深烘咖啡豆/250g,84,12,5
+山脊烘焙,NP-BEAN-LGT-250,浅烘咖啡豆/250g,60,12,5
+恒川五金,NP-KETTLE-1L,细口壶/1L,36,6,21
+白川纸业,NP-FILTER-02,滤纸 02 号/100 张,300,50,14
+青禾陶瓷,NP-DRIPPER-W,陶瓷滤杯/白色,60,10,21

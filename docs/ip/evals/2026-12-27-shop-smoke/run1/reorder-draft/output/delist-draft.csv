@@ -1,0 +1,3 @@
+sku,product_title,available,incoming,inventory_policy,oversold_units,note
+NP-BEAN-LGT-250,浅烘咖啡豆/250g,0,40,DENY,0,不允许超卖，已停止接单
+NP-FILTER-02,滤纸 02 号/100 张,-2,0,CONTINUE,2,允许超卖，仍可下单，欠 2 件
