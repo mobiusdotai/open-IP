@@ -1,8 +1,10 @@
 //! 命令行入口 `ip`：`ip serve` 启动服务，`ip check` 检查配置能不能用，`ip data pull` 拉取公开数据，
 //! `ip context` 查看和修改岗位的决策者笔记和记忆摘要，`ip subscription` 用官方 CLI 登录部署主人的订阅，
 //! `ip bench` 跑性能基准，`ip eval` 用真实模型跑评测集，`ip local` 把这台电脑变成完整的运行环境，
-//! `ip node` 让多台主机接同一个控制台（生成加入码、加入总控、退出）。
+//! `ip node` 让多台主机接同一个控制台（生成加入码、加入总控、退出），
+//! `ip attribution` 导入店铺数据、算归因、给归因岗位提供只读工具。
 
+mod attribution;
 mod bench;
 mod eval;
 mod local;
@@ -63,6 +65,9 @@ enum Command {
     /// 数据库、团队上下文系统、I.P. 都在这台电脑上，装成登录后自动起的后台服务。
     #[command(subcommand)]
     Local(local::LocalCommand),
+    /// 店铺归因（docs/ip/attribution.md）：导入 Shopify 导出的报表，查结果，给归因岗位提供只读的 MCP 工具。
+    #[command(subcommand)]
+    Attribution(attribution::AttributionCommand),
     /// 跑性能基准，结果以一行 JSON 打印。
     Bench(bench::BenchArgs),
     /// 用真实模型跑评测集，按程序判定的检查项打分，输出通过率和花费。全部通过时退出码为 0。
@@ -257,6 +262,7 @@ fn main() -> anyhow::Result<()> {
             .build()?
             .block_on(node::main(command)),
         Command::Local(command) => local::main(command),
+        Command::Attribution(command) => attribution::main(command),
         Command::Bench(args) => bench::run(args),
         Command::Eval(args) => {
             tracing_subscriber::fmt()

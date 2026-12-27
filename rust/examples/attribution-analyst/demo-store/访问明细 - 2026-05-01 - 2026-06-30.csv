@@ -1,0 +1,60 @@
+月,访问国家/地区,访问已跳出,已发起结账,已完成结账,引荐域名,引荐来源名称,流量类型,登陆页面 URL,访问
+2026-05-01,United States,true,false,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=google&utm_medium=product_sync&utm_campaign=sag_organic&gclid=demo,5070
+2026-05-01,United States,false,false,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=google&utm_medium=product_sync&utm_campaign=sag_organic&gclid=demo,2730
+2026-05-01,United States,false,true,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=google&utm_medium=product_sync&utm_campaign=sag_organic&gclid=demo,110
+2026-05-01,United States,false,true,true,,,unknown,https://shop.example/products/weighted-cat?utm_source=google&utm_medium=product_sync&utm_campaign=sag_organic&gclid=demo,90
+2026-05-01,United States,true,false,false,facebook.com,facebook,paid,https://shop.example/products/cat-backpack?utm_source=fb&utm_medium=paid_social&utm_campaign=spring-cats&fbclid=demo,3822
+2026-05-01,United States,false,false,false,facebook.com,facebook,paid,https://shop.example/products/cat-backpack?utm_source=fb&utm_medium=paid_social&utm_campaign=spring-cats&fbclid=demo,2058
+2026-05-01,United States,false,true,false,facebook.com,facebook,paid,https://shop.example/products/cat-backpack?utm_source=fb&utm_medium=paid_social&utm_campaign=spring-cats&fbclid=demo,78
+2026-05-01,United States,false,true,true,facebook.com,facebook,paid,https://shop.example/products/cat-backpack?utm_source=fb&utm_medium=paid_social&utm_campaign=spring-cats&fbclid=demo,42
+2026-05-01,United States,true,false,false,google.com,google,organic,https://shop.example/,3152
+2026-05-01,United States,false,false,false,google.com,google,organic,https://shop.example/,1698
+2026-05-01,United States,false,true,false,google.com,google,organic,https://shop.example/,87
+2026-05-01,United States,false,true,true,google.com,google,organic,https://shop.example/,63
+2026-05-01,United States,true,false,false,,,direct,https://shop.example/collections/all,2516
+2026-05-01,United States,false,false,false,,,direct,https://shop.example/collections/all,1354
+2026-05-01,United States,false,true,false,,,direct,https://shop.example/collections/all,78
+2026-05-01,United States,false,true,true,,,direct,https://shop.example/collections/all,52
+2026-05-01,United States,true,false,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=klaviyo&utm_medium=email&utm_campaign=weekly,611
+2026-05-01,United States,false,false,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=klaviyo&utm_medium=email&utm_campaign=weekly,329
+2026-05-01,United States,false,true,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=klaviyo&utm_medium=email&utm_campaign=weekly,30
+2026-05-01,United States,false,true,true,,,unknown,https://shop.example/products/weighted-cat?utm_source=klaviyo&utm_medium=email&utm_campaign=weekly,30
+2026-05-01,Canada,true,false,false,google.com,google,organic,https://shop.example/en-ca/products/weighted-cat,1274
+2026-05-01,Canada,false,false,false,google.com,google,organic,https://shop.example/en-ca/products/weighted-cat,686
+2026-05-01,Canada,false,true,false,google.com,google,organic,https://shop.example/en-ca/products/weighted-cat,28
+2026-05-01,Canada,false,true,true,google.com,google,organic,https://shop.example/en-ca/products/weighted-cat,12
+2026-05-01,United States,false,true,false,,,direct,https://shop.example/checkouts/cn/demo,90
+2026-05-01,United States,false,true,true,,,direct,https://shop.example/checkouts/cn/demo,10
+2026-06-01,United States,true,false,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=google&utm_medium=product_sync&utm_campaign=sag_organic&gclid=demo,5132
+2026-06-01,United States,false,false,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=google&utm_medium=product_sync&utm_campaign=sag_organic&gclid=demo,2764
+2026-06-01,United States,false,true,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=google&utm_medium=product_sync&utm_campaign=sag_organic&gclid=demo,112
+2026-06-01,United States,false,true,true,,,unknown,https://shop.example/products/weighted-cat?utm_source=google&utm_medium=product_sync&utm_campaign=sag_organic&gclid=demo,92
+2026-06-01,United States,true,false,false,facebook.com,facebook,paid,https://shop.example/products/cat-backpack?utm_source=fb&utm_medium=paid_social&utm_campaign=spring-cats&fbclid=demo,3758
+2026-06-01,United States,false,false,false,facebook.com,facebook,paid,https://shop.example/products/cat-backpack?utm_source=fb&utm_medium=paid_social&utm_campaign=spring-cats&fbclid=demo,2024
+2026-06-01,United States,false,true,false,facebook.com,facebook,paid,https://shop.example/products/cat-backpack?utm_source=fb&utm_medium=paid_social&utm_campaign=spring-cats&fbclid=demo,77
+2026-06-01,United States,false,true,true,facebook.com,facebook,paid,https://shop.example/products/cat-backpack?utm_source=fb&utm_medium=paid_social&utm_campaign=spring-cats&fbclid=demo,41
+2026-06-01,United States,true,false,false,google.com,google,organic,https://shop.example/,3216
+2026-06-01,United States,false,false,false,google.com,google,organic,https://shop.example/,1732
+2026-06-01,United States,false,true,false,google.com,google,organic,https://shop.example/,88
+2026-06-01,United States,false,true,true,google.com,google,organic,https://shop.example/,64
+2026-06-01,United States,true,false,false,,,direct,https://shop.example/collections/all,2484
+2026-06-01,United States,false,false,false,,,direct,https://shop.example/collections/all,1338
+2026-06-01,United States,false,true,false,,,direct,https://shop.example/collections/all,77
+2026-06-01,United States,false,true,true,,,direct,https://shop.example/collections/all,51
+2026-06-01,United States,true,false,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=klaviyo&utm_medium=email&utm_campaign=weekly,611
+2026-06-01,United States,false,false,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=klaviyo&utm_medium=email&utm_campaign=weekly,329
+2026-06-01,United States,false,true,false,,,unknown,https://shop.example/products/weighted-cat?utm_source=klaviyo&utm_medium=email&utm_campaign=weekly,30
+2026-06-01,United States,false,true,true,,,unknown,https://shop.example/products/weighted-cat?utm_source=klaviyo&utm_medium=email&utm_campaign=weekly,30
+2026-06-01,Canada,true,false,false,google.com,google,organic,https://shop.example/en-ca/products/weighted-cat,1306
+2026-06-01,Canada,false,false,false,google.com,google,organic,https://shop.example/en-ca/products/weighted-cat,703
+2026-06-01,Canada,false,true,false,google.com,google,organic,https://shop.example/en-ca/products/weighted-cat,29
+2026-06-01,Canada,false,true,true,google.com,google,organic,https://shop.example/en-ca/products/weighted-cat,12
+2026-06-01,United States,false,true,false,,,direct,https://shop.example/checkouts/cn/demo,90
+2026-06-01,United States,false,true,true,,,direct,https://shop.example/checkouts/cn/demo,10
+2026-06-01,India,true,false,false,youtube.com,youtube,unknown,https://shop.example/products/robot-cat?utm_source=youtube&utm_medium=product_shelf&srsltid=demo,11840
+2026-06-01,India,false,false,false,youtube.com,youtube,unknown,https://shop.example/products/robot-cat?utm_source=youtube&utm_medium=product_shelf&srsltid=demo,1030
+2026-06-01,India,false,true,false,youtube.com,youtube,unknown,https://shop.example/products/robot-cat?utm_source=youtube&utm_medium=product_shelf&srsltid=demo,129
+2026-06-01,India,false,true,true,youtube.com,youtube,unknown,https://shop.example/products/robot-cat?utm_source=youtube&utm_medium=product_shelf&srsltid=demo,1
+2026-06-01,Indonesia,true,false,false,youtube.com,youtube,unknown,https://shop.example/products/robot-cat?utm_source=youtube&utm_medium=product_shelf&srsltid=demo,7664
+2026-06-01,Indonesia,false,false,false,youtube.com,youtube,unknown,https://shop.example/products/robot-cat?utm_source=youtube&utm_medium=product_shelf&srsltid=demo,666
+2026-06-01,Indonesia,false,true,false,youtube.com,youtube,unknown,https://shop.example/products/robot-cat?utm_source=youtube&utm_medium=product_shelf&srsltid=demo,70

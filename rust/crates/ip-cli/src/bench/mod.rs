@@ -11,6 +11,7 @@ use clap::{Args, ValueEnum};
 
 mod agents;
 mod approvals;
+mod attribution;
 mod events;
 mod gate;
 mod hub;
@@ -66,6 +67,8 @@ enum Which {
     Gate,
     /// 高危操作先问人：每次工具调用比对岗位规则的开销（D-67）。
     Approvals,
+    /// 店铺归因：导入 20 万行访问明细，和调一次诊断清单加两个月比较的耗时。
+    Attribution,
     /// 多节点：请求经总控转给节点多出来的耗时，和节点事件经总控转给控制台的吞吐（D-68）。
     Hub,
 }
@@ -114,6 +117,7 @@ pub fn run(args: BenchArgs) -> anyhow::Result<()> {
         Which::Progress => progress::run(args.check),
         Which::Gate => gate::run(args.check),
         Which::Approvals => approvals::run(args.check),
+        Which::Attribution => attribution::run(args.check),
         Which::Hub => hub::run(args.check),
     }
 }

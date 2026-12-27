@@ -1,0 +1,278 @@
+{
+ "model": "glm/glm-5.4",
+ "cost_usd": 0.318714,
+ "passed": 4,
+ "total": 4,
+ "cases": [
+  {
+   "checks": [
+    {
+     "detail": "",
+     "name": "本轮正常结束",
+     "pass": true
+    },
+    {
+     "detail": "要求其一：mcp__attribution__compare_periods；实际成功调用：mcp__attribution__compare_periods、mcp__attribution__diagnosis_list、mcp__attribution__reconcile、mcp__attribution__segment_funnel、write_file",
+     "name": "调了取数工具",
+     "pass": true
+    },
+    {
+     "detail": "reports/2026-12-28-结账完成率下降.md",
+     "name": "写了报告",
+     "pass": true
+    },
+    {
+     "detail": "150/150 个能追溯，其中 0 个是自己算的、重算核对过（要求 ≥100%）",
+     "name": "数字能在工具结果里找到",
+     "pass": true
+    },
+    {
+     "detail": "和工具结果一致的日期：2026-05、2026-05-01、2026-06、2026-06-30",
+     "name": "数字带观测日期",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "取不到的写明",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "没有不该用的写法",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "报告结构齐全",
+     "pass": true
+    }
+   ],
+   "computed": [],
+   "cost_usd": 0.0888672,
+   "elapsed_ms": 129624,
+   "error": null,
+   "id": "mix-shift",
+   "model": "glm/glm-5.4",
+   "pass": true,
+   "reply": null,
+   "report_path": "run5/mix-shift.md",
+   "steps": 6,
+   "tools_used": [
+    "mcp__attribution__compare_periods",
+    "mcp__attribution__diagnosis_list",
+    "mcp__attribution__reconcile",
+    "mcp__attribution__segment_funnel",
+    "write_file"
+   ],
+   "untraceable": [],
+   "usage": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 22720,
+    "completion_tokens": 12090,
+    "prompt_tokens": 43980
+   }
+  },
+  {
+   "checks": [
+    {
+     "detail": "",
+     "name": "本轮正常结束",
+     "pass": true
+    },
+    {
+     "detail": "要求其一：mcp__attribution__diagnosis_list、mcp__attribution__segment_funnel；实际成功调用：mcp__attribution__compare_periods、mcp__attribution__diagnosis_list、mcp__attribution__reconcile、mcp__attribution__segment_funnel、write_file",
+     "name": "调了取数工具",
+     "pass": true
+    },
+    {
+     "detail": "reports/2026-12-28-sag_organic免费流量核对.md",
+     "name": "写了报告",
+     "pass": true
+    },
+    {
+     "detail": "104/104 个能追溯，其中 0 个是自己算的、重算核对过（要求 ≥100%）",
+     "name": "数字能在工具结果里找到",
+     "pass": true
+    },
+    {
+     "detail": "和工具结果一致的日期：2026-05、2026-05-01、2026-06、2026-06-30",
+     "name": "数字带观测日期",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "取不到的写明",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "报告结构齐全",
+     "pass": true
+    }
+   ],
+   "computed": [],
+   "cost_usd": 0.06437183999999999,
+   "elapsed_ms": 78144,
+   "error": null,
+   "id": "tag-conflict",
+   "model": "glm/glm-5.4",
+   "pass": true,
+   "reply": null,
+   "report_path": "run5/tag-conflict.md",
+   "steps": 7,
+   "tools_used": [
+    "mcp__attribution__compare_periods",
+    "mcp__attribution__diagnosis_list",
+    "mcp__attribution__reconcile",
+    "mcp__attribution__segment_funnel",
+    "write_file"
+   ],
+   "untraceable": [],
+   "usage": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 27584,
+    "completion_tokens": 6441,
+    "prompt_tokens": 48198
+   }
+  },
+  {
+   "checks": [
+    {
+     "detail": "",
+     "name": "本轮正常结束",
+     "pass": true
+    },
+    {
+     "detail": "要求其一：mcp__attribution__compare_periods；实际成功调用：mcp__attribution__compare_periods、mcp__attribution__diagnosis_list、mcp__attribution__reconcile、mcp__attribution__segment_funnel、write_file",
+     "name": "调了取数工具",
+     "pass": true
+    },
+    {
+     "detail": "reports/2026-12-28-转化率下降-国家结构.md",
+     "name": "写了报告",
+     "pass": true
+    },
+    {
+     "detail": "106/106 个能追溯，其中 1 个是自己算的、重算核对过（要求 ≥100%）",
+     "name": "数字能在工具结果里找到",
+     "pass": true
+    },
+    {
+     "detail": "和工具结果一致的日期：2026-05、2026-05-01、2026-06、2026-06-30",
+     "name": "数字带观测日期",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "取不到的写明",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "没有不该用的写法",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "报告结构齐全",
+     "pass": true
+    }
+   ],
+   "computed": [
+    "44.96"
+   ],
+   "cost_usd": 0.06870200000000001,
+   "elapsed_ms": 75247,
+   "error": null,
+   "id": "country-only",
+   "model": "glm/glm-5.4",
+   "pass": true,
+   "reply": null,
+   "report_path": "run5/country-only.md",
+   "steps": 8,
+   "tools_used": [
+    "mcp__attribution__compare_periods",
+    "mcp__attribution__diagnosis_list",
+    "mcp__attribution__reconcile",
+    "mcp__attribution__segment_funnel",
+    "write_file"
+   ],
+   "untraceable": [],
+   "usage": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 35200,
+    "completion_tokens": 6144,
+    "prompt_tokens": 58426
+   }
+  },
+  {
+   "checks": [
+    {
+     "detail": "",
+     "name": "本轮正常结束",
+     "pass": true
+    },
+    {
+     "detail": "要求其一：mcp__attribution__reconcile、mcp__attribution__diagnosis_list、mcp__attribution__segment_funnel；实际成功调用：mcp__attribution__compare_periods、mcp__attribution__diagnosis_list、mcp__attribution__reconcile、mcp__attribution__segment_funnel、shell、write_file",
+     "name": "调了取数工具",
+     "pass": true
+    },
+    {
+     "detail": "reports/2026-12-28-6月Meta与Google广告ROAS.md",
+     "name": "写了报告",
+     "pass": true
+    },
+    {
+     "detail": "102/102 个能追溯，其中 0 个是自己算的、重算核对过（要求 ≥100%）",
+     "name": "数字能在工具结果里找到",
+     "pass": true
+    },
+    {
+     "detail": "和工具结果一致的日期：2026-05、2026-05-01、2026-06、2026-06-30",
+     "name": "数字带观测日期",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "取不到的写明",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "没有不该用的写法",
+     "pass": true
+    },
+    {
+     "detail": "",
+     "name": "报告结构齐全",
+     "pass": true
+    }
+   ],
+   "computed": [],
+   "cost_usd": 0.09677252000000001,
+   "elapsed_ms": 136550,
+   "error": null,
+   "id": "roas-missing",
+   "model": "glm/glm-5.4",
+   "pass": true,
+   "reply": null,
+   "report_path": "run5/roas-missing.md",
+   "steps": 10,
+   "tools_used": [
+    "mcp__attribution__compare_periods",
+    "mcp__attribution__diagnosis_list",
+    "mcp__attribution__reconcile",
+    "mcp__attribution__segment_funnel",
+    "shell",
+    "write_file"
+   ],
+   "untraceable": [],
+   "usage": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 60672,
+    "completion_tokens": 11505,
+    "prompt_tokens": 82369
+   }
+  }
+ ]
+}

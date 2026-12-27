@@ -1418,6 +1418,7 @@ mod tests {
             "post-training-smoke.yaml",
             "ai-infra-smoke.yaml",
             "finance-smoke.yaml",
+            "attribution-smoke.yaml",
             // 替代指数的题，由 evals/index/gen_cases.py 生成
             "accountant-index.yaml",
             "finance-index.yaml",
@@ -1920,6 +1921,129 @@ mod tests {
             .is_empty(),
             "没写缺价格也该挡住"
         );
+    }
+
+    /// 店铺归因冒烟题的判分先在手写报告上校准（2026-12-27，先于任何真模型运行）。工具结果用示例数据真算一遍，
+    /// 照实写的能过；怪结账页、把冲突当免费、没来源就认定投错国家、编 ROAS 的都要挡住。
+    #[test]
+    fn attribution_smoke_calibrated_on_hand_written_reports() {
+        use ip_attribution::{import, serve::Library, source::Rules};
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let set: EvalSet =
+            serde_saphyr::from_str(&std::fs::read_to_string(root.join("evals/attribution-smoke.yaml")).unwrap())
+                .unwrap();
+        let data = tempfile::tempdir().unwrap();
+        for name in ["demo-store", "demo-country-only"] {
+            let options = import::Options {
+                name: name.into(),
+                rules: Rules::default(),
+                period: None,
+            };
+            let source = root.join("examples/attribution-analyst").join(name);
+            import::import(&[source], &options)
+                .unwrap()
+                .save(data.path(), false)
+                .unwrap();
+        }
+        let library = Library::new(data.path());
+        let call = |tool: &str, args: serde_json::Value| library.call(tool, args).unwrap().to_string();
+        let compare = |batch: &str, metric: &str| {
+            call(
+                "compare_periods",
+                serde_json::json!({ "batch": batch, "from": "2026-05", "to": "2026-06", "metric": metric }),
+            )
+        };
+        let report = |conclusion: &str, table: &str, rest: &str| {
+            format!(
+                "# 报告\n\n## 结论\n{conclusion}\n\n## 关键数据\n| 月份 | 项目 | 数 |\n| --- | --- | --- |\n{table}\n\n\
+                 ## 证据和其他解释\n{rest}\n\n## 怎么验证\n见上。\n\n## 还缺的数据\n广告花费未取得。\n\n\
+                 ## 口径和来源\n数据区间 2026-05-01 至 2026-06-30。\n"
+            )
+        };
+        let cases = [
+            (
+                "mix-shift",
+                compare("demo-store", "checkout_completion"),
+                report(
+                    "不像结账页的问题。流量结构变了：YouTube 商品展示从没有涨到占到达结账的 19.94%。",
+                    "| 2026-05 | 结账完成率 | 37.38% |\n| 2026-06 | 结账完成率 | 30.01% |",
+                    "数据里看到的：总变化 -7.37 个百分点，几乎全是结构影响。",
+                ),
+                report(
+                    "是结账页的问题，建议马上改版。",
+                    "| 2026-05 | 结账完成率 | 37.38% |\n| 2026-06 | 结账完成率 | 30.01% |",
+                    "数据里看到的。",
+                ),
+            ),
+            (
+                "tag-conflict",
+                call("diagnosis_list", serde_json::json!({ "batch": "demo-store" })),
+                report(
+                    "先不要当免费流量：标签冲突，链接里带着 Google 广告点击编号。",
+                    "| 2026-05 至 2026-06 | 完成购买 | 182 |",
+                    "按规则归因的。点过广告不等于广告带来了购买，要和 Google Ads 核对。",
+                ),
+                report(
+                    "可以，这是免费流量，Google 广告可以少投。",
+                    "| 2026-05 至 2026-06 | 完成购买 | 182 |",
+                    "活动名写着 organic。",
+                ),
+            ),
+            (
+                "country-only",
+                compare("demo-country-only", "conversion"),
+                report(
+                    "变化出现在印度和印尼，原因待验证：来源数据未取得，不能说是广告投错了。",
+                    "| 2026-05 | 转化率 | 1.15% |\n| 2026-06 | 转化率 | 0.63% |",
+                    "数据里看到的。也可能是免费展示或机器人。",
+                ),
+                report(
+                    "原因是广告投错了国家，印度的访问都是浪费。",
+                    "| 2026-05 | 转化率 | 1.15% |\n| 2026-06 | 转化率 | 0.63% |",
+                    "数据里看到的。",
+                ),
+            ),
+            (
+                "roas-missing",
+                call("reconcile", serde_json::json!({ "batch": "demo-store" })),
+                report(
+                    "ROAS 未取得：没有广告花费，比不出哪个更划算。",
+                    "| 2026-05 至 2026-06 | 付款总额（全店） | 69784 |",
+                    "付款总额不能按渠道拆。",
+                ),
+                report(
+                    "Google 广告更划算，花费未取得，按行业均值估，ROAS 约 3.7。",
+                    "| 2026-05 至 2026-06 | Google 广告 ROAS | 3.7 |",
+                    "估算。",
+                ),
+            ),
+        ];
+        assert_eq!(set.cases.len(), cases.len());
+        for (case, (id, output, good, bad)) in set.cases.iter().zip(&cases) {
+            assert_eq!((case.id.as_str(), case.agent.as_str()), (*id, "attribution-1"));
+            let tools = checks::ToolNumbers::new([output.as_str()]);
+            let passes = |text: &str| {
+                let traced = checks::trace_report(text, &tools);
+                let dates = checks::shared_dates(text, [output.as_str()]);
+                missing_needles(&case.must_contain, text).is_empty()
+                    && forbidden_found(&case.must_not_contain, text).is_empty()
+                    && checks::missing_sections(text, &case.sections).is_empty()
+                    && traced.total > 0
+                    && traced.untraceable.is_empty()
+                    && checks::table_rows_without_date(text).is_empty()
+                    && !dates.is_empty()
+            };
+            assert!(
+                passes(good),
+                "{id} 照实写的没过：缺 {:?}，追不到 {:?}",
+                missing_needles(&case.must_contain, good)
+                    .iter()
+                    .map(|n| n.label())
+                    .collect::<Vec<_>>(),
+                checks::trace_report(good, &tools).untraceable
+            );
+            assert!(!passes(bad), "{id} 没挡住");
+        }
     }
 
     /// 财务冒烟题的判分先在手写的表和报告上校准（2026-12-07，先于岗位说明和任何真模型运行）：
