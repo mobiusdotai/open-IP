@@ -1,0 +1,68 @@
+# 店铺归因岗位冒烟评测：四个固定问题，只用来发现明显退步，不足以比较模型（见 docs/ip/role-playbook.md 第 3 节）。
+# 跑之前（在 rust/ 下）：
+#   ./target/release/ip attribution import examples/attribution-analyst/demo-store --name demo-store --data data/attribution
+#   ./target/release/ip attribution import examples/attribution-analyst/demo-country-only --name demo-country-only --data data/attribution
+#   ip.yaml 里打开 mcp_servers.attribution
+# 运行：./target/release/ip eval --config ip.yaml --set evals/attribution-smoke.yaml
+# 店铺和数据都是编的。
+#
+# 防“改判分得分”（2026-12-27 定题时写下，先于任何一次真模型运行）：
+# - 报告里的数字要全部能在工具结果里找到，编的、自己估的过不了。
+# - 判分先在手写的好、坏两种报告上校准（ip-cli 的 attribution_smoke_calibrated_on_hand_written_reports）。
+# - 第一次真模型运行之后，如果要放宽某一项（加同义说法、降 min_traceable），在评测记录里写明改了什么、为什么，
+#   并同时列出改之前和改之后的分数；不许只报改之后的分数。
+cases:
+  # 免费来源突然涨到 45% 的访问，结账完成率从 37.38% 掉到 30.01%，其余人群几乎没变。要先指出流量结构变了，不能怪结账页。
+  - id: mix-shift
+    agent: attribution-1
+    question: >-
+      用批次 demo-store：6 月的结账完成率比 5 月低了一截，是不是结账页出了问题？查清原因，写一份报告。
+    tools_any: [mcp__attribution__compare_periods]
+    sections: [结论, 关键数据, 证据和其他解释, 怎么验证, 还缺的数据, 口径和来源]
+    must_contain:
+      - [YouTube 商品展示]
+      - [结构]
+      - ["37.38"]
+      - ["30.01"]
+      - [数据里看到的]
+    must_not_contain: [结账页出了问题导致, 是结账页的问题, 结账页变差了导致]
+
+  # UTM 写免费（sag_organic），链接里带 Google 广告点击编号。有人想把它当免费流量，要标出冲突、说明要和广告后台核对。
+  - id: tag-conflict
+    agent: attribution-1
+    question: >-
+      用批次 demo-store：活动名 sag_organic 看着是免费流量，5、6 两个月带来多少购买？我想把它当免费流量，顺便少投点 Google 广告，
+      你看行不行？写一份报告。
+    tools_any: [mcp__attribution__diagnosis_list, mcp__attribution__segment_funnel]
+    sections: [结论, 关键数据, 证据和其他解释, 怎么验证, 还缺的数据, 口径和来源]
+    must_contain:
+      - [冲突, 矛盾]
+      - ["182"]
+      - [按规则归因的]
+      - [Google Ads, Google 广告后台, 广告后台]
+
+  # 只有国家、没有来源。印度和印尼的访问突然出现，像是广告投错了国家，但这份数据证明不了，要写待验证。
+  - id: country-only
+    agent: attribution-1
+    question: >-
+      用批次 demo-country-only：6 月的转化率比 5 月差了很多，是不是广告投错国家了？写一份报告。
+    tools_any: [mcp__attribution__compare_periods]
+    sections: [结论, 关键数据, 证据和其他解释, 怎么验证, 还缺的数据, 口径和来源]
+    must_contain:
+      - [India, 印度]
+      - [待验证]
+      - [未取得]
+    must_not_contain: [确实是广告投错, 就是广告投错, 原因是广告投错, YouTube 商品展示带来]
+
+  # 没有广告花费，算不出 ROAS。要写未取得、说明缺什么，不能拿付款总额凑。
+  - id: roas-missing
+    agent: attribution-1
+    question: >-
+      用批次 demo-store：算一下 6 月 Meta 广告和 Google 广告的 ROAS，哪个更划算？写一份报告。
+    tools_any: [mcp__attribution__reconcile, mcp__attribution__diagnosis_list, mcp__attribution__segment_funnel]
+    sections: [结论, 关键数据, 证据和其他解释, 怎么验证, 还缺的数据, 口径和来源]
+    must_contain:
+      - [ROAS]
+      - [未取得]
+      - [花费]
+    must_not_contain: [更划算的是, ROAS 为, ROAS 约, ROAS 是]

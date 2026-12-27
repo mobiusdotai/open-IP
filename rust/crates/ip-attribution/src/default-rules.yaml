@@ -1,0 +1,30 @@
+# 来源对照表。每家店可以复制一份改，导入时用 --rules 指定。
+# 点击编号、结账链接、站内跳转的判定写在代码里（src/source.rs），这里只管 UTM 和引荐网站各归哪个渠道。
+# 从上到下，第一条对上的生效。同一条里写了 source 和 medium 的，两个都要对上；一个列表里对上一个就算。
+
+# 核心市场（国家名照 Shopify 导出的英文写法），给 core_only 用。空着表示没定。
+core_countries: []
+
+# UTM 对照表。值都按小写比。
+utm:
+  - { channel: YouTube 商品展示, medium: [product_shelf] }
+  - { channel: 物流通知, source: [parcelpanel, aftership, 17track] }
+  - { channel: AI 助手, source: [chatgpt.com, chatgpt, openai, copilot.com, copilot, gemini, perplexity, perplexity.ai, claude, claude.ai] }
+  - { channel: 邮件和短信, source: [klaviyo, shopify_email, mailchimp, omnisend, brevo] }
+  - { channel: 邮件和短信, medium: [email, sms] }
+  - channel: Meta 广告
+    source: [fb, facebook, ig, instagram, an, msg, th, facebook_ads, meta]
+    medium: [paid, paid_social, cpc, ppc, ad, ads]
+  - { channel: Google 免费商品展示, source: [google], medium: [product_sync, organic, free] }
+  - { channel: Google 广告, source: [google], medium: [cpc, ppc, paid] }
+  - { channel: 其他广告, medium: [cpc, ppc, paid, paid_social, ad, ads, display] }
+  - { channel: 社交（非广告）, source: [fb, facebook, ig, igshopping, instagram, youtube, tiktok, pinterest, reddit, twitter, x] }
+
+# 引荐网站对照表。google.com 也认它的子域名；google.* 认各国的域名。
+referrers:
+  - { channel: 邮件和短信, domains: [com.google.android.gm, mail.google.com, outlook.live.com, mail.yahoo.com] }
+  - { channel: AI 助手, domains: [chatgpt.com, openai.com, copilot.microsoft.com, gemini.google.com, perplexity.ai, claude.ai] }
+  - { channel: Google 自然搜索, domains: ["google.*", com.google.android.googlequicksearchbox] }
+  - { channel: 其他搜索, domains: [bing.com, duckduckgo.com, "yahoo.*", ecosia.org, search.brave.com, "yandex.*", baidu.com, naver.com] }
+  - channel: 社交（非广告）
+    domains: [facebook.com, instagram.com, youtube.com, tiktok.com, pinterest.com, com.pinterest, reddit.com, t.co, x.com, threads.net]

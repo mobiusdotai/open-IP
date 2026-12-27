@@ -16,6 +16,7 @@ anyhow.workspace = true
 axum.workspace = true
 clap.workspace = true
 futures-util.workspace = true
+ip-attribution.workspace = true
 ip-core.workspace = true
 ip-data.workspace = true
 ip-mcp.workspace = true
@@ -39,6 +40,9 @@ tokio-tungstenite.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 uuid.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
 
 [lints]
 workspace = true

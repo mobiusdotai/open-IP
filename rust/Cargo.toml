@@ -10,6 +10,7 @@ license = "Apache-2.0"
 repository = "https://github.com/GgMacroFinance-dotcom/Intelligent-Position-release"
 
 [workspace.dependencies]
+ip-attribution = { path = "crates/ip-attribution" }
 ip-core = { path = "crates/ip-core" }
 ip-store = { path = "crates/ip-store" }
 ip-runtime = { path = "crates/ip-runtime" }

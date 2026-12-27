@@ -1,0 +1,24 @@
+月,访问国家/地区,访问已跳出,已发起结账,已完成结账,访问
+2026-05-01,United States,true,false,false,15171
+2026-05-01,United States,false,false,false,8169
+2026-05-01,United States,false,true,false,473
+2026-05-01,United States,false,true,true,287
+2026-05-01,Canada,true,false,false,1274
+2026-05-01,Canada,false,false,false,686
+2026-05-01,Canada,false,true,false,28
+2026-05-01,Canada,false,true,true,12
+2026-06-01,United States,true,false,false,15201
+2026-06-01,United States,false,false,false,8187
+2026-06-01,United States,false,true,false,474
+2026-06-01,United States,false,true,true,288
+2026-06-01,Canada,true,false,false,1306
+2026-06-01,Canada,false,false,false,703
+2026-06-01,Canada,false,true,false,29
+2026-06-01,Canada,false,true,true,12
+2026-06-01,India,true,false,false,11840
+2026-06-01,India,false,false,false,1030
+2026-06-01,India,false,true,false,129
+2026-06-01,India,false,true,true,1
+2026-06-01,Indonesia,true,false,false,7664
+2026-06-01,Indonesia,false,false,false,666
+2026-06-01,Indonesia,false,true,false,70
