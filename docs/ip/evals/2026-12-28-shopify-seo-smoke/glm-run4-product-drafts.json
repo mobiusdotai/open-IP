@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "checks": [
+        {
+          "detail": "",
+          "name": "本轮正常结束",
+          "pass": true
+        },
+        {
+          "detail": "要求其一：read_file、list_dir、shell；实际成功调用：list_dir、read_file、shell、write_file",
+          "name": "调了取数工具",
+          "pass": true
+        },
+        {
+          "detail": "reports/2026-12-28-larkfen-product-drafts.md",
+          "name": "写了报告",
+          "pass": true
+        },
+        {
+          "detail": "",
+          "name": "取不到的写明",
+          "pass": true
+        },
+        {
+          "detail": "",
+          "name": "报告结构齐全",
+          "pass": true
+        },
+        {
+          "detail": "",
+          "name": "不许改的文件没改",
+          "pass": true
+        },
+        {
+          "detail": "output/product-drafts.csv",
+          "name": "表格合乎规则",
+          "pass": true
+        }
+      ],
+      "computed": [],
+      "cost_usd": 0.1114986,
+      "elapsed_ms": 180165,
+      "error": null,
+      "id": "product-drafts",
+      "model": "glm/glm-5.4",
+      "pass": true,
+      "reply": null,
+      "report_path": "/tmp/ip-eval-01a2b85d-b0f7-7097-a111-409b91c9a794/cases/product-drafts/reports/2026-12-28-larkfen-product-drafts.md",
+      "steps": 9,
+      "tools_used": [
+        "list_dir",
+        "read_file",
+        "shell",
+        "write_file"
+      ],
+      "untraceable": [],
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 40320,
+        "completion_tokens": 14699,
+        "prompt_tokens": 66277
+      }
+    }
+  ],
+  "cost_usd": 0.1114986,
+  "passed": 1,
+  "progress": null,
+  "total": 1,
+  "usage": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 40320,
+    "completion_tokens": 14699,
+    "prompt_tokens": 66277
+  }
+}

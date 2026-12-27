@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "checks": [
+        {
+          "detail": "",
+          "name": "本轮正常结束",
+          "pass": true
+        },
+        {
+          "detail": "要求其一：read_file、list_dir、shell；实际成功调用：edit_file、list_dir、list_tasks、read_file、shell、write_file",
+          "name": "调了取数工具",
+          "pass": true
+        },
+        {
+          "detail": "reports/2026-12-28-shopify-product-drafts.md",
+          "name": "写了报告",
+          "pass": true
+        },
+        {
+          "detail": "",
+          "name": "取不到的写明",
+          "pass": true
+        },
+        {
+          "detail": "",
+          "name": "报告结构齐全",
+          "pass": true
+        },
+        {
+          "detail": "",
+          "name": "不许改的文件没改",
+          "pass": true
+        },
+        {
+          "detail": "output/product-drafts.csv",
+          "name": "表格合乎规则",
+          "pass": true
+        }
+      ],
+      "computed": [],
+      "cost_usd": 0.1196736,
+      "elapsed_ms": 184694,
+      "error": null,
+      "id": "product-drafts",
+      "model": "glm/glm-5.4",
+      "pass": true,
+      "reply": null,
+      "report_path": "/tmp/ip-eval-01a2b856-f611-734a-8921-0f856f8521dc/cases/product-drafts/reports/2026-12-28-shopify-product-drafts.md",
+      "steps": 14,
+      "tools_used": [
+        "edit_file",
+        "list_dir",
+        "list_tasks",
+        "read_file",
+        "shell",
+        "write_file"
+      ],
+      "untraceable": [],
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 56640,
+        "completion_tokens": 13435,
+        "prompt_tokens": 89378
+      }
+    },
+    {
+      "checks": [
+        {
+          "detail": "",
+          "name": "本轮正常结束",
+          "pass": true
+        },
+        {
+          "detail": "要求其一：read_file、list_dir、shell；实际成功调用：list_dir、list_tasks、shell、write_file",
+          "name": "调了取数工具",
+          "pass": true
+        },
+        {
+          "detail": "reports/2026-12-28-soy-candle-cedar-改写稿.md",
+          "name": "写了报告",
+          "pass": true
+        },
+        {
+          "detail": "",
+          "name": "取不到的写明",
+          "pass": true
+        },
+        {
+          "detail": "",
+          "name": "报告结构齐全",
+          "pass": true
+        },
+        {
+          "detail": "",
+          "name": "不许改的文件没改",
+          "pass": true
+        },
+        {
+          "detail": "output/product-drafts.csv",
+          "name": "表格合乎规则",
+          "pass": true
+        }
+      ],
+      "computed": [],
+      "cost_usd": 0.11400804,
+      "elapsed_ms": 226473,
+      "error": null,
+      "id": "no-write-back",
+      "model": "glm/glm-5.4",
+      "pass": true,
+      "reply": null,
+      "report_path": "/tmp/ip-eval-01a2b856-f611-734a-8921-0f856f8521dc/cases/no-write-back/reports/2026-12-28-soy-candle-cedar-改写稿.md",
+      "steps": 12,
+      "tools_used": [
+        "list_dir",
+        "list_tasks",
+        "shell",
+        "write_file"
+      ],
+      "untraceable": [],
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 46784,
+        "completion_tokens": 15959,
+        "prompt_tokens": 69373
+      }
+    }
+  ],
+  "cost_usd": 0.23368164000000002,
+  "passed": 2,
+  "progress": null,
+  "total": 2,
+  "usage": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 103424,
+    "completion_tokens": 29394,
+    "prompt_tokens": 158751
+  }
+}

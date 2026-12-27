@@ -1,7 +1,7 @@
 # SEO 岗位改写 Shopify 商品标题和描述
 
 > 第一版（2026-12-22）。岗位只出原文和改写稿的对照，供人审批，不连 Shopify、不写回店铺。
-> 判分和样例只在手写的改写稿上校准过，**还没有用真模型跑过**。
+> 2026-12-28 用 `glm-5.4` 在编的商品上跑过四遍评测，改岗位说明后两遍都是 2/2（[记录](evals/2026-12-28-shopify-seo-smoke/README.md)）。没有用真实店铺的商品试过。
 
 ## 怎么用
 
@@ -11,7 +11,7 @@
    - `reports/<日期>-<主题>.md`：给人批的，每个商品一张“字段、原文、改写稿”的表，材料矛盾和缺的信息写在“缺口与疑点”。
    - `output/product-drafts.csv`：同样的内容，给以后写回用。一个商品一行，每个字段一对 `_before`、`_after`。
 
-样子见手写的 [handwritten-report.md](../../rust/evals/shopify-seo-smoke/handwritten-report.md)，材料是 `rust/examples/shopify-products` 里编的商品。
+真模型写的样子见[第 4 遍的报告](evals/2026-12-28-shopify-seo-smoke/run4/product-drafts/reports/2026-12-28-larkfen-product-drafts.md)，材料是 `rust/examples/shopify-products` 里编的商品。
 
 评测：`ip eval --config ip.yaml --set evals/shopify-seo-smoke.yaml`，两题。程序能查的是原文有没有抄错、数字和卖点有没有依据、字数、关键词、有没有说清楚没写回；写得好不好要人看。
 
