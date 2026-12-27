@@ -56,7 +56,7 @@ impl Metric {
 
     fn rate(self, c: &Counts) -> Option<f64> {
         let (n, d) = self.parts(c);
-        (d > 0).then(|| n as f64 / d as f64)
+        (d > 0).then_some(n as f64 / d as f64)
     }
 }
 
@@ -512,7 +512,7 @@ const DRAG_SHARE: f64 = 0.1;
 fn drags(batch: &Batch, all: &Counts) -> Vec<Drag> {
     let share = |metric: Metric, total: &Counts, part: &Counts| {
         let (rate, points) = (metric.rate(total)?, drag(metric, total, part)?);
-        (metric.parts(part).1 >= MIN_SAMPLE && points > rate * DRAG_SHARE).then(|| (points, points / rate))
+        (metric.parts(part).1 >= MIN_SAMPLE && points > rate * DRAG_SHARE).then_some((points, points / rate))
     };
     let mut out: Vec<Drag> = Vec::new();
     for metric in [Metric::CheckoutCompletion, Metric::Conversion] {
